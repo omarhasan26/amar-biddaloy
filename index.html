@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার বিদ্যালয়</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f3f6f4; color: #1f2937; }
+    header { background: #14532d; color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+    button { background: #16a34a; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #334155; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .stat { background: #ecfdf5; padding: 14px; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>আমার বিদ্যালয়</strong></div>
+    <button id="logoutBtn" class="secondary hidden" onclick="logout()">লগআউট</button>
+  </header>
+
+  <div class="container">
+    <div id="authBox" class="card">
+      <h2>প্রতিষ্ঠান সাইন-আপ / লগইন</h2>
+      <p>আপনার স্কুল বা মাদ্রাসার নামে অ্যাকাউন্ট তৈরি করুন (ছাত্র ও স্টাফের কোনো লিমিট নেই)।</p>
+      <div class="row">
+        <input id="instName" placeholder="প্রতিষ্ঠানের নাম (যেমন: দারুল উলুম মাদ্রাসা)" style="flex:1; min-width:220px;" />
+        <button onclick="loginInst()">প্রবেশ করুন</button>
+      </div>
+    </div>
+
+    <div id="dashBox" class="hidden">
+      <div class="card">
+        <h2 id="dashTitle"></h2>
+        <div class="stats">
+          <div class="stat">মোট শিক্ষার্থী: <strong id="stuCount">0</strong></div>
+          <div class="stat">মোট শিক্ষক/স্টাফ: <strong id="staffCount">0</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>নতুন সদস্য যুক্ত করুন</h3>
+        <div class="row">
+          <select id="role">
+            <option value="শিক্ষার্থী">শিক্ষার্থী</option>
+            <option value="শিক্ষক/স্টাফ">শিক্ষক/স্টাফ</option>
+          </select>
+          <input id="personName" placeholder="নাম" style="flex:1; min-width:160px;" />
+          <input id="personClass" placeholder="শ্রেণি/জামাত বা পদবি" style="flex:1; min-width:160px;" />
+          <button onclick="addMember()">যুক্ত করুন</button>
+        </div>
+        <table>
+          <thead><tr><th>নাম</th><th>ধরন</th><th>বিবরণ</th></tr></thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentInst = null;
+
+    function loadData() {
+      return JSON.parse(localStorage.getItem('amar_biddaloy_db') || '{}');
+    }
+    function saveData(db) {
+      localStorage.setItem('amar_biddaloy_db', JSON.stringify(db));
+    }
+
+    function loginInst() {
+      const name = document.getElementById('instName').value.trim();
+      if (!name) return alert('প্রতিষ্ঠানের নাম লিখুন');
+      currentInst = name;
+      const db = loadData();
+      if (!db[name]) db[name] = [];
+      saveData(db);
+      renderDash();
+    }
+
+    function logout() {
+      currentInst = null;
+      document.getElementById('dashBox').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('authBox').classList.remove('hidden');
+    }
+
+    function addMember() {
+      const role = document.getElementById('role').value;
+      const name = document.getElementById('personName').value.trim();
+      const info = document.getElementById('personClass').value.trim();
+      if (!name) return alert('নাম লিখুন');
+      const db = loadData();
+      db[currentInst].push({ role, name, info });
+      saveData(db);
+      document.getElementById('personName').value = '';
+      document.getElementById('personClass').value = '';
+      renderDash();
+    }
+
+    function renderDash() {
+      document.getElementById('authBox').classList.add('hidden');
+      document.getElementById('dashBox').classList.remove('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('dashTitle').innerText = currentInst + ' — ড্যাশবোর্ড';
+
+      const list = loadData()[currentInst] || [];
+      document.getElementById('stuCount').innerText = list.filter(x => x.role === 'শিক্ষার্থী').length;
+      document.getElementById('staffCount').innerText = list.filter(x => x.role !== 'শিক্ষার্থী').length;
+
+      document.getElementById('memberRows').innerHTML = list
+        .map(x => `<tr><td>${x.name}</td><td>${x.role}</td><td>${x.info || '-'}</td></tr>`)
+        .join('');
+    }
+  </script>
+</body>
+</html>
