@@ -40,6 +40,8 @@
     .preview-box { border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; text-align: center; background: #f8fafc; }
     .preview-box img { max-height: 90px; max-width: 100%; object-fit: contain; }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 600; }
+    .student-item { display: flex; gap: 12px; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); }
+    .student-thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
     .hidden { display: none !important; }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -90,6 +92,7 @@
     <div id="appBox" class="hidden">
       <div class="tabs">
         <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)" id="tabOverview"></button>
+        <button class="tab-btn" data-tab="students" onclick="switchTab('students', this)" id="tabStudents"></button>
         <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)" id="tabSettings"></button>
         <button class="tab-btn" data-tab="roles" onclick="switchTab('roles', this)" id="tabRoles"></button>
       </div>
@@ -106,11 +109,11 @@
         </div>
         <div style="margin-top:16px;" class="grid-3">
           <div class="preview-box">
-            <div style="font-size:12px;color:var(--muted);" id="lblLogo"></div>
+            <div style="font-size:12px;color:var(--muted);" class="lbl-logo"></div>
             <img id="ovLogoImg" class="hidden" />
           </div>
           <div class="preview-box">
-            <div style="font-size:12px;color:var(--muted);" id="lblSig"></div>
+            <div style="font-size:12px;color:var(--muted);" class="lbl-sig"></div>
             <img id="ovSigImg" class="hidden" />
           </div>
           <div class="preview-box">
@@ -118,6 +121,29 @@
             <strong id="ovSeqVal" style="font-size:20px;">0</strong>
           </div>
         </div>
+      </div>
+
+      <!-- Students -->
+      <div id="panel-students" class="card hidden">
+        <h3 id="secStudentAdd"></h3>
+        <div class="grid-3">
+          <input id="stuName" placeholder="শিক্ষার্থীর পুরো নাম *" />
+          <select id="stuDept" onchange="populateClasses()"></select>
+          <select id="stuClass"></select>
+          <select id="stuResidence">
+            <option value="অনাবাসিক">অনাবাসিক</option>
+            <option value="আবাসিক">আবাসিক</option>
+          </select>
+          <input id="stuPhone" placeholder="অভিভাবকের সচল মোবাইল *" />
+          <input type="file" id="stuPhoto" accept="image/*" />
+        </div>
+        <div style="margin-top:12px;">
+          <button onclick="addStudent()" id="btnAddStudent"></button>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid var(--border);" />
+        <h3 id="secStudentList"></h3>
+        <div id="studentList"></div>
       </div>
 
       <!-- Settings -->
@@ -140,7 +166,7 @@
         <h3 id="secAssets"></h3>
         <div class="grid-3">
           <div class="preview-box">
-            <strong id="lblLogo"></strong>
+            <strong class="lbl-logo"></strong>
             <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'logo_url', 'logo')" style="margin-top:8px;width:100%;" />
           </div>
           <div class="preview-box">
@@ -148,7 +174,7 @@
             <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'cover_url', 'cover')" style="margin-top:8px;width:100%;" />
           </div>
           <div class="preview-box">
-            <strong id="lblSig"></strong>
+            <strong class="lbl-sig"></strong>
             <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'principal_signature_url', 'signature')" style="margin-top:8px;width:100%;" />
           </div>
         </div>
@@ -178,24 +204,47 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYWd5eWpkcHR4b3VlbmRkcmVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjE4NTEsImV4cCI6MjExNDA5Nzg1MX0.nhplvlKcPyIofEA6RWAykEIFazeQ0Z7dFzAAlmBlfW8';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const DEPT_CONFIG = {
+      'মাদ্রাসা': {
+        'মক্তব বিভাগ': ['প্লে', 'নার্সারি', '১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি', '৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি', '৯ম শ্রেণি', '১০ম শ্রেণি'],
+        'নাজেরা বিভাগ': ['নাজেরা ১ম বর্ষ', 'নাজেরা ২য় বর্ষ'],
+        'হিফজ বিভাগ': ['নাযেরা/হুফফাজ', 'হিফজ ১ম বর্ষ', 'হিফজ ২য় বর্ষ', 'হিফজ ৩য় বর্ষ'],
+        'কিতাব বিভাগ': ['ইবতেদায়ী', 'তাইসির', 'মিজান', 'নাহবেমীর', 'হেদায়াতুন্নাহু', 'কাফিয়া', 'শরহে জামী', 'শরহে বেকায়া', 'জালালাইন', 'মেশকাত', 'তাকমিল'],
+        'ইফতা বিভাগ': ['ইফতা ১ম বর্ষ', 'ইফতা ২য় বর্ষ'],
+        'উলুমুল হাদিস বিভাগ': ['হাদিস ১ম বর্ষ', 'হাদিস ২য় বর্ষ'],
+        'তাফসীর বিভাগ': ['তাফসীর ১ম বর্ষ', 'তাফসীর ২য় বর্ষ'],
+        'দাওয়া বিভাগ': ['দাওয়া ১ম বর্ষ', 'দাওয়া ২য় বর্ষ (ঐচ্ছিক) ']
+      },
+      'স্কুল': {
+        'প্রাক-প্রাথমিক': ['প্লে', 'নার্সারি', 'কেজি'],
+        'প্রাথমিক': ['১ম শ্রেণি', '২য় শ্রেণি', '৩য় শ্রেণি', '৪র্থ শ্রেণি', '৫ম শ্রেণি'],
+        'নিম্ন মাধ্যমিক': ['৬ষ্ঠ শ্রেণি', '৭ম শ্রেণি', '৮ম শ্রেণি'],
+        'মাধ্যমিক': ['৯ম শ্রেণি', '১০ম শ্রেণি'],
+        'উচ্চ মাধ্যমিক': ['একাদশ', 'দ্বাদশ']
+      }
+    };
+
     const I18N = {
       bn: {
         login: 'লগইন', signup: 'নতুন প্রতিষ্ঠান নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও প্রবেশ',
-        overview: 'ড্যাশবোর্ড', settings: 'প্রতিষ্ঠান সেটিংস', roles: 'রোল ও এক্সেস',
+        overview: 'ড্যাশবোর্ড', students: 'শিক্ষার্থী', settings: 'প্রতিষ্ঠান সেটিংস', roles: 'রোল ও এক্সেস',
+        studentAdd: 'নতুন শিক্ষার্থী ভর্তি', addStudentBtn: 'ইউনিক আইডিসহ ভর্তি করুন', studentList: 'শিক্ষার্থী তালিকা',
         profile: 'প্রতিষ্ঠানের তথ্য', save: 'সংরক্ষণ করুন', assets: 'লোগো, কভার ও স্বাক্ষর',
         logo: 'লোগো', cover: 'কভার ছবি', sig: 'প্রিন্সিপালের স্বাক্ষর', seq: 'জেনারেটেড আইডি সংখ্যা',
         rolesSec: 'ব্যবহারকারীর রোল পরিচালনা', assign: 'রোল যুক্ত করুন', logout: 'লগআউট'
       },
       en: {
         login: 'Login', signup: 'Register Institution', submitLogin: 'Sign In', submitSignup: 'Register & Enter',
-        overview: 'Overview', settings: 'Settings', roles: 'Roles & Access',
+        overview: 'Overview', students: 'Students', settings: 'Settings', roles: 'Roles & Access',
+        studentAdd: 'Admit New Student', addStudentBtn: 'Admit with Unique ID', studentList: 'Student List',
         profile: 'Institution Profile', save: 'Save Changes', assets: 'Logo, Cover & Signature',
         logo: 'Logo', cover: 'Cover Photo', sig: 'Principal Signature', seq: 'Generated Student IDs',
         rolesSec: 'Staff Role Management', assign: 'Assign Role', logout: 'Logout'
       },
       ar: {
         login: 'تسجيل الدخول', signup: 'تسجيل مؤسسة جديدة', submitLogin: 'دخول', submitSignup: 'تسجيل ودخول',
-        overview: 'لوحة التحكم', settings: 'إعدادات المؤسسة', roles: 'الصلاحيات',
+        overview: 'لوحة التحكم', students: 'الطلاب', settings: 'إعدادات المؤسسة', roles: 'الصلاحيات',
+        studentAdd: 'تسجيل طالب جديد', addStudentBtn: 'تسجيل برقم فريد', studentList: 'قائمة الطلاب',
         profile: 'بيانات المؤسسة', save: 'حفظ التغييرات', assets: 'الشعار والغلاف والتوقيع',
         logo: 'الشعار', cover: 'صورة الغلاف', sig: 'توقيع المدير', seq: 'عدد الأرقام المولدة',
         rolesSec: 'إدارة أدوار الموظفين', assign: 'إضافة دور', logout: 'خروج'
@@ -219,14 +268,18 @@
       document.getElementById('authTitle').innerText = authMode === 'login' ? t.login : t.signup;
       document.getElementById('authSubmit').innerText = authMode === 'login' ? t.submitLogin : t.submitSignup;
       document.getElementById('tabOverview').innerText = t.overview;
+      document.getElementById('tabStudents').innerText = t.students;
       document.getElementById('tabSettings').innerText = t.settings;
       document.getElementById('tabRoles').innerText = t.roles;
+      document.getElementById('secStudentAdd').innerText = t.studentAdd;
+      document.getElementById('btnAddStudent').innerText = t.addStudentBtn;
+      document.getElementById('secStudentList').innerText = t.studentList;
       document.getElementById('secProfile').innerText = t.profile;
       document.getElementById('btnSaveProfile').innerText = t.save;
       document.getElementById('secAssets').innerText = t.assets;
-      document.querySelectorAll('#lblLogo').forEach(el => el.innerText = t.logo);
+      document.querySelectorAll('.lbl-logo').forEach(el => el.innerText = t.logo);
       document.getElementById('lblCover').innerText = t.cover;
-      document.querySelectorAll('#lblSig').forEach(el => el.innerText = t.sig);
+      document.querySelectorAll('.lbl-sig').forEach(el => el.innerText = t.sig);
       document.getElementById('lblIdSeq').innerText = t.seq;
       document.getElementById('secRoles').innerText = t.rolesSec;
       document.getElementById('btnAssignRole').innerText = t.assign;
@@ -309,7 +362,8 @@
       document.getElementById('logoutBtn').classList.remove('hidden');
 
       renderInstitution();
-      await loadRoles();
+      populateDepartments();
+      await Promise.all([loadRoles(), loadStudents()]);
     }
 
     function renderInstitution() {
@@ -343,6 +397,81 @@
       else { el.classList.add('hidden'); }
     }
 
+    function populateDepartments() {
+      const type = currentInst?.inst_type || 'মাদ্রাসা';
+      const depts = Object.keys(DEPT_CONFIG[type] || DEPT_CONFIG['মাদ্রাসা']);
+      const deptSel = document.getElementById('stuDept');
+      deptSel.innerHTML = depts.map(d => `<option value="${d}">${d}</option>`).join('');
+      populateClasses();
+    }
+
+    function populateClasses() {
+      const type = currentInst?.inst_type || 'মাদ্রাসা';
+      const dept = document.getElementById('stuDept').value;
+      const classes = DEPT_CONFIG[type]?.[dept] || [];
+      document.getElementById('stuClass').innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    async function addStudent() {
+      const name = document.getElementById('stuName').value.trim();
+      const phone = document.getElementById('stuPhone').value.trim();
+      if (!name || !phone) return alert('নাম ও অভিভাবকের মোবাইল নম্বর দিন');
+
+      const { data: code, error: codeErr } = await db.rpc('generate_unique_student_code', { p_inst_id: currentInst.id });
+      if (codeErr) return alert('আইডি তৈরি হয়নি: ' + codeErr.message);
+
+      let photoUrl = null;
+      const file = document.getElementById('stuPhoto').files[0];
+      if (file) {
+        const ext = file.name.split('.').pop();
+        const path = `${currentInst.id}/students/${code}-${Date.now()}.${ext}`;
+        const { error: upErr } = await db.storage.from('member-photos').upload(path, file, { upsert: true });
+        if (upErr) return alert('ছবি আপলোড ব্যর্থ: ' + upErr.message);
+        photoUrl = db.storage.from('member-photos').getPublicUrl(path).data.publicUrl;
+      }
+
+      const { error } = await db.from('students_staff').insert([{
+        institution_id: currentInst.id,
+        role: 'শিক্ষার্থী',
+        member_code: code,
+        name,
+        department: document.getElementById('stuDept').value,
+        class_or_designation: document.getElementById('stuClass').value,
+        residence_type: document.getElementById('stuResidence').value,
+        guardian_phone: phone,
+        photo_url: photoUrl
+      }]);
+      if (error) return alert('ভর্তি ব্যর্থ: ' + error.message);
+
+      document.getElementById('stuName').value = '';
+      document.getElementById('stuPhone').value = '';
+      document.getElementById('stuPhoto').value = '';
+      currentInst.student_id_seq = (currentInst.student_id_seq || 0) + 1;
+      document.getElementById('ovSeqVal').innerText = currentInst.student_id_seq;
+      await loadStudents();
+    }
+
+    async function loadStudents() {
+      const { data, error } = await db
+        .from('students_staff')
+        .select('*')
+        .eq('institution_id', currentInst.id)
+        .eq('role', 'শিক্ষার্থী')
+        .eq('is_expelled', false)
+        .order('created_at', { ascending: false });
+
+      if (error) return alert(error.message);
+      document.getElementById('studentList').innerHTML = (data || []).map(s => `
+        <div class="student-item">
+          ${s.photo_url ? `<img src="${s.photo_url}" class="student-thumb" alt="${s.name}" />` : '<div class="student-thumb"></div>'}
+          <div>
+            <strong>${s.name}</strong> <span class="pill">${s.member_code || '-'}</span>
+            <div style="font-size:13px;color:var(--muted);">${s.department || '-'} • ${s.class_or_designation || '-'} • ${s.residence_type || '-'} • ${s.guardian_phone || '-'}</div>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);">কোনো শিক্ষার্থী নেই</p>';
+    }
+
     async function saveProfile() {
       const payload = {
         name: document.getElementById('setName').value.trim(),
@@ -356,6 +485,7 @@
       if (error) return alert(error.message);
       currentInst = data;
       renderInstitution();
+      populateDepartments();
       alert('Saved');
     }
 
@@ -396,7 +526,7 @@
     }
 
     function switchTab(name, btn) {
-      ['overview', 'settings', 'roles'].forEach(t => document.getElementById('panel-' + t).classList.toggle('hidden', t !== name));
+      ['overview', 'students', 'settings', 'roles'].forEach(t => document.getElementById('panel-' + t).classList.toggle('hidden', t !== name));
       document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
