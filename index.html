@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আমার বিদ্যালয় — স্কুল ও মাদ্রাসা ম্যানেজমেন্ট</title>
+  <title>আমার বিদ্যালয় — ERP</title>
   <style>
     :root {
       --primary: #14532d;
@@ -13,324 +13,162 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #dc2626;
-      --warn: #d97706;
     }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
     header {
-      background: var(--primary); color: #fff; padding: 14px 18px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      position: sticky; top: 0; z-index: 20;
+      background: linear-gradient(135deg, #0f3d21, #166534);
+      color: #fff; padding: 14px 18px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 20;
     }
-    .brand { font-size: 18px; font-weight: 700; }
-    .brand small { display: block; font-size: 12px; font-weight: 400; opacity: 0.85; }
-    .container { max-width: 1060px; margin: 18px auto; padding: 0 14px 40px; }
-    .card { background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); border: 1px solid var(--border); }
-    h2, h3 { margin: 0 0 12px; }
-    p { margin: 0 0 12px; color: var(--muted); }
-    input, select, textarea, button {
-      padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; font-family: inherit;
-    }
-    input:focus, select:focus, textarea:focus { outline: 2px solid #86efac; border-color: var(--accent); }
-    button { background: var(--accent); color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button:hover { opacity: 0.93; }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,0.4); }
+    .container { max-width: 1080px; margin: 18px auto; padding: 0 14px 48px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.05); }
+    .cover-banner { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--border); }
+    input, select, button { padding: 10px 12px; border-radius: 9px; border: 1px solid #cbd5e1; font-size: 14px; font-family: inherit; }
+    button { background: var(--accent); color: #fff; border: none; font-weight: 600; cursor: pointer; }
     button.secondary { background: #334155; }
     button.outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-    button.danger { background: var(--danger); }
-    button.warn { background: var(--warn); }
-    button.sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
-    .stat { background: #ecfdf5; border: 1px solid #bbf7d0; padding: 14px; border-radius: 10px; }
-    .stat.blue { background: #eff6ff; border-color: #bfdbfe; }
-    .stat.amber { background: #fffbeb; border-color: #fde68a; }
-    .stat.purple { background: #f5f3ff; border-color: #ddd6fe; }
-    .stat span { display: block; font-size: 12px; color: var(--muted); }
-    .stat strong { font-size: 22px; color: var(--text); }
+    button.sm { padding: 6px 10px; font-size: 12px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
     .tab-btn { background: #fff; color: var(--text); border: 1px solid var(--border); white-space: nowrap; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { background: #f8fafc; font-weight: 600; color: #334155; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .b-green { background: #dcfce7; color: #166534; }
-    .b-red { background: #fee2e2; color: #991b1b; }
-    .b-amber { background: #fef3c7; color: #92400e; }
-    .b-blue { background: #dbeafe; color: #1e40af; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .preview-box { border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; text-align: center; background: #f8fafc; }
+    .preview-box img { max-height: 90px; max-width: 100%; object-fit: contain; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 600; }
     .hidden { display: none !important; }
-    .notice-item { border-left: 4px solid var(--accent); background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 10px; }
-    @media print {
-      header, .tabs, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: none; padding: 0; }
-    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <span id="hdrInstName">আমার বিদ্যালয়</span>
-      <small id="hdrInstSub">স্কুল ও মাদ্রাসা ম্যানেজমেন্ট প্ল্যাটফর্ম</small>
+    <div class="brand-wrap">
+      <img id="hdrLogo" class="brand-logo hidden" alt="Logo" />
+      <div>
+        <strong id="hdrName">আমার বিদ্যালয়</strong>
+        <div id="hdrSub" style="font-size:12px;opacity:.85;">ERP Platform</div>
+      </div>
     </div>
-    <div class="row no-print">
-      <button id="printBtn" class="outline sm hidden" onclick="window.print()">প্রিন্ট / PDF</button>
+    <div class="row">
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
       <button id="logoutBtn" class="secondary sm hidden" onclick="logout()">লগআউট</button>
     </div>
   </header>
 
   <div class="container">
-    <!-- Auth Box -->
-    <div id="authBox" class="card" style="max-width:480px; margin:30px auto;">
-      <div class="row" style="margin-bottom:14px;">
-        <button id="modeLoginBtn" class="tab-btn active" onclick="setAuthMode('login')">লগইন</button>
-        <button id="modeSignupBtn" class="tab-btn" onclick="setAuthMode('signup')">নতুন প্রতিষ্ঠান নিবন্ধন</button>
+    <!-- Auth -->
+    <div id="authBox" class="card" style="max-width:500px;margin:28px auto;">
+      <div class="row" style="margin-bottom:12px;">
+        <button id="btnModeLogin" class="tab-btn active" onclick="setAuthMode('login')"></button>
+        <button id="btnModeSignup" class="tab-btn" onclick="setAuthMode('signup')"></button>
       </div>
-      <h2 id="authHeading">প্রতিষ্ঠান লগইন</h2>
-      <p id="authDesc">আপনার প্রতিষ্ঠানের ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
-      <div style="display:grid; gap:10px;">
-        <input id="signupInstName" class="hidden" placeholder="প্রতিষ্ঠানের নাম (যেমন: দারুল উলুম মাদ্রাসা)" />
-        <input id="signupPhone" class="hidden" placeholder="প্রতিষ্ঠানের মোবাইল নম্বর (ঐচ্ছিক)" />
-        <input id="authEmail" type="email" placeholder="ইমেইল ঠিকানা" />
-        <input id="authPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" />
-        <button id="authSubmitBtn" onclick="handleAuth()">লগইন করুন</button>
+      <h2 id="authTitle"></h2>
+      <div style="display:grid;gap:10px;">
+        <div id="signupFields" class="hidden" style="display:grid;gap:10px;">
+          <input id="regInstName" placeholder="প্রতিষ্ঠানের নাম" />
+          <select id="regInstType">
+            <option value="মাদ্রাসা">মাদ্রাসা</option>
+            <option value="স্কুল">স্কুল</option>
+          </select>
+          <input id="regPhone" placeholder="মোবাইল নম্বর" />
+        </div>
+        <input id="authEmail" type="email" placeholder="Email" />
+        <input id="authPassword" type="password" placeholder="Password" />
+        <button id="authSubmit" onclick="handleAuth()"></button>
       </div>
     </div>
 
     <!-- Main App -->
     <div id="appBox" class="hidden">
-      <div class="tabs no-print">
-        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)">ড্যাশবোর্ড</button>
-        <button class="tab-btn" data-tab="members" onclick="switchTab('members', this)">শিক্ষার্থী ও শিক্ষক</button>
-        <button class="tab-btn" data-tab="attendance" onclick="switchTab('attendance', this)">দৈনিক হাজিরা</button>
-        <button class="tab-btn" data-tab="fees" onclick="switchTab('fees', this)">ফি ও রসিদ</button>
-        <button class="tab-btn" data-tab="exams" onclick="switchTab('exams', this)">পরীক্ষা ও ফলাফল</button>
-        <button class="tab-btn" data-tab="notices" onclick="switchTab('notices', this)">নোটিশ বোর্ড</button>
-        <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)">প্রতিষ্ঠান সেটিংস</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview', this)" id="tabOverview"></button>
+        <button class="tab-btn" data-tab="settings" onclick="switchTab('settings', this)" id="tabSettings"></button>
+        <button class="tab-btn" data-tab="roles" onclick="switchTab('roles', this)" id="tabRoles"></button>
       </div>
 
-      <!-- 1. Overview -->
-      <div id="tab-overview" class="tab-panel">
-        <div class="card">
-          <h2 id="welcomeTitle">স্বাগতম</h2>
-          <p id="instMetaText"></p>
-          <div class="stats">
-            <div class="stat"><span>মোট শিক্ষার্থী</span><strong id="stStudents">0</strong></div>
-            <div class="stat blue"><span>মোট শিক্ষক/স্টাফ</span><strong id="stStaff">0</strong></div>
-            <div class="stat amber"><span>আজকের উপস্থিতি</span><strong id="stTodayAtt">0</strong></div>
-            <div class="stat purple"><span>মোট আদায়কৃত ফি</span><strong id="stTotalPaid">৳ 0</strong></div>
+      <!-- Overview -->
+      <div id="panel-overview" class="card">
+        <img id="coverPreviewBanner" class="cover-banner hidden" alt="Cover" />
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 id="ovName" style="margin:0;"></h2>
+            <p id="ovMeta" style="margin:6px 0 0;color:var(--muted);"></p>
           </div>
+          <span class="pill" id="ovTypeBadge"></span>
         </div>
-        <div class="card">
-          <h3>সাম্প্রতিক নোটিশ</h3>
-          <div id="overviewNotices"></div>
-        </div>
-      </div>
-
-      <!-- 2. Members -->
-      <div id="tab-members" class="tab-panel hidden">
-        <div class="card no-print">
-          <h3 id="memberFormTitle">নতুন শিক্ষার্থী / শিক্ষক যুক্ত করুন</h3>
-          <input type="hidden" id="editMemberId" />
-          <div class="grid-3">
-            <select id="mRole">
-              <option value="শিক্ষার্থী">শিক্ষার্থী</option>
-              <option value="শিক্ষক/স্টাফ">শিক্ষক/স্টাফ</option>
-            </select>
-            <input id="mRoll" placeholder="রোল / আইডি নং" />
-            <input id="mName" placeholder="পুরো নাম *" />
-            <input id="mClass" placeholder="শ্রেণি/জামাত বা পদবি" />
-            <input id="mSection" placeholder="শাখা / বিভাগ (ঐচ্ছিক)" />
-            <input id="mPhone" placeholder="মোবাইল নম্বর" />
-            <input id="mAddress" placeholder="ঠিকানা (ঐচ্ছিক)" />
+        <div style="margin-top:16px;" class="grid-3">
+          <div class="preview-box">
+            <div style="font-size:12px;color:var(--muted);" id="lblLogo"></div>
+            <img id="ovLogoImg" class="hidden" />
           </div>
-          <div class="row" style="margin-top:12px;">
-            <button onclick="saveMember()">সংরক্ষণ করুন</button>
-            <button id="cancelEditBtn" class="outline hidden" onclick="resetMemberForm()">বাতিল</button>
+          <div class="preview-box">
+            <div style="font-size:12px;color:var(--muted);" id="lblSig"></div>
+            <img id="ovSigImg" class="hidden" />
           </div>
-        </div>
-
-        <div class="card">
-          <div class="row no-print" style="justify-content:space-between; margin-bottom:10px;">
-            <h3 style="margin:0;">সদস্য তালিকা</h3>
-            <div class="row">
-              <select id="filterRole" onchange="renderMembers()">
-                <option value="ALL">সকল ধরন</option>
-                <option value="শিক্ষার্থী">শুধু শিক্ষার্থী</option>
-                <option value="শিক্ষক/স্টাফ">শুধু শিক্ষক/স্টাফ</option>
-              </select>
-              <input id="searchMember" placeholder="নাম, রোল বা শ্রেণি খুঁজুন..." oninput="renderMembers()" />
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>রোল/আইডি</th>
-                  <th>নাম</th>
-                  <th>ধরন</th>
-                  <th>শ্রেণি/পদবি</th>
-                  <th>শাখা</th>
-                  <th>মোবাইল</th>
-                  <th class="no-print">অ্যাকশন</th>
-                </tr>
-              </thead>
-              <tbody id="memberRows"></tbody>
-            </table>
+          <div class="preview-box">
+            <div style="font-size:12px;color:var(--muted);" id="lblIdSeq"></div>
+            <strong id="ovSeqVal" style="font-size:20px;">0</strong>
           </div>
         </div>
       </div>
 
-      <!-- 3. Attendance -->
-      <div id="tab-attendance" class="tab-panel hidden">
-        <div class="card">
-          <h3>দৈনিক হাজিরা গ্রহণ</h3>
-          <div class="row no-print" style="margin-bottom:12px;">
-            <input type="date" id="attDate" onchange="loadAttendance()" />
-            <select id="attRoleFilter" onchange="renderAttendanceSheet()">
-              <option value="শিক্ষার্থী">শিক্ষার্থী</option>
-              <option value="শিক্ষক/স্টাফ">শিক্ষক/স্টাফ</option>
-            </select>
-            <input id="attClassFilter" placeholder="শ্রেণি ফিল্টার (ঐচ্ছিক)" oninput="renderAttendanceSheet()" />
-            <button class="outline sm" onclick="markAllAtt('উপস্থিত')">সবাই উপস্থিত</button>
+      <!-- Settings -->
+      <div id="panel-settings" class="card hidden">
+        <h3 id="secProfile"></h3>
+        <div class="grid-2">
+          <input id="setName" placeholder="নাম" />
+          <select id="setType">
+            <option value="মাদ্রাসা">মাদ্রাসা</option>
+            <option value="স্কুল">স্কুল</option>
+          </select>
+          <input id="setPhone" placeholder="ফোন" />
+          <input id="setEiin" placeholder="EIIN / কোড" />
+          <input id="setPrefix" placeholder="ID Prefix (e.g. MDR/STD)" />
+          <input id="setAddress" placeholder="ঠিকানা" />
+        </div>
+        <div style="margin-top:12px;"><button onclick="saveProfile()" id="btnSaveProfile"></button></div>
+
+        <hr style="margin:20px 0;border:none;border-top:1px solid var(--border);" />
+        <h3 id="secAssets"></h3>
+        <div class="grid-3">
+          <div class="preview-box">
+            <strong id="lblLogo"></strong>
+            <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'logo_url', 'logo')" style="margin-top:8px;width:100%;" />
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>রোল/আইডি</th>
-                  <th>নাম</th>
-                  <th>শ্রেণি/পদবি</th>
-                  <th>অবস্থা</th>
-                </tr>
-              </thead>
-              <tbody id="attRows"></tbody>
-            </table>
+          <div class="preview-box">
+            <strong id="lblCover"></strong>
+            <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'cover_url', 'cover')" style="margin-top:8px;width:100%;" />
+          </div>
+          <div class="preview-box">
+            <strong id="lblSig"></strong>
+            <input type="file" accept="image/*" onchange="uploadAsset(this.files[0], 'principal_signature_url', 'signature')" style="margin-top:8px;width:100%;" />
           </div>
         </div>
       </div>
 
-      <!-- 4. Fees -->
-      <div id="tab-fees" class="tab-panel hidden">
-        <div class="card no-print">
-          <h3>ফি / বেতন এন্ট্রি</h3>
-          <div class="grid-3">
-            <select id="feeMemberSelect"></select>
-            <input id="feeTitle" placeholder="ফি-এর বিবরণ (যেমন: জানুয়ারি বেতন)" />
-            <input id="feeAmount" type="number" placeholder="মোট টাকা" />
-            <input id="feePaid" type="number" placeholder="পরিশোধিত টাকা" />
-          </div>
-          <div style="margin-top:12px;">
-            <button onclick="addFeeRecord()">রসিদ সংরক্ষণ করুন</button>
-          </div>
+      <!-- Roles -->
+      <div id="panel-roles" class="card hidden">
+        <h3 id="secRoles"></h3>
+        <p style="color:var(--muted);font-size:13px;">Supabase Auth → Users থেকে পাওয়া User UUID দিয়ে সহ-পরিচালক/শিক্ষক/হিসাবরক্ষকের রোল যুক্ত করুন।</p>
+        <div class="grid-3">
+          <input id="roleUserId" placeholder="User UUID" />
+          <select id="roleName">
+            <option value="principal">Principal / মুহতামিম</option>
+            <option value="accountant">Accountant / হিসাবরক্ষক</option>
+            <option value="teacher">Teacher / শিক্ষক</option>
+            <option value="staff">Staff / স্টাফ</option>
+          </select>
+          <button onclick="assignRole()" id="btnAssignRole"></button>
         </div>
-
-        <div class="card">
-          <h3>ফি ও মানি রসিদ তালিকা</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>রসিদ নং</th>
-                  <th>শিক্ষার্থী</th>
-                  <th>বিবরণ</th>
-                  <th>মোট</th>
-                  <th>পরিশোধিত</th>
-                  <th>বকেয়া</th>
-                  <th>অবস্থা</th>
-                  <th class="no-print">রসিদ</th>
-                </tr>
-              </thead>
-              <tbody id="feeRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Exams -->
-      <div id="tab-exams" class="tab-panel hidden">
-        <div class="card no-print">
-          <h3>পরীক্ষার নম্বর এন্ট্রি</h3>
-          <div class="grid-3">
-            <select id="examMemberSelect"></select>
-            <input id="examName" placeholder="পরীক্ষার নাম (যেমন: ১ম সাময়িক ২০২৬)" />
-            <input id="examSubject" placeholder="বিষয় (যেমন: বাংলা / কুরআন)" />
-            <input id="examMarks" type="number" placeholder="প্রাপ্ত নম্বর" />
-            <input id="examTotal" type="number" value="100" placeholder="পূর্ণমান" />
-          </div>
-          <div style="margin-top:12px;">
-            <button onclick="addExamResult()">নম্বর যুক্ত করুন</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>ফলাফল শিট</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>পরীক্ষা</th>
-                  <th>শিক্ষার্থী (রোল)</th>
-                  <th>বিষয়</th>
-                  <th>নম্বর</th>
-                  <th>শতাংশ</th>
-                  <th>গ্রেড</th>
-                  <th class="no-print">মুছুন</th>
-                </tr>
-              </thead>
-              <tbody id="examRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Notices -->
-      <div id="tab-notices" class="tab-panel hidden">
-        <div class="card no-print">
-          <h3>নতুন নোটিশ প্রকাশ করুন</h3>
-          <div style="display:grid; gap:10px;">
-            <input id="noticeTitle" placeholder="নোটিশের শিরোনাম" />
-            <textarea id="noticeBody" rows="3" placeholder="বিস্তারিত বিবরণ লিখুন..."></textarea>
-            <div><button onclick="addNotice()">প্রকাশ করুন</button></div>
-          </div>
-        </div>
-        <div class="card">
-          <h3>সকল নোটিশ</h3>
-          <div id="noticeList"></div>
-        </div>
-      </div>
-
-      <!-- 7. Settings -->
-      <div id="tab-settings" class="tab-panel hidden">
-        <div class="card">
-          <h3>প্রতিষ্ঠানের প্রোফাইল ও তথ্য</h3>
-          <div class="grid-2">
-            <div>
-              <label>প্রতিষ্ঠানের নাম</label>
-              <input id="setInstName" style="width:100%; margin-top:4px;" />
-            </div>
-            <div>
-              <label>মোবাইল নম্বর</label>
-              <input id="setInstPhone" style="width:100%; margin-top:4px;" />
-            </div>
-            <div>
-              <label>EIIN / নিবন্ধন কোড</label>
-              <input id="setInstEiin" style="width:100%; margin-top:4px;" />
-            </div>
-            <div>
-              <label>ঠিকানা</label>
-              <input id="setInstAddress" style="width:100%; margin-top:4px;" />
-            </div>
-          </div>
-          <div style="margin-top:14px;">
-            <button onclick="updateInstitution()">তথ্য আপডেট করুন</button>
-          </div>
-        </div>
+        <div id="roleList" style="margin-top:14px;"></div>
       </div>
     </div>
   </div>
@@ -340,514 +178,238 @@
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYWd5eWpkcHR4b3VlbmRkcmVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjE4NTEsImV4cCI6MjExNDA5Nzg1MX0.nhplvlKcPyIofEA6RWAykEIFazeQ0Z7dFzAAlmBlfW8';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    const I18N = {
+      bn: {
+        login: 'লগইন', signup: 'নতুন প্রতিষ্ঠান নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও প্রবেশ',
+        overview: 'ড্যাশবোর্ড', settings: 'প্রতিষ্ঠান সেটিংস', roles: 'রোল ও এক্সেস',
+        profile: 'প্রতিষ্ঠানের তথ্য', save: 'সংরক্ষণ করুন', assets: 'লোগো, কভার ও স্বাক্ষর',
+        logo: 'লোগো', cover: 'কভার ছবি', sig: 'প্রিন্সিপালের স্বাক্ষর', seq: 'জেনারেটেড আইডি সংখ্যা',
+        rolesSec: 'ব্যবহারকারীর রোল পরিচালনা', assign: 'রোল যুক্ত করুন', logout: 'লগআউট'
+      },
+      en: {
+        login: 'Login', signup: 'Register Institution', submitLogin: 'Sign In', submitSignup: 'Register & Enter',
+        overview: 'Overview', settings: 'Settings', roles: 'Roles & Access',
+        profile: 'Institution Profile', save: 'Save Changes', assets: 'Logo, Cover & Signature',
+        logo: 'Logo', cover: 'Cover Photo', sig: 'Principal Signature', seq: 'Generated Student IDs',
+        rolesSec: 'Staff Role Management', assign: 'Assign Role', logout: 'Logout'
+      },
+      ar: {
+        login: 'تسجيل الدخول', signup: 'تسجيل مؤسسة جديدة', submitLogin: 'دخول', submitSignup: 'تسجيل ودخول',
+        overview: 'لوحة التحكم', settings: 'إعدادات المؤسسة', roles: 'الصلاحيات',
+        profile: 'بيانات المؤسسة', save: 'حفظ التغييرات', assets: 'الشعار والغلاف والتوقيع',
+        logo: 'الشعار', cover: 'صورة الغلاف', sig: 'توقيع المدير', seq: 'عدد الأرقام المولدة',
+        rolesSec: 'إدارة أدوار الموظفين', assign: 'إضافة دور', logout: 'خروج'
+      }
+    };
+
+    let currentLang = 'bn';
     let authMode = 'login';
     let currentUser = null;
     let currentInst = null;
-    let members = [];
-    let attendanceMap = {};
-    let feeRecords = [];
-    let examResults = [];
-    let notices = [];
+    let myRole = 'principal';
+
+    function applyTexts() {
+      const t = I18N[currentLang] || I18N.bn;
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langSelect').value = currentLang;
+
+      document.getElementById('btnModeLogin').innerText = t.login;
+      document.getElementById('btnModeSignup').innerText = t.signup;
+      document.getElementById('authTitle').innerText = authMode === 'login' ? t.login : t.signup;
+      document.getElementById('authSubmit').innerText = authMode === 'login' ? t.submitLogin : t.submitSignup;
+      document.getElementById('tabOverview').innerText = t.overview;
+      document.getElementById('tabSettings').innerText = t.settings;
+      document.getElementById('tabRoles').innerText = t.roles;
+      document.getElementById('secProfile').innerText = t.profile;
+      document.getElementById('btnSaveProfile').innerText = t.save;
+      document.getElementById('secAssets').innerText = t.assets;
+      document.querySelectorAll('#lblLogo').forEach(el => el.innerText = t.logo);
+      document.getElementById('lblCover').innerText = t.cover;
+      document.querySelectorAll('#lblSig').forEach(el => el.innerText = t.sig);
+      document.getElementById('lblIdSeq').innerText = t.seq;
+      document.getElementById('secRoles').innerText = t.rolesSec;
+      document.getElementById('btnAssignRole').innerText = t.assign;
+      document.getElementById('logoutBtn').innerText = t.logout;
+    }
+
+    async function changeLanguage(lang) {
+      currentLang = lang;
+      applyTexts();
+      if (currentInst) {
+        await db.from('institutions').update({ default_lang: lang }).eq('id', currentInst.id);
+        currentInst.default_lang = lang;
+      }
+    }
 
     function setAuthMode(mode) {
       authMode = mode;
-      const isSignup = mode === 'signup';
-      document.getElementById('modeLoginBtn').classList.toggle('active', !isSignup);
-      document.getElementById('modeSignupBtn').classList.toggle('active', isSignup);
-      document.getElementById('signupInstName').classList.toggle('hidden', !isSignup);
-      document.getElementById('signupPhone').classList.toggle('hidden', !isSignup);
-      document.getElementById('authHeading').innerText = isSignup ? 'নতুন প্রতিষ্ঠান নিবন্ধন' : 'প্রতিষ্ঠান লগইন';
-      document.getElementById('authDesc').innerText = isSignup
-        ? 'আপনার স্কুল বা মাদ্রাসার জন্য একটি নিরাপদ অ্যাডমিন অ্যাকাউন্ট তৈরি করুন।'
-        : 'আপনার প্রতিষ্ঠানের ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।';
-      document.getElementById('authSubmitBtn').innerText = isSignup ? 'নিবন্ধন ও প্রবেশ করুন' : 'লগইন করুন';
+      document.getElementById('btnModeLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('btnModeSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('signupFields').classList.toggle('hidden', mode !== 'signup');
+      applyTexts();
     }
 
     async function handleAuth() {
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
-      if (!email || !password) return alert('ইমেইল ও পাসওয়ার্ড দিন');
+      if (!email || !password) return alert('Email & Password required');
 
       if (authMode === 'signup') {
-        const instName = document.getElementById('signupInstName').value.trim();
-        const phone = document.getElementById('signupPhone').value.trim();
-        if (!instName) return alert('প্রতিষ্ঠানের নাম লিখুন');
-
+        const instName = document.getElementById('regInstName').value.trim();
+        const instType = document.getElementById('regInstType').value;
+        const phone = document.getElementById('regPhone').value.trim();
+        if (!instName) return alert('Institution name required');
         const { data, error } = await db.auth.signUp({
-          email,
-          password,
-          options: { data: { inst_name: instName, phone } }
+          email, password,
+          options: { data: { inst_name: instName, inst_type: instType, phone, lang: currentLang } }
         });
-        if (error) return alert('নিবন্ধন ব্যর্থ: ' + error.message);
-        if (!data.session) {
-          return alert('অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল ভেরিফিকেশন চালু থাকলে ইমেইল চেক করে লগইন করুন।');
-        }
+        if (error) return alert(error.message);
+        if (!data.session) return alert('Account created. Please verify email if enabled.');
         await initSession(data.session.user);
       } else {
         const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error) return alert('লগইন ব্যর্থ: ' + error.message);
+        if (error) return alert(error.message);
         await initSession(data.user);
       }
     }
 
-    async function logout() {
-      await db.auth.signOut();
-      currentUser = null;
-      currentInst = null;
-      document.getElementById('appBox').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('printBtn').classList.add('hidden');
-      document.getElementById('authBox').classList.remove('hidden');
-      document.getElementById('hdrInstName').innerText = 'আমার বিদ্যালয়';
-      document.getElementById('hdrInstSub').innerText = 'স্কুল ও মাদ্রাসা ম্যানেজমেন্ট প্ল্যাটফর্ম';
-    }
-
     async function initSession(user) {
       currentUser = user;
-      let { data: instList, error } = await db
-        .from('institutions')
-        .select('*')
-        .eq('owner_id', user.id)
-        .limit(1);
+      let { data: list, error } = await db.from('institutions').select('*').eq('owner_id', user.id).limit(1);
+      if (error) return alert(error.message);
 
-      if (error) return alert('প্রতিষ্ঠান তথ্য লোড হয়নি: ' + error.message);
-
-      if (!instList || instList.length === 0) {
-        const defaultName = user.user_metadata?.inst_name || 'আমার প্রতিষ্ঠান';
-        const defaultPhone = user.user_metadata?.phone || null;
-        const { data: created, error: insErr } = await db
-          .from('institutions')
-          .insert([{ owner_id: user.id, name: defaultName, phone: defaultPhone }])
-          .select()
-          .single();
-        if (insErr) return alert('প্রতিষ্ঠান প্রোফাইল তৈরি হয়নি: ' + insErr.message);
+      if (!list || !list.length) {
+        const { data: created, error: cErr } = await db.from('institutions').insert([{
+          owner_id: user.id,
+          name: user.user_metadata?.inst_name || 'আমার প্রতিষ্ঠান',
+          inst_type: user.user_metadata?.inst_type || 'মাদ্রাসা',
+          phone: user.user_metadata?.phone || null,
+          default_lang: user.user_metadata?.lang || currentLang
+        }]).select().single();
+        if (cErr) return alert(cErr.message);
         currentInst = created;
       } else {
-        currentInst = instList[0];
+        currentInst = list[0];
       }
+
+      currentLang = currentInst.default_lang || 'bn';
+      applyTexts();
+
+      const { data: roleRow } = await db
+        .from('institution_staff_roles')
+        .select('role_name')
+        .eq('institution_id', currentInst.id)
+        .eq('user_id', user.id)
+        .maybeSingle();
+      myRole = currentInst.owner_id === user.id ? 'principal' : (roleRow?.role_name || 'teacher');
 
       document.getElementById('authBox').classList.add('hidden');
       document.getElementById('appBox').classList.remove('hidden');
       document.getElementById('logoutBtn').classList.remove('hidden');
-      document.getElementById('printBtn').classList.remove('hidden');
-      document.getElementById('attDate').value = new Date().toISOString().slice(0, 10);
 
-      applyInstitutionUI();
-      await refreshAllData();
+      renderInstitution();
+      await loadRoles();
     }
 
-    function applyInstitutionUI() {
-      document.getElementById('hdrInstName').innerText = currentInst.name;
-      document.getElementById('hdrInstSub').innerText = currentInst.address || 'প্রতিষ্ঠান ড্যাশবোর্ড';
-      document.getElementById('welcomeTitle').innerText = currentInst.name + ' — ড্যাশবোর্ড';
-      document.getElementById('instMetaText').innerText =
-        `ঠিকানা: ${currentInst.address || 'দেওয়া হয়নি'} | ফোন: ${currentInst.phone || 'দেওয়া হয়নি'} | EIIN/কোড: ${currentInst.eiin_or_code || '-'}`;
+    function renderInstitution() {
+      document.getElementById('hdrName').innerText = currentInst.name;
+      document.getElementById('hdrSub').innerText = `${currentInst.inst_type} • ${currentInst.address || ''}`;
+      document.getElementById('ovName').innerText = currentInst.name;
+      document.getElementById('ovMeta').innerText = `${currentInst.phone || '-'} | EIIN: ${currentInst.eiin_or_code || '-'}`;
+      document.getElementById('ovTypeBadge').innerText = currentInst.inst_type;
+      document.getElementById('ovSeqVal').innerText = currentInst.student_id_seq || 0;
 
-      document.getElementById('setInstName').value = currentInst.name || '';
-      document.getElementById('setInstPhone').value = currentInst.phone || '';
-      document.getElementById('setInstEiin').value = currentInst.eiin_or_code || '';
-      document.getElementById('setInstAddress').value = currentInst.address || '';
+      setImg('hdrLogo', currentInst.logo_url);
+      setImg('ovLogoImg', currentInst.logo_url);
+      setImg('coverPreviewBanner', currentInst.cover_url);
+      setImg('ovSigImg', currentInst.principal_signature_url);
+
+      document.getElementById('setName').value = currentInst.name || '';
+      document.getElementById('setType').value = currentInst.inst_type || 'মাদ্রাসা';
+      document.getElementById('setPhone').value = currentInst.phone || '';
+      document.getElementById('setEiin').value = currentInst.eiin_or_code || '';
+      document.getElementById('setPrefix').value = currentInst.student_id_prefix || 'STD';
+      document.getElementById('setAddress').value = currentInst.address || '';
+
+      const canManageSettings = myRole === 'principal';
+      document.querySelector('[data-tab="settings"]').classList.toggle('hidden', !canManageSettings);
+      document.querySelector('[data-tab="roles"]').classList.toggle('hidden', !canManageSettings);
     }
 
-    async function updateInstitution() {
-      const name = document.getElementById('setInstName').value.trim();
-      if (!name) return alert('প্রতিষ্ঠানের নাম খালি রাখা যাবে না');
+    function setImg(id, url) {
+      const el = document.getElementById(id);
+      if (url) { el.src = url; el.classList.remove('hidden'); }
+      else { el.classList.add('hidden'); }
+    }
+
+    async function saveProfile() {
       const payload = {
-        name,
-        phone: document.getElementById('setInstPhone').value.trim() || null,
-        eiin_or_code: document.getElementById('setInstEiin').value.trim() || null,
-        address: document.getElementById('setInstAddress').value.trim() || null
+        name: document.getElementById('setName').value.trim(),
+        inst_type: document.getElementById('setType').value,
+        phone: document.getElementById('setPhone').value.trim() || null,
+        eiin_or_code: document.getElementById('setEiin').value.trim() || null,
+        student_id_prefix: document.getElementById('setPrefix').value.trim() || 'STD',
+        address: document.getElementById('setAddress').value.trim() || null
       };
-      const { data, error } = await db
-        .from('institutions')
-        .update(payload)
-        .eq('id', currentInst.id)
-        .select()
-        .single();
-      if (error) return alert('আপডেট ব্যর্থ: ' + error.message);
+      const { data, error } = await db.from('institutions').update(payload).eq('id', currentInst.id).select().single();
+      if (error) return alert(error.message);
       currentInst = data;
-      applyInstitutionUI();
-      alert('প্রতিষ্ঠানের তথ্য সফলভাবে আপডেট হয়েছে');
+      renderInstitution();
+      alert('Saved');
     }
 
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    async function uploadAsset(file, column, tag) {
+      if (!file) return;
+      const ext = file.name.split('.').pop();
+      const path = `${currentInst.id}/${tag}-${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from('institution-assets').upload(path, file, { upsert: true });
+      if (upErr) return alert('Upload error: ' + upErr.message);
+
+      const { data: pub } = db.storage.from('institution-assets').getPublicUrl(path);
+      const { data, error } = await db.from('institutions').update({ [column]: pub.publicUrl }).eq('id', currentInst.id).select().single();
+      if (error) return alert(error.message);
+      currentInst = data;
+      renderInstitution();
+    }
+
+    async function assignRole() {
+      const userId = document.getElementById('roleUserId').value.trim();
+      const roleName = document.getElementById('roleName').value;
+      if (!userId) return alert('User UUID required');
+      const { error } = await db.from('institution_staff_roles').upsert([{
+        institution_id: currentInst.id,
+        user_id: userId,
+        role_name: roleName,
+        permissions: { all: roleName === 'principal' }
+      }], { onConflict: 'institution_id,user_id' });
+      if (error) return alert(error.message);
+      document.getElementById('roleUserId').value = '';
+      await loadRoles();
+    }
+
+    async function loadRoles() {
+      const { data } = await db.from('institution_staff_roles').select('*').eq('institution_id', currentInst.id);
+      document.getElementById('roleList').innerHTML = (data || [])
+        .map(r => `<div style="padding:8px;border-bottom:1px solid var(--border);"><strong>${r.role_name}</strong> — <code>${r.user_id}</code></div>`)
+        .join('') || '<p style="color:var(--muted);">No extra roles assigned.</p>';
+    }
+
+    function switchTab(name, btn) {
+      ['overview', 'settings', 'roles'].forEach(t => document.getElementById('panel-' + t).classList.toggle('hidden', t !== name));
       document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
       btn.classList.add('active');
     }
 
-    async function refreshAllData() {
-      const [mRes, fRes, eRes, nRes] = await Promise.all([
-        db.from('students_staff').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false }),
-        db.from('fee_records').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false }),
-        db.from('exam_results').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false }),
-        db.from('notices').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false })
-      ]);
-
-      members = mRes.data || [];
-      feeRecords = fRes.data || [];
-      examResults = eRes.data || [];
-      notices = nRes.data || [];
-
-      populateStudentDropdowns();
-      renderMembers();
-      await loadAttendance();
-      renderFees();
-      renderExams();
-      renderNotices();
-      updateStats();
+    async function logout() {
+      await db.auth.signOut();
+      location.reload();
     }
 
-    function updateStats() {
-      const stu = members.filter(m => m.role === 'শিক্ষার্থী').length;
-      const stf = members.filter(m => m.role !== 'শিক্ষার্থী').length;
-      const todayPresent = Object.values(attendanceMap).filter(s => s === 'উপস্থিত').length;
-      const totalPaid = feeRecords.reduce((sum, r) => sum + Number(r.paid_amount || 0), 0);
-
-      document.getElementById('stStudents').innerText = stu;
-      document.getElementById('stStaff').innerText = stf;
-      document.getElementById('stTodayAtt').innerText = todayPresent;
-      document.getElementById('stTotalPaid').innerText = '৳ ' + totalPaid.toLocaleString('bn-BD');
-    }
-
-    function populateStudentDropdowns() {
-      const students = members.filter(m => m.role === 'শিক্ষার্থী');
-      const opts = students.length
-        ? students.map(s => `<option value="${s.id}">${s.name} (${s.roll_or_id || 'রোল নেই'} - ${s.class_or_designation || '-'})</option>`).join('')
-        : '<option value="">আগে শিক্ষার্থী যুক্ত করুন</option>';
-      document.getElementById('feeMemberSelect').innerHTML = opts;
-      document.getElementById('examMemberSelect').innerHTML = opts;
-    }
-
-    // Members CRUD
-    async function saveMember() {
-      const editId = document.getElementById('editMemberId').value;
-      const name = document.getElementById('mName').value.trim();
-      if (!name) return alert('নাম লিখুন');
-
-      const payload = {
-        institution_id: currentInst.id,
-        role: document.getElementById('mRole').value,
-        roll_or_id: document.getElementById('mRoll').value.trim() || null,
-        name,
-        class_or_designation: document.getElementById('mClass').value.trim() || null,
-        section: document.getElementById('mSection').value.trim() || null,
-        guardian_phone: document.getElementById('mPhone').value.trim() || null,
-        address: document.getElementById('mAddress').value.trim() || null
-      };
-
-      const { error } = editId
-        ? await db.from('students_staff').update(payload).eq('id', editId)
-        : await db.from('students_staff').insert([payload]);
-
-      if (error) return alert('সংরক্ষণ ব্যর্থ: ' + error.message);
-      resetMemberForm();
-      await refreshAllData();
-    }
-
-    function editMember(id) {
-      const m = members.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('editMemberId').value = m.id;
-      document.getElementById('mRole').value = m.role;
-      document.getElementById('mRoll').value = m.roll_or_id || '';
-      document.getElementById('mName').value = m.name;
-      document.getElementById('mClass').value = m.class_or_designation || '';
-      document.getElementById('mSection').value = m.section || '';
-      document.getElementById('mPhone').value = m.guardian_phone || '';
-      document.getElementById('mAddress').value = m.address || '';
-      document.getElementById('memberFormTitle').innerText = 'সদস্যের তথ্য সম্পাদনা';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetMemberForm() {
-      document.getElementById('editMemberId').value = '';
-      ['mRoll', 'mName', 'mClass', 'mSection', 'mPhone', 'mAddress'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('memberFormTitle').innerText = 'নতুন শিক্ষার্থী / শিক্ষক যুক্ত করুন';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-    }
-
-    async function deleteMember(id) {
-      if (!confirm('নিশ্চিতভাবে মুছে ফেলতে চান?')) return;
-      const { error } = await db.from('students_staff').delete().eq('id', id);
-      if (error) return alert('মুছে ফেলা যায়নি: ' + error.message);
-      await refreshAllData();
-    }
-
-    function renderMembers() {
-      const roleF = document.getElementById('filterRole').value;
-      const q = document.getElementById('searchMember').value.trim().toLowerCase();
-      const filtered = members.filter(m => {
-        if (roleF !== 'ALL' && m.role !== roleF) return false;
-        if (!q) return true;
-        return [m.name, m.roll_or_id, m.class_or_designation, m.guardian_phone]
-          .some(v => (v || '').toLowerCase().includes(q));
-      });
-
-      document.getElementById('memberRows').innerHTML = filtered.length
-        ? filtered.map(m => `
-          <tr>
-            <td>${m.roll_or_id || '-'}</td>
-            <td><strong>${m.name}</strong></td>
-            <td><span class="badge ${m.role === 'শিক্ষার্থী' ? 'b-green' : 'b-blue'}">${m.role}</span></td>
-            <td>${m.class_or_designation || '-'}</td>
-            <td>${m.section || '-'}</td>
-            <td>${m.guardian_phone || '-'}</td>
-            <td class="no-print">
-              <button class="warn sm" onclick="editMember('${m.id}')">এডিট</button>
-              <button class="danger sm" onclick="deleteMember('${m.id}')">ডিলিট</button>
-            </td>
-          </tr>`).join('')
-        : '<tr><td colspan="7" style="text-align:center;color:#64748b;">কোনো তথ্য পাওয়া যায়নি</td></tr>';
-    }
-
-    // Attendance
-    async function loadAttendance() {
-      const attDate = document.getElementById('attDate').value;
-      const { data } = await db
-        .from('attendance')
-        .select('member_id, status')
-        .eq('institution_id', currentInst.id)
-        .eq('att_date', attDate);
-
-      attendanceMap = {};
-      (data || []).forEach(r => attendanceMap[r.member_id] = r.status);
-      renderAttendanceSheet();
-      updateStats();
-    }
-
-    function renderAttendanceSheet() {
-      const role = document.getElementById('attRoleFilter').value;
-      const clsQ = document.getElementById('attClassFilter').value.trim().toLowerCase();
-      const list = members.filter(m =>
-        m.role === role && (!clsQ || (m.class_or_designation || '').toLowerCase().includes(clsQ))
-      );
-
-      document.getElementById('attRows').innerHTML = list.length
-        ? list.map(m => {
-          const st = attendanceMap[m.id] || '';
-          return `
-            <tr>
-              <td>${m.roll_or_id || '-'}</td>
-              <td><strong>${m.name}</strong></td>
-              <td>${m.class_or_designation || '-'}</td>
-              <td>
-                <button class="sm ${st === 'উপস্থিত' ? '' : 'outline'}" onclick="setAttendance('${m.id}', 'উপস্থিত')">উপস্থিত</button>
-                <button class="sm ${st === 'অনুপস্থিত' ? 'danger' : 'outline'}" onclick="setAttendance('${m.id}', 'অনুপস্থিত')">অনুপস্থিত</button>
-                <button class="sm ${st === 'ছুটি' ? 'warn' : 'outline'}" onclick="setAttendance('${m.id}', 'ছুটি')">ছুটি</button>
-              </td>
-            </tr>`;
-        }).join('')
-        : '<tr><td colspan="4" style="text-align:center;color:#64748b;">তালিকায় কোনো সদস্য নেই</td></tr>';
-    }
-
-    async function setAttendance(memberId, status) {
-      const attDate = document.getElementById('attDate').value;
-      const { error } = await db
-        .from('attendance')
-        .upsert(
-          [{ institution_id: currentInst.id, member_id: memberId, att_date: attDate, status }],
-          { onConflict: 'member_id,att_date' }
-        );
-      if (error) return alert('হাজিরা সেভ হয়নি: ' + error.message);
-      attendanceMap[memberId] = status;
-      renderAttendanceSheet();
-      updateStats();
-    }
-
-    async function markAllAtt(status) {
-      const role = document.getElementById('attRoleFilter').value;
-      const attDate = document.getElementById('attDate').value;
-      const list = members.filter(m => m.role === role);
-      if (!list.length) return;
-      const rows = list.map(m => ({ institution_id: currentInst.id, member_id: m.id, att_date: attDate, status }));
-      const { error } = await db.from('attendance').upsert(rows, { onConflict: 'member_id,att_date' });
-      if (error) return alert('হাজিরা সেভ হয়নি: ' + error.message);
-      list.forEach(m => attendanceMap[m.id] = status);
-      renderAttendanceSheet();
-      updateStats();
-    }
-
-    // Fees
-    async function addFeeRecord() {
-      const memberId = document.getElementById('feeMemberSelect').value;
-      const title = document.getElementById('feeTitle').value.trim();
-      const amount = Number(document.getElementById('feeAmount').value || 0);
-      const paid = Number(document.getElementById('feePaid').value || 0);
-      if (!memberId || !title || amount <= 0) return alert('শিক্ষার্থী, বিবরণ ও সঠিক টাকা দিন');
-
-      const status = paid >= amount ? 'পরিশোধিত' : (paid > 0 ? 'আংশিক' : 'বকেয়া');
-      const receiptNo = 'REC-' + Date.now().toString().slice(-6);
-
-      const { error } = await db.from('fee_records').insert([{
-        institution_id: currentInst.id,
-        member_id: memberId,
-        title,
-        amount,
-        paid_amount: paid,
-        status,
-        receipt_no: receiptNo,
-        paid_at: paid > 0 ? new Date().toISOString() : null
-      }]);
-      if (error) return alert('ফি সংরক্ষণ ব্যর্থ: ' + error.message);
-      ['feeTitle', 'feeAmount', 'feePaid'].forEach(id => document.getElementById(id).value = '');
-      await refreshAllData();
-    }
-
-    function renderFees() {
-      const mMap = Object.fromEntries(members.map(m => [m.id, m]));
-      document.getElementById('feeRows').innerHTML = feeRecords.length
-        ? feeRecords.map(r => {
-          const stu = mMap[r.member_id];
-          const due = Math.max(0, Number(r.amount) - Number(r.paid_amount));
-          const cls = r.status === 'পরিশোধিত' ? 'b-green' : (r.status === 'আংশিক' ? 'b-amber' : 'b-red');
-          return `
-            <tr>
-              <td>${r.receipt_no || '-'}</td>
-              <td>${stu ? stu.name : 'অজানা'}</td>
-              <td>${r.title}</td>
-              <td>৳ ${r.amount}</td>
-              <td>৳ ${r.paid_amount}</td>
-              <td>৳ ${due}</td>
-              <td><span class="badge ${cls}">${r.status}</span></td>
-              <td class="no-print">
-                <button class="outline sm" onclick="printReceipt('${r.id}')">রসিদ</button>
-              </td>
-            </tr>`;
-        }).join('')
-        : '<tr><td colspan="8" style="text-align:center;color:#64748b;">কোনো ফি রেকর্ড নেই</td></tr>';
-    }
-
-    function printReceipt(feeId) {
-      const r = feeRecords.find(x => x.id === feeId);
-      const stu = members.find(m => m.id === r?.member_id);
-      if (!r) return;
-      const w = window.open('', '_blank', 'width=600,height=650');
-      w.document.write(`
-        <html lang="bn"><head><title>মানি রসিদ - ${r.receipt_no}</title>
-        <style>body{font-family:sans-serif;padding:24px;} .box{border:2px solid #14532d;padding:20px;border-radius:10px;} h2{margin:0;color:#14532d;} table{width:100%;border-collapse:collapse;margin-top:16px;} td,th{border:1px solid #cbd5e1;padding:8px;text-align:left;}</style>
-        </head><body><div class="box">
-          <h2>${currentInst.name}</h2>
-          <p>${currentInst.address || ''} | ফোন: ${currentInst.phone || '-'}</p>
-          <hr/>
-          <p><strong>রসিদ নং:</strong> ${r.receipt_no} &nbsp;|&nbsp; <strong>তারিখ:</strong> ${new Date(r.created_at).toLocaleDateString('bn-BD')}</p>
-          <p><strong>শিক্ষার্থীর নাম:</strong> ${stu?.name || '-'} &nbsp;|&nbsp; <strong>শ্রেণি/রোল:</strong> ${stu?.class_or_designation || '-'} (${stu?.roll_or_id || '-'})</p>
-          <table>
-            <tr><th>বিবরণ</th><th>মোট টাকা</th><th>পরিশোধিত</th><th>বকেয়া</th></tr>
-            <tr><td>${r.title}</td><td>৳ ${r.amount}</td><td>৳ ${r.paid_amount}</td><td>৳ ${Math.max(0, r.amount - r.paid_amount)}</td></tr>
-          </table>
-          <p style="margin-top:36px;text-align:right;">আদায়কারীর স্বাক্ষর</p>
-        </div><script>window.print();<\/script></body></html>
-      `);
-      w.document.close();
-    }
-
-    // Exams
-    function calcGrade(pct) {
-      if (pct >= 80) return 'A+';
-      if (pct >= 70) return 'A';
-      if (pct >= 60) return 'A-';
-      if (pct >= 50) return 'B';
-      if (pct >= 40) return 'C';
-      if (pct >= 33) return 'D';
-      return 'F';
-    }
-
-    async function addExamResult() {
-      const memberId = document.getElementById('examMemberSelect').value;
-      const examName = document.getElementById('examName').value.trim();
-      const subject = document.getElementById('examSubject').value.trim();
-      const marks = Number(document.getElementById('examMarks').value);
-      const total = Number(document.getElementById('examTotal').value || 100);
-      if (!memberId || !examName || !subject || isNaN(marks)) return alert('সব তথ্য সঠিকভাবে দিন');
-
-      const { error } = await db.from('exam_results').insert([{
-        institution_id: currentInst.id,
-        member_id: memberId,
-        exam_name: examName,
-        subject,
-        marks,
-        total_marks: total
-      }]);
-      if (error) return alert('নম্বর সংরক্ষণ ব্যর্থ: ' + error.message);
-      ['examSubject', 'examMarks'].forEach(id => document.getElementById(id).value = '');
-      await refreshAllData();
-    }
-
-    async function deleteExam(id) {
-      await db.from('exam_results').delete().eq('id', id);
-      await refreshAllData();
-    }
-
-    function renderExams() {
-      const mMap = Object.fromEntries(members.map(m => [m.id, m]));
-      document.getElementById('examRows').innerHTML = examResults.length
-        ? examResults.map(e => {
-          const stu = mMap[e.member_id];
-          const pct = e.total_marks > 0 ? Math.round((e.marks / e.total_marks) * 100) : 0;
-          const grade = calcGrade(pct);
-          return `
-            <tr>
-              <td>${e.exam_name}</td>
-              <td>${stu ? `${stu.name} (${stu.roll_or_id || '-'})` : 'অজানা'}</td>
-              <td>${e.subject}</td>
-              <td>${e.marks} / ${e.total_marks}</td>
-              <td>${pct}%</td>
-              <td><span class="badge ${grade === 'F' ? 'b-red' : 'b-green'}">${grade}</span></td>
-              <td class="no-print"><button class="danger sm" onclick="deleteExam('${e.id}')">মুছুন</button></td>
-            </tr>`;
-        }).join('')
-        : '<tr><td colspan="7" style="text-align:center;color:#64748b;">কোনো পরীক্ষার ফলাফল নেই</td></tr>';
-    }
-
-    // Notices
-    async function addNotice() {
-      const title = document.getElementById('noticeTitle').value.trim();
-      const body = document.getElementById('noticeBody').value.trim();
-      if (!title || !body) return alert('শিরোনাম ও বিবরণ লিখুন');
-      const { error } = await db.from('notices').insert([{ institution_id: currentInst.id, title, body }]);
-      if (error) return alert('নোটিশ প্রকাশ হয়নি: ' + error.message);
-      document.getElementById('noticeTitle').value = '';
-      document.getElementById('noticeBody').value = '';
-      await refreshAllData();
-    }
-
-    async function deleteNotice(id) {
-      await db.from('notices').delete().eq('id', id);
-      await refreshAllData();
-    }
-
-    function renderNotices() {
-      const html = notices.length
-        ? notices.map(n => `
-          <div class="notice-item">
-            <div class="row" style="justify-content:space-between;">
-              <strong>${n.title}</strong>
-              <small style="color:#64748b;">${new Date(n.created_at).toLocaleDateString('bn-BD')}</small>
-            </div>
-            <p style="margin:6px 0 0;color:#1e293b;">${n.body}</p>
-            <div class="no-print" style="margin-top:8px;">
-              <button class="danger sm" onclick="deleteNotice('${n.id}')">মুছুন</button>
-            </div>
-          </div>`).join('')
-        : '<p>এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</p>';
-
-      document.getElementById('noticeList').innerHTML = html;
-      document.getElementById('overviewNotices').innerHTML = notices.slice(0, 3).map(n => `
-        <div class="notice-item">
-          <strong>${n.title}</strong>
-          <p style="margin:4px 0 0;color:#334155;">${n.body}</p>
-        </div>`).join('') || '<p>কোনো সাম্প্রতিক নোটিশ নেই।</p>';
-    }
-
-    // Auto-restore session on reload
+    applyTexts();
     (async () => {
       const { data } = await db.auth.getSession();
-      if (data?.session?.user) {
-        await initSession(data.session.user);
-      }
+      if (data?.session?.user) await initSession(data.session.user);
     })();
   </script>
 </body>
