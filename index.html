@@ -57,19 +57,34 @@
     .item-chip { border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; gap: 6px; align-items: center; background: #f8fafc; font-size: 13px; }
     .hidden { display: none !important; }
 
-    /* Print Modal */
+    /* Print Modal & CR80 ID Card (3.375in x 2.125in) */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 16px; overflow: auto; }
     .doc-sheet { width: 100%; max-width: 680px; background: #fff; border-radius: 16px; padding: 24px; border: 2px solid var(--primary); }
-    .id-card { width: 340px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 2px solid var(--primary); }
-    .id-card-hdr, .doc-hdr { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; padding: 14px; text-align: center; border-radius: 12px; }
-    .doc-hdr img, .id-card-hdr img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #fff; vertical-align: middle; margin-inline-end: 8px; }
-    .sig-img { max-height: 44px; object-fit: contain; display: block; margin: 8px auto 2px; }
+    .id-pair { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+    .id-card {
+      width: 3.375in; height: 2.125in; background: #fff; border-radius: 0.12in;
+      overflow: hidden; border: 1.5px solid var(--primary); display: flex; flex-direction: column;
+      position: relative; page-break-inside: avoid;
+    }
+    .id-card-hdr, .doc-hdr { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; text-align: center; }
+    .id-card-hdr { padding: 5px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .id-card-hdr img { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; background: #fff; }
+    .doc-hdr { padding: 14px; border-radius: 12px; }
+    .doc-hdr img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #fff; vertical-align: middle; margin-inline-end: 8px; }
+    .id-front-body { flex: 1; display: grid; grid-template-columns: 1.05in 1fr; gap: 8px; padding: 7px 9px; align-items: center; }
+    .id-photo-lg { width: 1.02in; height: 1.24in; border-radius: 8px; object-fit: cover; border: 1.5px solid var(--primary); background: #f1f5f9; }
+    .id-meta { font-size: 9.5px; line-height: 1.38; text-align: left; }
+    .id-meta strong.name { font-size: 11.5px; color: var(--primary); display: block; margin-bottom: 2px; }
+    .id-back-body { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px; line-height: 1.45; }
+    .sig-img { max-height: 36px; object-fit: contain; display: block; margin: 4px auto 1px; }
+    .id-sig-img { max-height: 24px; object-fit: contain; display: block; margin-left: auto; }
     @media print {
       body * { visibility: hidden !important; }
       #printModal, #printModal * { visibility: visible !important; }
       .no-print { display: none !important; }
       #printModal { position: static; background: none; padding: 0; }
-      .doc-sheet, .id-card { box-shadow: none; max-width: 100%; }
+      .doc-sheet { box-shadow: none; max-width: 100%; }
+      .id-card { box-shadow: none; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -159,12 +174,23 @@
         <h3>নতুন শিক্ষার্থী ভর্তি</h3>
         <div class="grid-3">
           <input id="stuName" placeholder="শিক্ষার্থীর নাম *" />
+          <input id="stuGuardianName" placeholder="অভিভাবকের নাম *" />
+          <input id="stuPhone" placeholder="অভিভাবকের মোবাইল *" />
+          <select id="stuBloodGroup">
+            <option value="">রক্তের গ্রুপ সিলেক্ট করুন</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+          </select>
           <select id="stuDept" onchange="populateClasses()"></select>
           <select id="stuClass"></select>
           <select id="stuResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
-          <input id="stuPhone" placeholder="অভিভাবকের মোবাইল *" />
+          <input id="stuPrevInst" placeholder="পূর্বে কোন মাদ্রাসা/স্কুলে পড়েছে" />
+          <input id="stuPrevClass" placeholder="পূর্বে কোন বিভাগ বা শ্রেণিতে পড়েছে" />
           <input type="file" id="stuPhoto" accept="image/*" />
         </div>
+
         <div class="grid-2" style="margin-top:12px;">
           <div class="preview-box" style="text-align:left;">
             <strong>বর্তমান ঠিকানা</strong>
@@ -172,7 +198,7 @@
               <select id="presDiv" onchange="fillDistricts('pres')"></select>
               <select id="presDist" onchange="fillUpazilas('pres')"></select>
               <select id="presUpa"></select>
-              <input id="presUnion" placeholder="ইউনিয়ন / ওয়ার্ড / মহল্লা" />
+              <input id="presDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
             </div>
           </div>
           <div class="preview-box" style="text-align:left;">
@@ -184,7 +210,7 @@
               <select id="permDiv" onchange="fillDistricts('perm')"></select>
               <select id="permDist" onchange="fillUpazilas('perm')"></select>
               <select id="permUpa"></select>
-              <input id="permUnion" placeholder="ইউনিয়ন / ওয়ার্ড / মহল্লা" />
+              <input id="permDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
             </div>
           </div>
         </div>
@@ -345,7 +371,7 @@
 
   <!-- Print Modal -->
   <div id="printModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
-    <div style="width:100%;max-width:720px;display:grid;gap:10px;">
+    <div style="width:100%;max-width:820px;display:grid;gap:12px;">
       <div id="printBody"></div>
       <div class="row no-print" style="justify-content:center;">
         <button onclick="window.print()">প্রিন্ট করুন</button>
@@ -379,11 +405,88 @@
       }
     };
 
+    // বাংলাদেশের ৮ বিভাগ, ৬৪ জেলা ও উপজেলা/থানা তালিকা
     const BD_GEO = {
-      'ঢাকা': { 'ঢাকা': ['তেজগাঁও', 'মিরপুর', 'সাভার', 'ধামরাই'], 'গাজীপুর': ['সদর', 'কালিয়াকৈর', 'কাপাসিয়া'], 'নারায়ণগঞ্জ': ['সদর', 'রূপগঞ্জ'] },
-      'চট্টগ্রাম': { 'চট্টগ্রাম': ['কোতোয়ালী', 'হাটহাজারী', 'সীতাকুণ্ড'], 'কক্সবাজার': ['সদর', 'টেকনাফ'] },
-      'রাজশাহী': { 'রাজশাহী': ['বোয়ালিয়া', 'পবা'], 'বগুড়া': ['সদর', 'শেরপুর'] },
-      'সিলেট': { 'সিলেট': ['সদর', 'গোলাপগঞ্জ'], 'মৌলভীবাজার': ['সদর', 'শ্রীমঙ্গল'] }
+      'ঢাকা বিভাগ': {
+        'ঢাকা': ['ধামরাই', 'দোহার', 'কেরানীগঞ্জ', 'নবাবগঞ্জ', 'সাভার', 'তেজগাঁও', 'মিরপুর', 'কোতোয়ালী', 'রমনা', 'ধানমন্ডি', 'মোহাম্মদপুর', 'উত্তরা', 'যাত্রাবাড়ী', 'ডেমরা', 'সবুজবাগ', 'খিলগাঁও', 'মতিঝিল', 'গুলশান', 'বনানী', 'বাড্ডা', 'রামপুরা'],
+        'ফরিদপুর': ['আলফাডাঙ্গা', 'ভাঙ্গা', 'বোয়ালমারী', 'চরভদ্রাসন', 'ফরিদপুর সদর', 'মধুখালী', 'নগরকান্দা', 'সদরপুর', 'সালথা'],
+        'গাজীপুর': ['গাজীপুর সদর', 'কালিয়াকৈর', 'কালীগঞ্জ', 'কাপাসিয়া', 'শ্রীপুর', 'টঙ্গী'],
+        'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'কোটালীপাড়া', 'মুকসুদপুর', 'টুঙ্গিপাড়া'],
+        'কিশোরগঞ্জ': ['অষ্টগ্রাম', 'বাজিতপুর', 'ভৈরব', 'হোসেনপুর', 'ইটনা', 'করিমগঞ্জ', 'কটিয়াদী', 'কিশোরগঞ্জ সদর', 'কুলিয়ারচর', 'মিঠামইন', 'নিকলী', 'পাকুন্দিয়া', 'তাড়াইল'],
+        'মাদারীপুর': ['কালকিনি', 'মাদারীপুর সদর', 'রাজৈর', 'শিবচর', 'ডাসার'],
+        'মানিকগঞ্জ': ['দৌলতপুর', 'ঘিওর', 'হরিরামপুর', 'মানিকগঞ্জ সদর', 'সাটুরিয়া', 'শিবালয়', 'সিংগাইর'],
+        'মুন্সীগঞ্জ': ['গজারিয়া', 'লৌহজং', 'মুন্সীগঞ্জ সদর', 'সিরাজদিখান', 'শ্রীনগর', 'টংগিবাড়ী'],
+        'নারায়ণগঞ্জ': ['আড়াইহাজার', 'সোনারগাঁ', 'নারায়ণগঞ্জ সদর', 'রূপগঞ্জ', 'বন্দর', 'সিদ্ধিরগঞ্জ', 'ফতুল্লা'],
+        'নরসিংদী': ['বেলাবো', 'মনোহরদী', 'নরসিংদী সদর', 'পলাশ', 'রায়পুরা', 'শিবপুর'],
+        'রাজবাড়ী': ['বালিয়াকান্দি', 'গোয়ালন্দ', 'কালুখালী', 'পাংশা', 'রাজবাড়ী সদর'],
+        'শরীয়তপুর': ['ভেদরগঞ্জ', 'ডামুড্যা', 'গোসাইরহাট', 'নড়িয়া', 'শরীয়তপুর সদর', 'জাজিরা'],
+        'টাঙ্গাইল': ['বাসাইল', 'ভূঞাপুর', 'দেলদুয়ার', 'ধনবাড়ী', 'ঘাটাইল', 'গোপালপুর', 'কালিহাতী', 'মধুপুর', 'মির্জাপুর', 'নাগরপুর', 'সখিপুর', 'টাঙ্গাইল সদর']
+      },
+      'চট্টগ্রাম বিভাগ': {
+        'চট্টগ্রাম': ['আনোয়ারা', 'বাঁশখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'ফটিকছড়ি', 'হাটহাজারী', 'লোহাগাড়া', 'মীরসরাই', 'পটিয়া', 'রাঙ্গুনিয়া', 'রাউজান', 'সন্দ্বীপ', 'সাতকানিয়া', 'সীতাকুণ্ড', 'কোতোয়ালী', 'পাঁচলাইশ', 'ডবলমুরিং', 'বন্দর'],
+        'কক্সবাজার': ['কক্সবাজার সদর', 'চকরিয়া', 'কুতুবদিয়া', 'মহেশখালী', 'রামু', 'টেকনাফ', 'উখিয়া', 'ঈদগাঁও'],
+        'কুমিল্লা': ['বরুড়া', 'ব্রাহ্মণপাড়া', 'বুড়িচং', 'চান্দিনা', 'চৌদ্দগ্রাম', 'দাউদকান্দি', 'দেবিদ্বার', 'হোমনা', 'লাকসাম', 'মনোহরগঞ্জ', 'মেঘনা', 'মুরাদনগর', 'নাঙ্গলকোট', 'সদর দক্ষিণ', 'তিতাস', 'কুমিল্লা সদর'],
+        'ব্রাহ্মণবাড়িয়া': ['আখাউড়া', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'বিজয়নগর', 'ব্রাহ্মণবাড়িয়া সদর', 'কসবা', 'নবীনগর', 'নাসিরনগর', 'সরাইল'],
+        'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমচর', 'হাজীগঞ্জ', 'কচুয়া', 'মতলব দক্ষিণ', 'মতলব উত্তর', 'শাহরাস্তি'],
+        'ফেনী': ['ছাগলনাইয়া', 'দাগনভূঞা', 'ফেনী সদর', 'পরশুরাম', 'সোনাগাজী', 'ফুলগাজী'],
+        'লক্ষ্মীপুর': ['লক্ষ্মীপুর সদর', 'রায়পুর', 'রামগঞ্জ', 'রামগতি', 'কমলনগর'],
+        'নোয়াখালী': ['বেগমগঞ্জ', 'চাটখিল', 'কোম্পানীগঞ্জ', 'হাতিয়া', 'কবিরহাট', 'নোয়াখালী সদর', 'সেনবাগ', 'সোনাইমুড়ী', 'সুবর্ণচর'],
+        'খাগড়াছড়ি': ['দীঘিনালা', 'খাগড়াছড়ি সদর', 'লক্ষ্মীছড়ি', 'মহালছড়ি', 'মানিকছড়ি', 'মাটিরাঙ্গা', 'পানছড়ি', 'রামগড়'],
+        'রাঙ্গামাটি': ['বাঘাইছড়ি', 'বরকল', 'বেলায়ছড়ি', 'জুরাছড়ি', 'কাপ্তাই', 'কাউখালী', 'লংগদু', 'নানিয়ারচর', 'রাজস্থলী', 'রাঙ্গামাটি সদর'],
+        'বান্দরবান': ['আলীকদম', 'বান্দরবান সদর', 'লামা', 'নাইক্ষ্যংছড়ি', 'রোয়াংছড়ি', 'রুমা', 'থানচি']
+      },
+      'রাজশাহী বিভাগ': {
+        'রাজশাহী': ['বাঘা', 'বাগমারা', 'বোয়ালিয়া', 'চারঘাট', 'দুর্গাপুর', 'গোদাগাড়ী', 'মোহনপুর', 'পবা', 'পুঠিয়া', 'তানোর'],
+        'বগুড়া': ['আদমদীঘি', 'বগুড়া সদর', 'ধুনট', 'দুপচাঁচিয়া', 'গাবতলী', 'কাহালু', 'নন্দীগ্রাম', 'শাজাহানপুর', 'শেরপুর', 'শিবগঞ্জ', 'সোনাতলা'],
+        'চাঁপাইনবাবগঞ্জ': ['ভোলাহাট', 'গোমস্তাপুর', 'নাচোল', 'চাঁপাইনবাবগঞ্জ সদর', 'শিবগঞ্জ'],
+        'জয়পুরহাট': ['আক্কেলপুর', 'জয়পুরহাট সদর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
+        'নওগাঁ': ['আত্রাই', 'বদলগাছী', 'ধামইরহাট', 'মহাদেবপুর', 'মান্দা', 'নওগাঁ সদর', 'নিয়ামতপুর', 'পত্নীতলা', 'পোরশা', 'রাণীনগর', 'সাপাহার'],
+        'নাটোর': ['বাগাতিপাড়া', 'বড়াইগ্রাম', 'গুরুদাসপুর', 'লালপুর', 'নাটোর সদর', 'নলডাঙ্গা', 'সিংড়া'],
+        'পাবনা': ['আটঘরিয়া', 'বেড়া', 'ভাঙ্গুড়া', 'চাটমোহর', 'ফরিদপুর', 'ঈশ্বরদী', 'পাবনা সদর', 'সাঁথিয়া', 'সুজানগর'],
+        'সিরাজগঞ্জ': ['বেলকুচি', 'কামারখন্দ', 'কাজীপুর', 'রায়গঞ্জ', 'শাহজাদপুর', 'সিরাজগঞ্জ সদর', 'তাড়াশ', 'উল্লাপাড়া', 'সলঙ্গা']
+      },
+      'খুলনা বিভাগ': {
+        'খুলনা': ['বটিয়াঘাটা', 'দাকোপ', 'দিঘলিয়া', 'ডুমুরিয়া', 'কয়রা', 'পাইকগাছা', 'ফুলতলা', 'রূপসা', 'তেরখাদা'],
+        'বাগেরহাট': ['বাগেরহাট সদর', 'চিতলমারী', 'ফকিরহাট', 'কচুয়া', 'মোল্লাহাট', 'মোংলা', 'মোরেলগঞ্জ', 'রামপাল', 'শরণখোলা'],
+        'চুয়াডাঙ্গা': ['আলমডাঙ্গা', 'চুয়াডাঙ্গা সদর', 'দামুড়হুদা', 'জীবননগর'],
+        'যশোর': ['অভয়নগর', 'বাঘারপাড়া', 'চৌগাছা', 'ঝিকরগাছা', 'কেশবপুর', 'যশোর সদর', 'মণিরামপুর', 'শার্শা'],
+        'ঝিনাইদহ': ['হরিণাকুণ্ডু', 'ঝিনাইদহ সদর', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর', 'শৈলকুপা'],
+        'কুষ্টিয়া': ['ভেড়ামারা', 'দৌলতপুর', 'খোকসা', 'কুমারখালী', 'কুষ্টিয়া সদর', 'মিরপুর'],
+        'মাগুরা': ['মাগুরা সদর', 'মহম্মদপুর', 'শালিখা', 'শ্রীপুর'],
+        'মেহেরপুর': ['গাংনী', 'মেহেরপুর সদর', 'মুজিবনগর'],
+        'নড়াইল': ['কালিয়া', 'লোহাগড়া', 'নড়াইল সদর'],
+        'সাতক্ষীরা': ['আশাশুনি', 'দেবহাটা', 'কলারোয়া', 'কালীগঞ্জ', 'সাতক্ষীরা সদর', 'শ্যামনগর', 'তালা']
+      },
+      'বরিশাল বিভাগ': {
+        'বরিশাল': ['আগৈলঝাড়া', 'বাবুগঞ্জ', 'বাকেরগঞ্জ', 'বানারীপাড়া', 'বরিশাল সদর', 'গৌরনদী', 'হিজলা', 'মেহেন্দিগঞ্জ', 'মুলাদী', 'উজিরপুর'],
+        'বরগুনা': ['আমতলী', 'বামনা', 'বরগুনা সদর', 'বেতাগী', 'পাথরঘাটা', 'তালতলী'],
+        'ভোলা': ['ভোলা সদর', 'বোরহানউদ্দিন', 'চরফ্যাশন', 'দৌলতখান', 'লালমোহন', 'মনপুরা', 'তজুমদ্দিন'],
+        'ঝালকাঠি': ['ঝালকাঠি সদর', 'কাঁঠালিয়া', 'নলছিটি', 'রাজাপুর'],
+        'পটুয়াখালী': ['বাউফল', 'দশমিনা', 'দুমকি', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'পটুয়াখালী সদর', 'রাঙ্গাবালী'],
+        'পিরোজপুর': ['ভান্ডারিয়া', 'ইন্দুরকানী', 'কাউখালী', 'মঠবাড়িয়া', 'নাজিরপুর', 'পিরোজপুর সদর', 'নেছারাবাদ']
+      },
+      'সিলেট বিভাগ': {
+        'সিলেট': ['বালাগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'কোম্পানীগঞ্জ', 'ফেঞ্চুগঞ্জ', 'গোলাপগঞ্জ', 'গোয়াইনঘাট', 'জৈন্তাপুর', 'কানাইঘাট', 'সিলেট সদর', 'দক্ষিণ সুরমা', 'ওসমানীনগর'],
+        'হবিগঞ্জ': ['আজমিরীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'চুনারুঘাট', 'হবিগঞ্জ সদর', 'লাখাই', 'মাধবপুর', 'শায়েস্তাগঞ্জ'],
+        'মৌলভীবাজার': ['বড়লেখা', 'জুড়ী', 'কমলগঞ্জ', 'কুলাউড়া', 'মৌলভীবাজার সদর', 'রাজনগর', 'শ্রীমঙ্গল'],
+        'সুনামগঞ্জ': ['বিশম্ভরপুর', 'ছাতক', 'দক্ষিণ সুনামগঞ্জ', 'দিরাই', 'ধর্মপাশা', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'জামালগঞ্জ', 'শাল্লা', 'সুনামগঞ্জ সদর', 'তাহিরপুর', 'মধ্যনগর']
+      },
+      'রংপুর বিভাগ': {
+        'রংপুর': ['বদরগঞ্জ', 'গঙ্গাচড়া', 'কাউনিয়া', 'মিঠাপুকুর', 'পীরগাছা', 'পীরগঞ্জ', 'রংপুর সদর', 'তারাগঞ্জ'],
+        'দিনাজপুর': ['বিরামপুর', 'বীরগঞ্জ', 'বিরল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'দিনাজপুর সদর', 'ফুলবাড়ী', 'ঘোড়াঘাট', 'হাকিমপুর', 'কাহারোল', 'খানসামা', 'নবাবগঞ্জ', 'পার্বতীপুর'],
+        'গাইবান্ধা': ['ফুলছড়ি', 'গাইবান্ধা সদর', 'গোবিন্দগঞ্জ', 'পলাশবাড়ী', 'সাদুল্লাপুর', 'সাঘাটা', 'সুন্দরগঞ্জ'],
+        'কুড়িগ্রাম': ['ভূরুঙ্গামারী', 'চর রাজিবপুর', 'চিলমারী', 'ফুলবাড়ী', 'কুড়িগ্রাম সদর', 'নাগেশ্বরী', 'রাজারহাট', 'রৌমারী', 'উলিপুর'],
+        'লালমনিরহাট': ['আদিতমারী', 'হাতীবান্ধা', 'কালীগঞ্জ', 'লালমনিরহাট সদর', 'পাটগ্রাম'],
+        'নীলফামারী': ['ডিমলা', 'ডোমার', 'জলঢাকা', 'কিশোরগঞ্জ', 'নীলফামারী সদর', 'সৈয়দপুর'],
+        'পঞ্চগড়': ['আটোয়ারী', 'বোদা', 'দেবীগঞ্জ', 'পঞ্চগড় সদর', 'তেঁতুলিয়া'],
+        'ঠাকুরগাঁও': ['বালিয়াডাঙ্গী', 'হরিপুর', 'পীরগঞ্জ', 'রাণীশংকৈল', 'ঠাকুরগাঁও সদর']
+      },
+      'ময়মনসিংহ বিভাগ': {
+        'ময়মনসিংহ': ['ভালুকা', 'ধোবাউড়া', 'ফুলবাড়িয়া', 'গফরগাঁও', 'গৌরীপুর', 'হালুয়াঘাট', 'ঈশ্বরগঞ্জ', 'ময়মনসিংহ সদর', 'মুক্তাগাছা', 'নান্দাইল', 'ফুলপুর', 'তারাকান্দা', 'ত্রিশাল'],
+        'জামালপুর': ['বকশীগঞ্জ', 'দেওয়ানগঞ্জ', 'ইসলামপুর', 'জামালপুর সদর', 'মাদারগঞ্জ', 'মেলান্দহ', 'সরিষাবাড়ী'],
+        'নেত্রকোণা': ['আটপাড়া', 'বারহাট্টা', 'দূর্গাপুর', 'কলমাকান্দা', 'কেন্দুয়া', 'খালিয়াজুরি', 'মদন', 'মোহনগঞ্জ', 'নেত্রকোণা সদর', 'পূর্বধলা'],
+        'শেরপুর': ['ঝিনাইগাতী', 'নকলা', 'নালিতাবাড়ী', 'শেরপুর সদর', 'শ্রীবরদী']
+      }
     };
 
     const MARKET_ITEMS = {
@@ -537,12 +640,12 @@
     }
     function copyAddress() {
       if (!document.getElementById('sameAddrChk').checked) return;
-      ['Div', 'Dist', 'Upa'].forEach(k => document.getElementById('perm' + k).value = document.getElementById('pres' + k).value);
+      permDiv.value = presDiv.value;
       fillDistricts('perm');
-      document.getElementById('permDist').value = document.getElementById('presDist').value;
+      permDist.value = presDist.value;
       fillUpazilas('perm');
-      document.getElementById('permUpa').value = document.getElementById('presUpa').value;
-      document.getElementById('permUnion').value = document.getElementById('presUnion').value;
+      permUpa.value = presUpa.value;
+      permDetail.value = presDetail.value;
     }
 
     function populateDepartments() {
@@ -568,8 +671,9 @@
 
     async function addStudent() {
       const name = document.getElementById('stuName').value.trim();
+      const guardianName = document.getElementById('stuGuardianName').value.trim();
       const phone = document.getElementById('stuPhone').value.trim();
-      if (!name || !phone) return alert('নাম ও অভিভাবকের মোবাইল দিন');
+      if (!name || !guardianName || !phone) return alert('শিক্ষার্থীর নাম, অভিভাবকের নাম ও মোবাইল দিন');
       const { data: code, error: codeErr } = await db.rpc('generate_unique_student_code', { p_inst_id: currentInst.id });
       if (codeErr) return alert(codeErr.message);
 
@@ -577,18 +681,23 @@
       try { photoUrl = await uploadFileToBucket('member-photos', 'students', document.getElementById('stuPhoto').files[0], code); }
       catch (e) { return alert(e.message); }
 
-      const presAddr = { division: presDiv.value, district: presDist.value, upazila: presUpa.value, union: presUnion.value.trim() };
-      const permAddr = { division: permDiv.value, district: permDist.value, upazila: permUpa.value, union: permUnion.value.trim() };
+      const presAddr = { division: presDiv.value, district: presDist.value, upazila: presUpa.value, detail: presDetail.value.trim() };
+      const permAddr = { division: permDiv.value, district: permDist.value, upazila: permUpa.value, detail: permDetail.value.trim() };
 
       const { error } = await db.from('students_staff').insert([{
         institution_id: currentInst.id, role: 'শিক্ষার্থী', member_code: code, name,
+        guardian_name: guardianName,
+        blood_group: stuBloodGroup.value || null,
+        previous_institution: stuPrevInst.value.trim() || null,
+        previous_class: stuPrevClass.value.trim() || null,
         department: stuDept.value, class_or_designation: stuClass.value,
         residence_type: stuResidence.value, guardian_phone: phone, photo_url: photoUrl,
         present_address: presAddr, permanent_address: permAddr
       }]);
       if (error) return alert(error.message);
 
-      stuName.value = stuPhone.value = stuPhoto.value = presUnion.value = permUnion.value = '';
+      stuName.value = stuGuardianName.value = stuPhone.value = stuPrevInst.value = stuPrevClass.value = stuPhoto.value = presDetail.value = permDetail.value = '';
+      stuBloodGroup.value = '';
       currentInst.student_id_seq = (currentInst.student_id_seq || 0) + 1;
       ovSeqVal.innerText = currentInst.student_id_seq;
       await loadMembers('শিক্ষার্থী');
@@ -635,7 +744,10 @@
               ${m.photo_url ? `<img src="${m.photo_url}" class="thumb" />` : '<div class="thumb"></div>'}
               <div>
                 <strong>${m.name}</strong> <span class="pill">${m.member_code}</span>
-                <div style="font-size:13px;color:var(--muted);">${m.department || '-'} • ${m.class_or_designation || '-'} • ${m.residence_type} • ${m.guardian_phone}</div>
+                ${m.blood_group ? `<span class="pill" style="background:#fee2e2;color:#991b1b;">${m.blood_group}</span>` : ''}
+                <div style="font-size:13px;color:var(--muted);">
+                  ${m.department || '-'} • ${m.class_or_designation || '-'} • অভিভাবক: ${m.guardian_name || '-'} (${m.guardian_phone})
+                </div>
               </div>
             </div>
             <div class="row">
@@ -753,7 +865,6 @@
       const msg = smsText.value.trim();
       if (!msg) return alert('SMS বার্তা লিখুন');
       const targets = smsStudentId.value ? studentsArr.filter(s => s.id === smsStudentId.value) : studentsArr;
-      // Edge Function Hook (deploy `send-sms` in Supabase Functions for live gateway delivery)
       try {
         await db.functions.invoke('send-sms', { body: { institution_id: currentInst.id, kind: smsKind.value, phones: targets.map(t => t.guardian_phone), message: msg } });
         smsLog.innerText = `SMS পাঠানো হয়েছে (${targets.length} জন অভিভাবক)।`;
@@ -779,17 +890,50 @@
 
     function openIdCard(id) {
       const m = membersCache[id];
-      printBody.innerHTML = `<div class="id-card">
-        <div class="id-card-hdr">${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}<strong>${currentInst.name}</strong></div>
-        <div style="padding:16px;text-align:center;">
-          <span class="pill">${m.role} ID</span><br/>
-          ${m.photo_url ? `<img src="${m.photo_url}" style="width:94px;height:94px;border-radius:12px;object-fit:cover;margin-top:10px;border:2px solid var(--primary);" />` : ''}
-          <h3 style="margin:8px 0 2px;">${m.name}</h3>
-          <div style="font-size:13px;color:var(--muted);">${m.designation || m.department || ''} ${m.class_or_designation ? '• ' + m.class_or_designation : ''}</div>
-          <div style="margin-top:8px;font-weight:700;color:var(--primary);">ID: ${m.member_code}</div>
-          ${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="sig-img" />` : ''}
+      const isStudent = m.role === 'শিক্ষার্থী';
+      const frontCard = `
+        <div class="id-card">
+          <div class="id-card-hdr">
+            ${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}
+            <div style="font-size:10.5px;font-weight:700;line-height:1.15;">${currentInst.name}</div>
+          </div>
+          <div class="id-front-body">
+            <div>
+              ${m.photo_url ? `<img src="${m.photo_url}" class="id-photo-lg" />` : '<div class="id-photo-lg"></div>'}
+            </div>
+            <div class="id-meta">
+              <strong class="name">${m.name}</strong>
+              <div><strong>${isStudent ? 'শ্রেণি' : 'পদবি'}:</strong> ${m.class_or_designation || m.designation || '-'}</div>
+              <div><strong>আইডি:</strong> ${m.member_code || '-'}</div>
+              ${isStudent ? `<div><strong>ব্লাড গ্রুপ:</strong> ${m.blood_group || '-'}</div>` : ''}
+              <div><strong>${isStudent ? 'অভিভাবক ফোন' : 'ফোন'}:</strong> ${m.guardian_phone || '-'}</div>
+            </div>
+          </div>
         </div>
-      </div>`;
+      `;
+
+      const backCard = `
+        <div class="id-card">
+          <div class="id-card-hdr">
+            <div style="font-size:10px;font-weight:700;">পরিচয়পত্র নির্দেশিকা ও ঘোষণা</div>
+          </div>
+          <div class="id-back-body">
+            <div>
+              <strong>হারিয়ে যাওয়ার ডিক্লারেশন:</strong><br/>
+              এই পরিচয়পত্রটি হারিয়ে গেলে বা কারও কাছে পাওয়া গেলে অনুগ্রহ করে নিচের প্রতিষ্ঠানের ঠিকানা বা নম্বরে যোগাযোগ করে পৌঁছে দেওয়ার জন্য অনুরোধ করা হলো।
+            </div>
+            <div style="color:var(--muted);">
+              ${currentInst.address || ''}${currentInst.phone ? ` • ফোন: ${currentInst.phone}` : ''}
+            </div>
+            <div style="text-align:right;">
+              ${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="id-sig-img" />` : '<div style="height:22px;"></div>'}
+              <div style="border-top:1px solid #334155;display:inline-block;padding-top:2px;font-size:8.5px;">প্রিন্সিপাল / মুহতামিম</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      printBody.innerHTML = `<div class="id-pair">${frontCard}${backCard}</div>`;
       printModal.classList.remove('hidden');
     }
 
