@@ -63,11 +63,25 @@
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .brand-logo { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,.45); }
 
-    .app-shell { display: flex; min-height: calc(100vh - 76px); position: relative; }
+    /* Collapsible Drawer Sidebar (All Screens) */
+    .drawer-toggle-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35);
+      padding: 8px 12px; border-radius: 10px; font-size: 16px; cursor: pointer;
+    }
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.48); z-index: 40; }
+    .sidebar-backdrop.open { display: block; }
     aside.sidebar {
-      width: 255px; flex-shrink: 0; background: var(--card); border-right: 1px solid var(--border);
-      padding: 16px 12px; position: sticky; top: 76px; height: calc(100vh - 76px); overflow-y: auto;
-      z-index: 30; transition: transform .22s ease;
+      position: fixed; left: 0; top: 0; bottom: 0; width: 270px; max-width: 82vw;
+      background: var(--card); border-right: 1px solid var(--border);
+      padding: 16px 12px; overflow-y: auto; z-index: 45;
+      transform: translateX(-105%); transition: transform .24s ease;
+      box-shadow: 0 16px 40px rgba(15,23,42,.28);
+    }
+    aside.sidebar.open { transform: translateX(0); }
+    .sidebar-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px 14px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
     .nav-item {
       width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
@@ -78,7 +92,7 @@
     .nav-item.active { background: var(--primary); color: #fff; }
     .nav-ico { width: 20px; text-align: center; font-size: 16px; flex-shrink: 0; }
 
-    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .main-area { min-height: calc(100vh - 76px); display: flex; flex-direction: column; }
     .container { width: 100%; max-width: 1140px; margin: 20px auto; padding: 0 18px 24px; flex: 1; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(15,23,42,.05); }
     .section-box { background: var(--section-bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 14px; }
@@ -105,38 +119,33 @@
     .item-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
     .item-chip { border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; gap: 6px; align-items: center; background: var(--card); font-size: 13px; }
 
+    /* Password Eye Wrapper */
+    .pwd-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .pwd-wrap input { width: 100%; padding-right: 42px; }
+    .eye-btn {
+      position: absolute; right: 6px; background: transparent; color: var(--muted);
+      border: none; padding: 6px 8px; font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    .eye-btn:hover { color: var(--text); filter: none; }
+
     /* Square Prayer & Fasting Box */
     .prayer-square-card {
-      background: var(--section-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 16px;
+      background: var(--section-bg); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-top: 16px;
     }
     .prayer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px; margin-top: 14px;
     }
     .prayer-slot {
-      aspect-ratio: 1 / 1;
-      min-height: 122px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 5px;
+      aspect-ratio: 1 / 1; min-height: 122px; border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; background: var(--card);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 5px;
     }
     .prayer-slot .p-icon {
-      width: 36px; height: 36px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 18px;
-      background: var(--section-bg); border: 1px solid var(--border);
+      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 18px; background: var(--section-bg); border: 1px solid var(--border);
     }
     .prayer-slot.active {
       background: var(--soft); color: #0f172a; border-color: var(--primary);
@@ -150,19 +159,6 @@
     .bar-inc { width: 14px; background: var(--accent); border-radius: 6px 6px 0 0; min-height: 3px; }
     .bar-exp { width: 14px; background: var(--danger); border-radius: 6px 6px 0 0; min-height: 3px; }
     .hidden { display: none !important; }
-
-    .mobile-menu-btn { display: none; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
-    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 28; }
-
-    @media (max-width: 900px) {
-      .mobile-menu-btn { display: inline-flex; align-items: center; gap: 6px; }
-      aside.sidebar {
-        position: fixed; left: 0; top: 76px; height: calc(100vh - 76px);
-        transform: translateX(-105%); box-shadow: 0 14px 34px rgba(15,23,42,.25);
-      }
-      aside.sidebar.open { transform: translateX(0); }
-      .sidebar-backdrop.open { display: block; }
-    }
 
     footer.site-footer {
       max-width: 1140px; width: calc(100% - 36px); margin: 0 auto 28px; padding: 18px 20px;
@@ -209,7 +205,7 @@
 <body data-theme="green" data-mode="light">
   <header class="no-print">
     <div class="brand-wrap">
-      <button id="mobileMenuBtn" class="mobile-menu-btn sm hidden" onclick="toggleSidebar()">☰ মেনু</button>
+      <button id="drawerMenuBtn" class="drawer-toggle-btn hidden" onclick="toggleSidebar()" title="মেনু খুলুন">⋮ মেনু</button>
       <img id="hdrLogo" class="brand-logo hidden" alt="Logo" />
       <div>
         <strong id="hdrName">আমার বিদ্যালয়</strong>
@@ -235,352 +231,402 @@
 
   <div id="sidebarBackdrop" class="sidebar-backdrop no-print" onclick="toggleSidebar(false)"></div>
 
-  <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside id="sidebarNav" class="sidebar no-print hidden">
-      <button class="nav-item active" data-tab="overview" onclick="switchTab('overview', this)"><span class="nav-ico">📊</span><span>ড্যাশবোর্ড</span></button>
-      <button class="nav-item" data-tab="students" onclick="switchTab('students', this)"><span class="nav-ico">🎓</span><span>শিক্ষার্থী</span></button>
-      <button class="nav-item" data-tab="teachers" onclick="switchTab('teachers', this)"><span class="nav-ico">👨‍🏫</span><span>শিক্ষক</span></button>
-      <button class="nav-item" data-tab="staff" onclick="switchTab('staff', this)"><span class="nav-ico">🧑‍💼</span><span>স্টাফ</span></button>
-      <button class="nav-item" data-tab="attendance" onclick="switchTab('attendance', this)"><span class="nav-ico">🗓️</span><span>হাজিরা</span></button>
-      <button class="nav-item" data-tab="accounts" onclick="switchTab('accounts', this)"><span class="nav-ico">🧾</span><span>আয়-ব্যয় ও ভাউচার</span></button>
-      <button class="nav-item" data-tab="exams" onclick="switchTab('exams', this)"><span class="nav-ico">📚</span><span>কিতাব ও মার্কশিট</span></button>
-      <button class="nav-item" data-tab="sms" onclick="switchTab('sms', this)"><span class="nav-ico">✉️</span><span>SMS ও নোটিশ</span></button>
-      <button class="nav-item" data-tab="expelled" onclick="switchTab('expelled', this)"><span class="nav-ico">🚫</span><span>বহিষ্কৃত</span></button>
-      <button class="nav-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="nav-ico">⚙️</span><span>সেটিংস</span></button>
-      <button class="nav-item" data-tab="roles" onclick="switchTab('roles', this)"><span class="nav-ico">🔐</span><span>রোল ও এক্সেস</span></button>
-    </aside>
+  <!-- Collapsible Sidebar Drawer -->
+  <aside id="sidebarNav" class="sidebar no-print hidden">
+    <div class="sidebar-top">
+      <strong>মেনু নেভিগেশন</strong>
+      <button class="outline sm" onclick="toggleSidebar(false)">✕</button>
+    </div>
+    <button class="nav-item active" data-tab="overview" onclick="switchTab('overview', this)"><span class="nav-ico">📊</span><span>ড্যাশবোর্ড</span></button>
+    <button class="nav-item" data-tab="students" onclick="switchTab('students', this)"><span class="nav-ico">🎓</span><span>শিক্ষার্থী</span></button>
+    <button class="nav-item" data-tab="teachers" onclick="switchTab('teachers', this)"><span class="nav-ico">👨‍🏫</span><span>শিক্ষক</span></button>
+    <button class="nav-item" data-tab="staff" onclick="switchTab('staff', this)"><span class="nav-ico">🧑‍💼</span><span>স্টাফ</span></button>
+    <button class="nav-item" data-tab="attendance" onclick="switchTab('attendance', this)"><span class="nav-ico">🗓️</span><span>হাজিরা</span></button>
+    <button class="nav-item" data-tab="accounts" onclick="switchTab('accounts', this)"><span class="nav-ico">🧾</span><span>আয়-ব্যয় ও ভাউচার</span></button>
+    <button class="nav-item" data-tab="exams" onclick="switchTab('exams', this)"><span class="nav-ico">📚</span><span>কিতাব ও মার্কশিট</span></button>
+    <button class="nav-item" data-tab="sms" onclick="switchTab('sms', this)"><span class="nav-ico">✉️</span><span>SMS ও নোটিশ</span></button>
+    <button class="nav-item" data-tab="expelled" onclick="switchTab('expelled', this)"><span class="nav-ico">🚫</span><span>বহিষ্কৃত</span></button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="nav-ico">⚙️</span><span>সেটিংস ও পাসওয়ার্ড</span></button>
+    <button class="nav-item" data-tab="roles" onclick="switchTab('roles', this)"><span class="nav-ico">🔐</span><span>রোল ও এক্সেস</span></button>
+  </aside>
 
-    <div class="main-area">
-      <div class="container no-print">
-        <!-- Auth -->
-        <div id="authBox" class="card" style="max-width:520px;margin:28px auto;">
-          <div class="row" style="margin-bottom:12px;">
-            <button id="btnModeLogin" class="nav-item active" style="width:auto;margin:0;" onclick="setAuthMode('login')"></button>
-            <button id="btnModeSignup" class="nav-item" style="width:auto;margin:0;border:1px solid var(--border);" onclick="setAuthMode('signup')"></button>
+  <div class="main-area">
+    <div class="container no-print">
+      <!-- Auth & Gmail OTP Verification -->
+      <div id="authBox" class="card" style="max-width:520px;margin:28px auto;">
+        <div class="row" style="margin-bottom:12px;">
+          <button id="btnModeLogin" class="nav-item active" style="width:auto;margin:0;" onclick="setAuthMode('login')"></button>
+          <button id="btnModeSignup" class="nav-item" style="width:auto;margin:0;border:1px solid var(--border);" onclick="setAuthMode('signup')"></button>
+        </div>
+        <h2 id="authTitle" style="margin-top:0;"></h2>
+        <div id="authCredentialsForm" style="display:grid;gap:10px;">
+          <div id="signupFields" class="hidden" style="display:grid;gap:10px;">
+            <input id="regInstName" placeholder="প্রতিষ্ঠানের নাম *" />
+            <select id="regInstType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
+            <input id="regPhone" placeholder="মোবাইল নম্বর" />
           </div>
-          <h2 id="authTitle" style="margin-top:0;"></h2>
-          <div style="display:grid;gap:10px;">
-            <div id="signupFields" class="hidden" style="display:grid;gap:10px;">
-              <input id="regInstName" placeholder="প্রতিষ্ঠানের নাম" />
-              <select id="regInstType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
-              <input id="regPhone" placeholder="মোবাইল নম্বর" />
-            </div>
-            <input id="authEmail" type="email" placeholder="Email" />
-            <input id="authPassword" type="password" placeholder="Password" />
-            <button id="authSubmit" onclick="handleAuth()"></button>
+          <input id="authEmail" type="email" placeholder="জিমেইল / Email *" />
+          <div class="pwd-wrap">
+            <input id="authPassword" type="password" placeholder="পাসওয়ার্ড *" />
+            <button type="button" class="eye-btn" onclick="togglePwd('authPassword', this)" title="পাসওয়ার্ড দেখুন">👁</button>
           </div>
+          <div id="signupConfirmWrap" class="pwd-wrap hidden">
+            <input id="authConfirmPassword" type="password" placeholder="কনফার্ম পাসওয়ার্ড *" />
+            <button type="button" class="eye-btn" onclick="togglePwd('authConfirmPassword', this)" title="পাসওয়ার্ড দেখুন">👁</button>
+          </div>
+          <button id="authSubmit" onclick="handleAuth()"></button>
         </div>
 
-        <!-- Main App -->
-        <div id="appBox" class="hidden">
-          <!-- Overview -->
-          <div id="panel-overview" class="card">
-            <img id="coverPreviewBanner" class="cover-banner hidden" alt="Cover" />
-            <div class="row" style="justify-content:space-between;">
-              <div>
-                <h2 id="ovName" style="margin:0;"></h2>
-                <p id="ovMeta" style="margin:6px 0 0;color:var(--muted);"></p>
-              </div>
-              <span class="pill" id="ovTypeBadge"></span>
-            </div>
-            <div class="grid-4" style="margin-top:16px;">
-              <div class="kpi"><small>শিক্ষার্থী</small><strong id="kpiStudents">0</strong></div>
-              <div class="kpi"><small>শিক্ষক ও স্টাফ</small><strong id="kpiStaff">0</strong></div>
-              <div class="kpi"><small>মোট আয়</small><strong id="kpiIncome">0</strong></div>
-              <div class="kpi"><small>মোট ব্যয়</small><strong id="kpiExpense">0</strong></div>
-            </div>
-
-            <div class="section-box">
-              <div class="row" style="justify-content:space-between;">
-                <strong>গত ৬ মাসের আয় ও ব্যয় চার্ট</strong>
-                <div class="row" style="font-size:12px;">
-                  <span class="pill">আয়</span>
-                  <span class="pill danger">ব্যয়</span>
-                </div>
-              </div>
-              <div id="financeChart" class="chart-bars"></div>
-            </div>
-
-            <!-- Square Prayer, Sunrise/Sunset, Sehri & Iftar Box -->
-            <div class="prayer-square-card">
-              <div class="row" style="justify-content:space-between;">
-                <div>
-                  <strong>🕌 নামাজ, সূর্যোদয়-সূর্যাস্ত, সেহরি ও ইফতার (১২-ঘণ্টা সময়সূচি)</strong>
-                  <div id="liveClockText" style="font-size:13px;color:var(--muted);"></div>
-                </div>
-                <span class="pill" id="currentWaqtBadge">চলমান ওয়াক্ত: যাচাই হচ্ছে...</span>
-              </div>
-              <div id="prayerTimesGrid" class="prayer-grid"></div>
-            </div>
-          </div>
-
-          <!-- Students -->
-          <div id="panel-students" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">নতুন শিক্ষার্থী ভর্তি</h3>
-              <button class="outline sm" onclick="exportStudentsCsv()">Excel / CSV ডাউনলোড</button>
-            </div>
-            <div class="section-box">
-              <div class="grid-3">
-                <input id="stuName" placeholder="শিক্ষার্থীর নাম *" />
-                <input id="stuGuardianName" placeholder="অভিভাবকের নাম *" />
-                <input id="stuPhone" placeholder="অভিভাবকের মোবাইল *" />
-                <select id="stuBloodGroup">
-                  <option value="">রক্তের গ্রুপ সিলেক্ট করুন</option>
-                  <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-                  <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
-                </select>
-                <select id="stuDept" onchange="populateClasses('stu')"></select>
-                <select id="stuClass"></select>
-                <select id="stuResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
-                <input id="stuPrevInst" placeholder="পূর্বে কোন মাদ্রাসা/স্কুলে পড়েছে" />
-                <input id="stuPrevClass" placeholder="পূর্বে কোন বিভাগ বা শ্রেণিতে পড়েছে" />
-                <input type="file" id="stuPhoto" accept="image/*" />
-              </div>
-            </div>
-            <div class="grid-2" style="margin-top:14px;">
-              <div class="section-box" style="margin-top:0;">
-                <strong>বর্তমান ঠিকানা</strong>
-                <div class="grid-2" style="margin-top:8px;">
-                  <select id="presDiv" onchange="fillDistricts('pres')"></select>
-                  <select id="presDist" onchange="fillUpazilas('pres')"></select>
-                  <select id="presUpa"></select>
-                  <input id="presDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
-                </div>
-              </div>
-              <div class="section-box" style="margin-top:0;">
-                <div class="row" style="justify-content:space-between;">
-                  <strong>স্থায়ী ঠিকানা</strong>
-                  <label style="font-size:12px;"><input type="checkbox" id="sameAddrChk" onchange="copyAddress()" /> বর্তমানের মতোই</label>
-                </div>
-                <div class="grid-2" style="margin-top:8px;">
-                  <select id="permDiv" onchange="fillDistricts('perm')"></select>
-                  <select id="permDist" onchange="fillUpazilas('perm')"></select>
-                  <select id="permUpa"></select>
-                  <input id="permDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
-                </div>
-              </div>
-            </div>
-            <div style="margin-top:14px;"><button onclick="addStudent()">ইউনিক আইডিসহ ভর্তি করুন</button></div>
-            <div class="section-box">
-              <h3 style="margin-top:0;">শিক্ষার্থী তালিকা</h3>
-              <div id="studentList"></div>
-            </div>
-          </div>
-
-          <!-- Teachers -->
-          <div id="panel-teachers" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">নতুন শিক্ষক যুক্ত করুন</h3>
-              <button class="outline sm" onclick="exportMembersCsv('শিক্ষক')">Excel / CSV ডাউনলোড</button>
-            </div>
-            <div class="section-box">
-              <div class="grid-3">
-                <input id="tchName" placeholder="শিক্ষকের নাম *" />
-                <select id="tchDesignation">
-                  <option>মুহতামিম / প্রিন্সিপাল</option><option>নায়েবে মুহতামিম</option><option>মুহাদ্দিস</option>
-                  <option>মুফতি</option><option>ক্বারী / হাফেজ</option><option>সিনিয়র শিক্ষক</option><option>সহকারী শিক্ষক</option>
-                </select>
-                <input id="tchDept" placeholder="বিভাগ" />
-                <select id="tchResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
-                <input id="tchPhone" placeholder="মোবাইল *" />
-                <input type="file" id="tchPhoto" accept="image/*" />
-              </div>
-              <div style="margin-top:12px;"><button onclick="addMember('শিক্ষক')">শিক্ষক সংরক্ষণ করুন</button></div>
-            </div>
-            <div class="section-box"><div id="teacherList"></div></div>
-          </div>
-
-          <!-- Staff -->
-          <div id="panel-staff" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">নতুন স্টাফ যুক্ত করুন</h3>
-              <button class="outline sm" onclick="exportMembersCsv('স্টাফ')">Excel / CSV ডাউনলোড</button>
-            </div>
-            <div class="section-box">
-              <div class="grid-3">
-                <input id="stfName" placeholder="স্টাফের নাম *" />
-                <select id="stfDesignation">
-                  <option>হিসাবরক্ষক</option><option>অফিস সহকারী</option><option>বাবুর্চি / ম্যানেজার</option>
-                  <option>নিরাপত্তাকর্মী</option><option>পরিচ্ছন্নতাকর্মী</option>
-                </select>
-                <input id="stfDept" placeholder="শাখা" />
-                <select id="stfResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
-                <input id="stfPhone" placeholder="মোবাইল *" />
-                <input type="file" id="stfPhoto" accept="image/*" />
-              </div>
-              <div style="margin-top:12px;"><button onclick="addMember('স্টাফ')">স্টাফ সংরক্ষণ করুন</button></div>
-            </div>
-            <div class="section-box"><div id="staffList"></div></div>
-          </div>
-
-          <!-- Attendance -->
-          <div id="panel-attendance" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">দৈনিক হাজিরা</h3>
-              <div class="row">
-                <input type="date" id="attDate" onchange="renderAttendanceSheet()" />
-                <button class="outline sm" onclick="exportAttendanceCsv()">Excel / CSV</button>
-                <button class="outline sm" onclick="openAttendancePrint()">প্রিন্ট হাজিরা</button>
-              </div>
-            </div>
-            <div class="section-box" id="attendanceSheet"></div>
-            <div style="margin-top:12px;"><button onclick="saveAttendance()">হাজিরা সংরক্ষণ করুন</button></div>
-          </div>
-
-          <!-- Accounts & Vouchers -->
-          <div id="panel-accounts" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">আয়-ব্যয় ফান্ড ও অটো ভাউচার</h3>
-              <button class="outline sm" onclick="exportVouchersCsv()">Excel / CSV ডাউনলোড</button>
-            </div>
-            <div class="section-box">
-              <div class="grid-4">
-                <select id="vType" onchange="toggleExpensePicker()">
-                  <option value="income">আয় (মানি রিসিপ্ট)</option>
-                  <option value="expense">ব্যয় (ক্রয়/খরচ ভাউচার)</option>
-                </select>
-                <select id="vFund">
-                  <option>শিক্ষার্থীদের বেতন ও খোরাকি</option><option>যাকাত ফান্ড</option><option>উন্নয়ন ফান্ড</option>
-                  <option>জেনারেল ফান্ড</option><option>মানত ফান্ড</option><option>শিক্ষক ও স্টাফদের বেতন ফান্ড</option><option>বাজার ক্রয় ফান্ড</option>
-                </select>
-                <select id="vStudentId"><option value="">শিক্ষার্থী (ঐচ্ছিক)</option></select>
-                <input id="vAmount" type="number" step="0.01" placeholder="টাকার পরিমাণ *" />
-              </div>
-              <div id="expensePicker" class="section-box hidden">
-                <div class="grid-2">
-                  <select id="vCategory" onchange="renderCategoryItems()">
-                    <option value="মোদি পণ্য">মোদি পণ্য</option>
-                    <option value="কাঁচা বাজার পণ্য">কাঁচা বাজার পণ্য</option>
-                    <option value="মাছ মাংস">মাছ মাংস</option>
-                  </select>
-                  <input type="file" id="vReceiptPhoto" accept="image/*" />
-                </div>
-                <div id="vItemChips" class="item-chip-grid"></div>
-              </div>
-              <div class="row" style="margin-top:12px;">
-                <input id="vNote" placeholder="বিবরণ / নোট" style="flex:1;" />
-                <label><input type="checkbox" id="vSig" checked /> স্বাক্ষর যুক্ত করুন</label>
-                <button onclick="createVoucher()">ভাউচার তৈরি ও সংরক্ষণ</button>
-              </div>
-            </div>
-            <div class="section-box"><div id="voucherList"></div></div>
-          </div>
-
-          <!-- Exams, Syllabus Books & Class Marksheet -->
-          <div id="panel-exams" class="card hidden">
-            <div class="row" style="justify-content:space-between;">
-              <h3 style="margin:0;">শ্রেণিভিত্তিক কিতাব/বিষয় ও মার্কশিট</h3>
-              <button class="outline sm" onclick="exportExamsCsv()">Excel / CSV ডাউনলোড</button>
-            </div>
-            <div class="section-box">
-              <strong>১. কোন শ্রেণিকক্ষে কোন কিতাব/বিষয় পাঠদান হয় তা সেট করুন</strong>
-              <div class="grid-4" style="margin-top:10px;">
-                <select id="sylDept" onchange="populateClasses('syl')"></select>
-                <select id="sylClass" onchange="renderSyllabusList()"></select>
-                <input id="sylBookName" placeholder="কিতাব বা বিষয়ের নাম (যেমন: হেদায়াতুন্নাহু)" />
-                <button onclick="addSyllabusBook()">কিতাব যুক্ত করুন</button>
-              </div>
-              <div id="syllabusBooksBox" style="margin-top:10px;"></div>
-            </div>
-
-            <div class="section-box">
-              <strong>২. শিক্ষার্থীর নম্বর বসান (ক্লাসের কিতাব অনুযায়ী)</strong>
-              <div class="grid-4" style="margin-top:10px;">
-                <select id="exType">
-                  <option>প্রথম সাময়িক</option><option>দ্বিতীয় সাময়িক</option><option>অর্ধবার্ষিক</option><option>বার্ষিক</option><option>মাসিক</option>
-                </select>
-                <select id="exClassFilter" onchange="populateExamStudentsAndBooks()"></select>
-                <select id="exStudentId"></select>
-                <select id="exBookSelect"></select>
-              </div>
-              <div class="row" style="margin-top:10px;">
-                <input id="exMarks" type="number" placeholder="প্রাপ্ত নম্বর (০-১০০)" style="max-width:220px;" />
-                <button onclick="saveExamResult()">ফলাফল সংরক্ষণ</button>
-                <button class="outline" onclick="openClassMarksheetPrint()">এই শ্রেণির সকলের মার্কশিট এক কাগজে প্রিন্ট</button>
-              </div>
-            </div>
-
-            <div class="section-box"><div id="examList"></div></div>
-          </div>
-
-          <!-- SMS & Notices -->
-          <div id="panel-sms" class="card hidden">
-            <h3>অভিভাবক SMS ও নোটিশ সেন্টার</h3>
-            <div class="section-box">
-              <div class="grid-3">
-                <select id="smsStudentId"><option value="">সব অভিভাবক (নোটিশ)</option></select>
-                <select id="smsKind">
-                  <option value="attendance">উপস্থিত/অনুপস্থিত বার্তা</option>
-                  <option value="fee">বেতন ও খোরাকি তাগাদা</option>
-                  <option value="notice">সাধারণ নোটিশ</option>
-                </select>
-                <button onclick="triggerSms()">এক ক্লিকে SMS পাঠান</button>
-              </div>
-              <textarea id="smsText" placeholder="SMS বার্তা লিখুন..." style="width:100%;margin-top:10px;"></textarea>
-              <div id="smsLog" style="margin-top:10px;color:var(--muted);font-size:13px;"></div>
-            </div>
-          </div>
-
-          <!-- Expelled -->
-          <div id="panel-expelled" class="card hidden">
-            <h3>বহিষ্কৃত শিক্ষার্থী তালিকা</h3>
-            <div class="section-box"><div id="expelledList"></div></div>
-          </div>
-
-          <!-- Settings -->
-          <div id="panel-settings" class="card hidden">
-            <h3>প্রতিষ্ঠানের তথ্য ও ব্র্যান্ডিং</h3>
-            <div class="section-box">
-              <div class="grid-2">
-                <input id="setName" placeholder="নাম" />
-                <select id="setType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
-                <input id="setPhone" placeholder="ফোন" />
-                <input id="setEiin" placeholder="EIIN / কোড" />
-                <input id="setPrefix" placeholder="ID Prefix" />
-                <input id="setAddress" placeholder="ঠিকানা" />
-              </div>
-              <div style="margin-top:12px;"><button onclick="saveProfile()">সংরক্ষণ করুন</button></div>
-            </div>
-            <div class="section-box">
-              <div class="grid-3">
-                <div><strong>লোগো</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'logo_url','logo')" style="margin-top:8px;width:100%;" /></div>
-                <div><strong>কভার ছবি</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'cover_url','cover')" style="margin-top:8px;width:100%;" /></div>
-                <div><strong>প্রিন্সিপালের স্বাক্ষর</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'principal_signature_url','signature')" style="margin-top:8px;width:100%;" /></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Roles & Accounts Permission -->
-          <div id="panel-roles" class="card hidden">
-            <h3>রোল ও এক্সেস</h3>
-            <div class="section-box">
-              <strong>আয়-ব্যয় হিসাবের অনুমতি দিন</strong>
-              <div class="grid-3" style="margin-top:10px;">
-                <input id="accPermEmail" type="email" placeholder="সহকর্মীর জিমেইল (ঐচ্ছিক)" />
-                <input id="roleUserId" placeholder="Supabase Auth User UUID" />
-                <select id="roleName">
-                  <option value="accountant">Accountant / আয়-ব্যয় হিসাবরক্ষক</option>
-                  <option value="principal">Principal / মুহতামিম</option>
-                  <option value="teacher">Teacher / শিক্ষক</option>
-                  <option value="staff">Staff / স্টাফ</option>
-                </select>
-              </div>
-              <div style="margin-top:10px;"><button onclick="assignRole()">আয়-ব্যয় হিসাবের অনুমতি দিন</button></div>
-            </div>
-            <div class="section-box"><div id="roleList"></div></div>
+        <!-- Gmail OTP Verification Step -->
+        <div id="otpVerifyBox" class="section-box hidden" style="display:grid;gap:10px;">
+          <strong>📩 জিমেইল OTP ভেরিফিকেশন</strong>
+          <div id="otpInfoText" style="font-size:13px;color:var(--muted);"></div>
+          <input id="otpCodeInput" placeholder="জিমেইলে পাঠানো OTP কোড লিখুন (যেমন: 123456)" maxlength="8" />
+          <div class="row">
+            <button onclick="verifySignupOtp()">OTP যাচাই ও প্রবেশ করুন</button>
+            <button type="button" class="outline" onclick="resendSignupOtp()">পুনরায় OTP পাঠান</button>
+            <button type="button" class="secondary sm" onclick="cancelOtpStep()">ফিরে যান</button>
           </div>
         </div>
       </div>
 
-      <footer class="site-footer no-print">
-        <div>
-          <strong id="ftrInstName">আমার বিদ্যালয়</strong> — <span id="ftrDecl">পরিচালিত ও সংরক্ষিত ERP সিস্টেম</span>
+      <!-- Main App -->
+      <div id="appBox" class="hidden">
+        <!-- Overview -->
+        <div id="panel-overview" class="card">
+          <img id="coverPreviewBanner" class="cover-banner hidden" alt="Cover" />
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <h2 id="ovName" style="margin:0;"></h2>
+              <p id="ovMeta" style="margin:6px 0 0;color:var(--muted);"></p>
+            </div>
+            <span class="pill" id="ovTypeBadge"></span>
+          </div>
+          <div class="grid-4" style="margin-top:16px;">
+            <div class="kpi"><small>শিক্ষার্থী</small><strong id="kpiStudents">0</strong></div>
+            <div class="kpi"><small>শিক্ষক ও স্টাফ</small><strong id="kpiStaff">0</strong></div>
+            <div class="kpi"><small>মোট আয়</small><strong id="kpiIncome">0</strong></div>
+            <div class="kpi"><small>মোট ব্যয়</small><strong id="kpiExpense">0</strong></div>
+          </div>
+
+          <div class="section-box">
+            <div class="row" style="justify-content:space-between;">
+              <strong>গত ৬ মাসের আয় ও ব্যয় চার্ট</strong>
+              <div class="row" style="font-size:12px;">
+                <span class="pill">আয়</span>
+                <span class="pill danger">ব্যয়</span>
+              </div>
+            </div>
+            <div id="financeChart" class="chart-bars"></div>
+          </div>
+
+          <!-- Square Prayer, Sunrise/Sunset, Sehri & Iftar Box -->
+          <div class="prayer-square-card">
+            <div class="row" style="justify-content:space-between;">
+              <div>
+                <strong>🕌 নামাজ, সূর্যোদয়-সূর্যাস্ত, সেহরি ও ইফতার (১২-ঘণ্টা সময়সূচি)</strong>
+                <div id="liveClockText" style="font-size:13px;color:var(--muted);"></div>
+              </div>
+              <span class="pill" id="currentWaqtBadge">চলমান ওয়াক্ত: যাচাই হচ্ছে...</span>
+            </div>
+            <div id="prayerTimesGrid" class="prayer-grid"></div>
+          </div>
         </div>
-        <div>© <span id="ftrYear">2026</span> সর্বস্বত্ব সংরক্ষিত</div>
-      </footer>
+
+        <!-- Students -->
+        <div id="panel-students" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 id="stuFormTitle" style="margin:0;">নতুন শিক্ষার্থী ভর্তি</h3>
+            <button class="outline sm" onclick="exportStudentsCsv()">Excel / CSV ডাউনলোড</button>
+          </div>
+          <div class="section-box">
+            <div class="grid-3">
+              <input id="stuName" placeholder="শিক্ষার্থীর নাম *" />
+              <input id="stuGuardianName" placeholder="অভিভাবকের নাম *" />
+              <input id="stuPhone" placeholder="অভিভাবকের মোবাইল *" />
+              <select id="stuBloodGroup">
+                <option value="">রক্তের গ্রুপ সিলেক্ট করুন</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+              </select>
+              <select id="stuDept" onchange="populateClasses('stu')"></select>
+              <select id="stuClass"></select>
+              <select id="stuResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
+              <input id="stuPrevInst" placeholder="পূর্বে কোন মাদ্রাসা/স্কুলে পড়েছে" />
+              <input id="stuPrevClass" placeholder="পূর্বে কোন বিভাগ বা শ্রেণিতে পড়েছে" />
+              <input type="file" id="stuPhoto" accept="image/*" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="section-box" style="margin-top:0;">
+              <strong>বর্তমান ঠিকানা</strong>
+              <div class="grid-2" style="margin-top:8px;">
+                <select id="presDiv" onchange="fillDistricts('pres')"></select>
+                <select id="presDist" onchange="fillUpazilas('pres')"></select>
+                <select id="presUpa"></select>
+                <input id="presDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
+              </div>
+            </div>
+            <div class="section-box" style="margin-top:0;">
+              <div class="row" style="justify-content:space-between;">
+                <strong>স্থায়ী ঠিকানা</strong>
+                <label style="font-size:12px;"><input type="checkbox" id="sameAddrChk" onchange="copyAddress()" /> বর্তমানের মতোই</label>
+              </div>
+              <div class="grid-2" style="margin-top:8px;">
+                <select id="permDiv" onchange="fillDistricts('perm')"></select>
+                <select id="permDist" onchange="fillUpazilas('perm')"></select>
+                <select id="permUpa"></select>
+                <input id="permDetail" placeholder="ইউনিয়ন / ওয়ার্ড / গ্রাম / মহল্লা / রাস্তা" />
+              </div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            <button id="stuSubmitBtn" onclick="addOrUpdateStudent()">ইউনিক আইডিসহ ভর্তি করুন</button>
+            <button id="stuCancelEditBtn" class="secondary hidden" onclick="resetStudentForm()">এডিট বাতিল</button>
+          </div>
+          <div class="section-box">
+            <h3 style="margin-top:0;">শিক্ষার্থী তালিকা</h3>
+            <div id="studentList"></div>
+          </div>
+        </div>
+
+        <!-- Teachers -->
+        <div id="panel-teachers" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 id="tchFormTitle" style="margin:0;">নতুন শিক্ষক যুক্ত করুন</h3>
+            <button class="outline sm" onclick="exportMembersCsv('শিক্ষক')">Excel / CSV ডাউনলোড</button>
+          </div>
+          <div class="section-box">
+            <div class="grid-3">
+              <input id="tchName" placeholder="শিক্ষকের নাম *" />
+              <select id="tchDesignation">
+                <option>মুহতামিম / প্রিন্সিপাল</option><option>নায়েবে মুহতামিম</option><option>মুহাদ্দিস</option>
+                <option>মুফতি</option><option>ক্বারী / হাফেজ</option><option>সিনিয়র শিক্ষক</option><option>সহকারী শিক্ষক</option>
+              </select>
+              <input id="tchDept" placeholder="বিভাগ" />
+              <select id="tchResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
+              <input id="tchPhone" placeholder="মোবাইল *" />
+              <input type="file" id="tchPhoto" accept="image/*" />
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button id="tchSubmitBtn" onclick="addOrUpdateMember('শিক্ষক')">শিক্ষক সংরক্ষণ করুন</button>
+              <button id="tchCancelEditBtn" class="secondary hidden" onclick="resetMemberForm('শিক্ষক')">এডিট বাতিল</button>
+            </div>
+          </div>
+          <div class="section-box"><div id="teacherList"></div></div>
+        </div>
+
+        <!-- Staff -->
+        <div id="panel-staff" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 id="stfFormTitle" style="margin:0;">নতুন স্টাফ যুক্ত করুন</h3>
+            <button class="outline sm" onclick="exportMembersCsv('স্টাফ')">Excel / CSV ডাউনলোড</button>
+          </div>
+          <div class="section-box">
+            <div class="grid-3">
+              <input id="stfName" placeholder="স্টাফের নাম *" />
+              <select id="stfDesignation">
+                <option>হিসাবরক্ষক</option><option>অফিস সহকারী</option><option>বাবুর্চি / ম্যানেজার</option>
+                <option>নিরাপত্তাকর্মী</option><option>পরিচ্ছন্নতাকর্মী</option>
+              </select>
+              <input id="stfDept" placeholder="শাখা" />
+              <select id="stfResidence"><option value="অনাবাসিক">অনাবাসিক</option><option value="আবাসিক">আবাসিক</option></select>
+              <input id="stfPhone" placeholder="মোবাইল *" />
+              <input type="file" id="stfPhoto" accept="image/*" />
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button id="stfSubmitBtn" onclick="addOrUpdateMember('স্টাফ')">স্টাফ সংরক্ষণ করুন</button>
+              <button id="stfCancelEditBtn" class="secondary hidden" onclick="resetMemberForm('স্টাফ')">এডিট বাতিল</button>
+            </div>
+          </div>
+          <div class="section-box"><div id="staffList"></div></div>
+        </div>
+
+        <!-- Attendance -->
+        <div id="panel-attendance" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 style="margin:0;">দৈনিক হাজিরা</h3>
+            <div class="row">
+              <input type="date" id="attDate" onchange="renderAttendanceSheet()" />
+              <button class="outline sm" onclick="exportAttendanceCsv()">Excel / CSV</button>
+              <button class="outline sm" onclick="openAttendancePrint()">প্রিন্ট হাজিরা</button>
+            </div>
+          </div>
+          <div class="section-box" id="attendanceSheet"></div>
+          <div style="margin-top:12px;"><button onclick="saveAttendance()">হাজিরা সংরক্ষণ করুন</button></div>
+        </div>
+
+        <!-- Accounts & Vouchers -->
+        <div id="panel-accounts" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 style="margin:0;">আয়-ব্যয় ফান্ড ও অটো ভাউচার</h3>
+            <button class="outline sm" onclick="exportVouchersCsv()">Excel / CSV ডাউনলোড</button>
+          </div>
+          <div class="section-box">
+            <div class="grid-4">
+              <select id="vType" onchange="toggleExpensePicker()">
+                <option value="income">আয় (মানি রিসিপ্ট)</option>
+                <option value="expense">ব্যয় (ক্রয়/খরচ ভাউচার)</option>
+              </select>
+              <select id="vFund">
+                <option>শিক্ষার্থীদের বেতন ও খোরাকি</option><option>যাকাত ফান্ড</option><option>উন্নয়ন ফান্ড</option>
+                <option>জেনারেল ফান্ড</option><option>মানত ফান্ড</option><option>শিক্ষক ও স্টাফদের বেতন ফান্ড</option><option>বাজার ক্রয় ফান্ড</option>
+              </select>
+              <select id="vStudentId"><option value="">শিক্ষার্থী (ঐচ্ছিক)</option></select>
+              <input id="vAmount" type="number" step="0.01" placeholder="টাকার পরিমাণ *" />
+            </div>
+            <div id="expensePicker" class="section-box hidden">
+              <div class="grid-2">
+                <select id="vCategory" onchange="renderCategoryItems()">
+                  <option value="মোদি পণ্য">মোদি পণ্য</option>
+                  <option value="কাঁচা বাজার পণ্য">কাঁচা বাজার পণ্য</option>
+                  <option value="মাছ মাংস">মাছ মাংস</option>
+                </select>
+                <input type="file" id="vReceiptPhoto" accept="image/*" />
+              </div>
+              <div id="vItemChips" class="item-chip-grid"></div>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <input id="vNote" placeholder="বিবরণ / নোট" style="flex:1;" />
+              <label><input type="checkbox" id="vSig" checked /> স্বাক্ষর যুক্ত করুন</label>
+              <button onclick="createVoucher()">ভাউচার তৈরি ও সংরক্ষণ</button>
+            </div>
+          </div>
+          <div class="section-box"><div id="voucherList"></div></div>
+        </div>
+
+        <!-- Exams, Syllabus Books & Class Marksheet -->
+        <div id="panel-exams" class="card hidden">
+          <div class="row" style="justify-content:space-between;">
+            <h3 style="margin:0;">শ্রেণিভিত্তিক কিতাব/বিষয় ও মার্কশিট</h3>
+            <button class="outline sm" onclick="exportExamsCsv()">Excel / CSV ডাউনলোড</button>
+          </div>
+          <div class="section-box">
+            <strong>১. কোন শ্রেণিকক্ষে কোন কিতাব/বিষয় পাঠদান হয় তা সেট করুন</strong>
+            <div class="grid-4" style="margin-top:10px;">
+              <select id="sylDept" onchange="populateClasses('syl')"></select>
+              <select id="sylClass" onchange="renderSyllabusList()"></select>
+              <input id="sylBookName" placeholder="কিতাব বা বিষয়ের নাম (যেমন: হেদায়াতুন্নাহু)" />
+              <button onclick="addSyllabusBook()">কিতাব যুক্ত করুন</button>
+            </div>
+            <div id="syllabusBooksBox" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="section-box">
+            <strong>২. শিক্ষার্থীর নম্বর বসান (ক্লাসের কিতাব অনুযায়ী)</strong>
+            <div class="grid-4" style="margin-top:10px;">
+              <select id="exType">
+                <option>প্রথম সাময়িক</option><option>দ্বিতীয় সাময়িক</option><option>অর্ধবার্ষিক</option><option>বার্ষিক</option><option>মাসিক</option>
+              </select>
+              <select id="exClassFilter" onchange="populateExamStudentsAndBooks()"></select>
+              <select id="exStudentId"></select>
+              <select id="exBookSelect"></select>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <input id="exMarks" type="number" placeholder="প্রাপ্ত নম্বর (০-১০০)" style="max-width:220px;" />
+              <button onclick="saveExamResult()">ফলাফল সংরক্ষণ</button>
+              <button class="outline" onclick="openClassMarksheetPrint()">এই শ্রেণির সকলের মার্কশিট এক কাগজে প্রিন্ট</button>
+            </div>
+          </div>
+
+          <div class="section-box"><div id="examList"></div></div>
+        </div>
+
+        <!-- SMS & Notices -->
+        <div id="panel-sms" class="card hidden">
+          <h3>অভিভাবক SMS ও নোটিশ সেন্টার</h3>
+          <div class="section-box">
+            <div class="grid-3">
+              <select id="smsStudentId"><option value="">সব অভিভাবক (নোটিশ)</option></select>
+              <select id="smsKind">
+                <option value="attendance">উপস্থিত/অনুপস্থিত বার্তা</option>
+                <option value="fee">বেতন ও খোরাকি তাগাদা</option>
+                <option value="notice">সাধারণ নোটিশ</option>
+              </select>
+              <button onclick="triggerSms()">এক ক্লিকে SMS পাঠান</button>
+            </div>
+            <textarea id="smsText" placeholder="SMS বার্তা লিখুন..." style="width:100%;margin-top:10px;"></textarea>
+            <div id="smsLog" style="margin-top:10px;color:var(--muted);font-size:13px;"></div>
+          </div>
+        </div>
+
+        <!-- Expelled -->
+        <div id="panel-expelled" class="card hidden">
+          <h3>বহিষ্কৃত শিক্ষার্থী তালিকা</h3>
+          <div class="section-box"><div id="expelledList"></div></div>
+        </div>
+
+        <!-- Settings & Password Change -->
+        <div id="panel-settings" class="card hidden">
+          <h3>প্রতিষ্ঠানের তথ্য, ব্র্যান্ডিং ও পাসওয়ার্ড পরিবর্তন</h3>
+          <div class="section-box">
+            <div class="grid-2">
+              <input id="setName" placeholder="নাম" />
+              <select id="setType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
+              <input id="setPhone" placeholder="ফোন" />
+              <input id="setEiin" placeholder="EIIN / কোড" />
+              <input id="setPrefix" placeholder="ID Prefix" />
+              <input id="setAddress" placeholder="ঠিকানা" />
+            </div>
+            <div style="margin-top:12px;"><button onclick="saveProfile()">সংরক্ষণ করুন</button></div>
+          </div>
+          <div class="section-box">
+            <div class="grid-3">
+              <div><strong>লোগো</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'logo_url','logo')" style="margin-top:8px;width:100%;" /></div>
+              <div><strong>কভার ছবি</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'cover_url','cover')" style="margin-top:8px;width:100%;" /></div>
+              <div><strong>প্রিন্সিপালের স্বাক্ষর</strong><input type="file" accept="image/*" onchange="uploadAsset(this.files[0],'principal_signature_url','signature')" style="margin-top:8px;width:100%;" /></div>
+            </div>
+          </div>
+
+          <!-- Change Password Box -->
+          <div class="section-box">
+            <strong>🔐 একাউন্ট পাসওয়ার্ড পরিবর্তন</strong>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="pwd-wrap">
+                <input id="curPwdInput" type="password" placeholder="বর্তমান পাসওয়ার্ড *" />
+                <button type="button" class="eye-btn" onclick="togglePwd('curPwdInput', this)" title="দেখুন">👁</button>
+              </div>
+              <div class="pwd-wrap">
+                <input id="newPwdInput" type="password" placeholder="নতুন পাসওয়ার্ড *" />
+                <button type="button" class="eye-btn" onclick="togglePwd('newPwdInput', this)" title="দেখুন">👁</button>
+              </div>
+              <div class="pwd-wrap">
+                <input id="confirmNewPwdInput" type="password" placeholder="কনফার্ম নতুন পাসওয়ার্ড *" />
+                <button type="button" class="eye-btn" onclick="togglePwd('confirmNewPwdInput', this)" title="দেখুন">👁</button>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><button onclick="changeAccountPassword()">পাসওয়ার্ড পরিবর্তন করুন</button></div>
+          </div>
+        </div>
+
+        <!-- Roles & Accounts Permission -->
+        <div id="panel-roles" class="card hidden">
+          <h3>রোল ও এক্সেস</h3>
+          <div class="section-box">
+            <strong>আয়-ব্যয় হিসাবের অনুমতি দিন</strong>
+            <div class="grid-3" style="margin-top:10px;">
+              <input id="accPermEmail" type="email" placeholder="সহকর্মীর জিমেইল (ঐচ্ছিক)" />
+              <input id="roleUserId" placeholder="Supabase Auth User UUID" />
+              <select id="roleName">
+                <option value="accountant">Accountant / আয়-ব্যয় হিসাবরক্ষক</option>
+                <option value="principal">Principal / মুহতামিম</option>
+                <option value="teacher">Teacher / শিক্ষক</option>
+                <option value="staff">Staff / স্টাফ</option>
+              </select>
+            </div>
+            <div style="margin-top:10px;"><button onclick="assignRole()">আয়-ব্যয় হিসাবের অনুমতি দিন</button></div>
+          </div>
+          <div class="section-box"><div id="roleList"></div></div>
+        </div>
+      </div>
     </div>
+
+    <footer class="site-footer no-print">
+      <div>
+        <strong id="ftrInstName">আমার বিদ্যালয়</strong> — <span id="ftrDecl">পরিচালিত ও সংরক্ষিত ERP সিস্টেম</span>
+      </div>
+      <div>© <span id="ftrYear">2026</span> সর্বস্বত্ব সংরক্ষিত</div>
+    </footer>
   </div>
 
   <!-- Print Modal -->
@@ -721,14 +767,22 @@
     ];
 
     const I18N = {
-      bn: { login: 'লগইন', signup: 'নতুন প্রতিষ্ঠান নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও প্রবেশ', logout: 'লগআউট' },
-      en: { login: 'Login', signup: 'Register Institution', submitLogin: 'Sign In', submitSignup: 'Register & Enter', logout: 'Logout' },
-      ar: { login: 'تسجيل الدخول', signup: 'تسجيل مؤسسة جديدة', submitLogin: 'دخول', submitSignup: 'تسجيل ودخول', logout: 'خروج' }
+      bn: { login: 'লগইন', signup: 'নতুন প্রতিষ্ঠান নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও জিমেইলে OTP পাঠান', logout: 'লগআউট' },
+      en: { login: 'Login', signup: 'Register Institution', submitLogin: 'Sign In', submitSignup: 'Register & Send Gmail OTP', logout: 'Logout' },
+      ar: { login: 'تسجيل الدخول', signup: 'تسجيل مؤسسة جديدة', submitLogin: 'دخول', submitSignup: 'تسجيل وإرسال رمز OTP', logout: 'خروج' }
     };
 
     let currentLang = 'bn', authMode = 'login', currentUser = null, currentInst = null, myRole = 'principal';
     let membersCache = {}, vouchersCache = {}, studentsArr = [], teachersArr = [], staffArr = [], examRows = [], vouchersList = [];
     let syllabusMap = {}, attendanceMap = {};
+    let editingStudentId = null, editingTeacherId = null, editingStaffId = null, pendingSignupEmail = '';
+
+    function togglePwd(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.innerText = show ? '🙈' : '👁';
+    }
 
     function format12h(hhmm) {
       const [hStr, mStr] = hhmm.split(':');
@@ -829,27 +883,81 @@
       btnModeLogin.classList.toggle('active', mode === 'login');
       btnModeSignup.classList.toggle('active', mode === 'signup');
       signupFields.classList.toggle('hidden', mode !== 'signup');
+      signupConfirmWrap.classList.toggle('hidden', mode !== 'signup');
+      cancelOtpStep();
       applyTexts();
+    }
+
+    function cancelOtpStep() {
+      otpVerifyBox.classList.add('hidden');
+      authCredentialsForm.classList.remove('hidden');
+      otpCodeInput.value = '';
     }
 
     async function handleAuth() {
       const email = authEmail.value.trim();
       const password = authPassword.value;
-      if (!email || !password) return alert('Email & Password required');
+      if (!email || !password) return alert('জিমেইল ও পাসওয়ার্ড দিন');
       if (authMode === 'signup') {
         const instName = regInstName.value.trim();
         const instType = regInstType.value;
         const phone = regPhone.value.trim();
-        if (!instName) return alert('Institution name required');
-        const { data, error } = await db.auth.signUp({ email, password, options: { data: { inst_name: instName, inst_type: instType, phone, lang: currentLang } } });
+        const confirmPwd = authConfirmPassword.value;
+        if (!instName) return alert('প্রতিষ্ঠানের নাম দিন');
+        if (password.length < 6) return alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+        if (password !== confirmPwd) return alert('পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড মেলেনি');
+
+        const { data, error } = await db.auth.signUp({
+          email, password,
+          options: { data: { inst_name: instName, inst_type: instType, phone, lang: currentLang } }
+        });
         if (error) return alert(error.message);
-        if (!data.session) return alert('Account created. Verify email if required.');
-        await initSession(data.session.user);
+        if (data.session) {
+          await initSession(data.session.user);
+        } else {
+          pendingSignupEmail = email;
+          otpInfoText.innerText = `${email} ঠিকানায় পাঠানো OTP কোডটি নিচে বসান।`;
+          authCredentialsForm.classList.add('hidden');
+          otpVerifyBox.classList.remove('hidden');
+        }
       } else {
         const { data, error } = await db.auth.signInWithPassword({ email, password });
         if (error) return alert(error.message);
         await initSession(data.user);
       }
+    }
+
+    async function verifySignupOtp() {
+      const token = otpCodeInput.value.trim();
+      if (!token) return alert('OTP কোড দিন');
+      const { data, error } = await db.auth.verifyOtp({ email: pendingSignupEmail, token, type: 'signup' });
+      if (error) return alert(error.message);
+      if (data?.session?.user) await initSession(data.session.user);
+      else alert('ভেরিফাই সম্পন্ন! এখন লগইন করুন।');
+    }
+
+    async function resendSignupOtp() {
+      if (!pendingSignupEmail) return;
+      const { error } = await db.auth.resend({ type: 'signup', email: pendingSignupEmail });
+      if (error) return alert(error.message);
+      alert('নতুন OTP কোড আপনার জিমেইলে পাঠানো হয়েছে।');
+    }
+
+    async function changeAccountPassword() {
+      const curPwd = curPwdInput.value;
+      const newPwd = newPwdInput.value;
+      const confPwd = confirmNewPwdInput.value;
+      if (!curPwd || !newPwd || !confPwd) return alert('সবগুলো পাসওয়ার্ড ঘর পূরণ করুন');
+      if (newPwd.length < 6) return alert('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
+      if (newPwd !== confPwd) return alert('নতুন পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড মেলেনি');
+
+      const { error: reAuthErr } = await db.auth.signInWithPassword({ email: currentUser.email, password: curPwd });
+      if (reAuthErr) return alert('বর্তমান পাসওয়ার্ড সঠিক নয়');
+
+      const { error } = await db.auth.updateUser({ password: newPwd });
+      if (error) return alert(error.message);
+      curPwdInput.value = newPwdInput.value = confirmNewPwdInput.value = '';
+      alert('পাসওয়ার্ড সফলভাবে পরিবর্তিত হয়েছে!');
     }
 
     async function initSession(user) {
@@ -879,7 +987,7 @@
       authBox.classList.add('hidden');
       appBox.classList.remove('hidden');
       sidebarNav.classList.remove('hidden');
-      mobileMenuBtn.classList.remove('hidden');
+      drawerMenuBtn.classList.remove('hidden');
       logoutBtn.classList.remove('hidden');
 
       renderInstitution();
@@ -1011,9 +1119,77 @@
       return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
     }
 
-    async function addStudent() {
+    /* Student Add & Edit */
+    function startEditStudent(id) {
+      const s = membersCache[id];
+      if (!s) return;
+      editingStudentId = id;
+      stuFormTitle.innerText = `শিক্ষার্থীর তথ্য এডিট (${s.member_code})`;
+      stuSubmitBtn.innerText = 'আপডেট সংরক্ষণ করুন';
+      stuCancelEditBtn.classList.remove('hidden');
+
+      stuName.value = s.name || '';
+      stuGuardianName.value = s.guardian_name || '';
+      stuPhone.value = s.guardian_phone || '';
+      stuBloodGroup.value = s.blood_group || '';
+      if (s.department) { stuDept.value = s.department; populateClasses('stu'); }
+      if (s.class_or_designation) stuClass.value = s.class_or_designation;
+      stuResidence.value = s.residence_type || 'অনাবাসিক';
+      stuPrevInst.value = s.previous_institution || '';
+      stuPrevClass.value = s.previous_class || '';
+
+      const pres = s.present_address || {}, perm = s.permanent_address || {};
+      if (pres.division && BD_GEO[pres.division]) {
+        presDiv.value = pres.division; fillDistricts('pres');
+        if (pres.district) { presDist.value = pres.district; fillUpazilas('pres'); }
+        if (pres.upazila) presUpa.value = pres.upazila;
+      }
+      presDetail.value = pres.detail || '';
+
+      if (perm.division && BD_GEO[perm.division]) {
+        permDiv.value = perm.division; fillDistricts('perm');
+        if (perm.district) { permDist.value = perm.district; fillUpazilas('perm'); }
+        if (perm.upazila) permUpa.value = perm.upazila;
+      }
+      permDetail.value = perm.detail || '';
+      document.getElementById('panel-students').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetStudentForm() {
+      editingStudentId = null;
+      stuFormTitle.innerText = 'নতুন শিক্ষার্থী ভর্তি';
+      stuSubmitBtn.innerText = 'ইউনিক আইডিসহ ভর্তি করুন';
+      stuCancelEditBtn.classList.add('hidden');
+      stuName.value = stuGuardianName.value = stuPhone.value = stuPrevInst.value = stuPrevClass.value = stuPhoto.value = presDetail.value = permDetail.value = '';
+      stuBloodGroup.value = '';
+      sameAddrChk.checked = false;
+    }
+
+    async function addOrUpdateStudent() {
       const name = stuName.value.trim(), guardianName = stuGuardianName.value.trim(), phone = stuPhone.value.trim();
       if (!name || !guardianName || !phone) return alert('শিক্ষার্থীর নাম, অভিভাবকের নাম ও মোবাইল দিন');
+
+      if (editingStudentId) {
+        const existing = membersCache[editingStudentId];
+        let photoUrl = existing.photo_url || null;
+        if (stuPhoto.files[0]) {
+          try { photoUrl = await uploadFileToBucket('member-photos', 'students', stuPhoto.files[0], existing.member_code); } catch (e) { return alert(e.message); }
+        }
+        const { error } = await db.from('students_staff').update({
+          name, guardian_name: guardianName, blood_group: stuBloodGroup.value || null,
+          previous_institution: stuPrevInst.value.trim() || null, previous_class: stuPrevClass.value.trim() || null,
+          department: stuDept.value, class_or_designation: stuClass.value, residence_type: stuResidence.value,
+          guardian_phone: phone, photo_url: photoUrl,
+          present_address: { division: presDiv.value, district: presDist.value, upazila: presUpa.value, detail: presDetail.value.trim() },
+          permanent_address: { division: permDiv.value, district: permDist.value, upazila: permUpa.value, detail: permDetail.value.trim() }
+        }).eq('id', editingStudentId);
+        if (error) return alert(error.message);
+        resetStudentForm();
+        await loadMembers('শিক্ষার্থী');
+        renderAttendanceSheet();
+        return alert('শিক্ষার্থীর তথ্য আপডেট হয়েছে!');
+      }
+
       const { data: code, error: codeErr } = await db.rpc('generate_unique_student_code', { p_inst_id: currentInst.id });
       if (codeErr) return alert(codeErr.message);
       let photoUrl = null;
@@ -1028,14 +1204,46 @@
         permanent_address: { division: permDiv.value, district: permDist.value, upazila: permUpa.value, detail: permDetail.value.trim() }
       }]).select().single();
       if (error) return alert(error.message);
-      stuName.value = stuGuardianName.value = stuPhone.value = stuPrevInst.value = stuPrevClass.value = stuPhoto.value = presDetail.value = permDetail.value = '';
+      resetStudentForm();
       await loadMembers('শিক্ষার্থী');
       renderAttendanceSheet();
       if (data && confirm('ভর্তি সম্পন্ন হয়েছে! এখনই ভর্তি ফরম প্রিন্ট করতে চান?')) openAdmissionForm(data.id);
     }
 
-    async function addMember(role) {
+    /* Teacher & Staff Add & Edit */
+    function startEditMember(id, role) {
+      const m = membersCache[id];
+      if (!m) return;
       const isT = role === 'শিক্ষক';
+      if (isT) editingTeacherId = id; else editingStaffId = id;
+
+      document.getElementById(isT ? 'tchFormTitle' : 'stfFormTitle').innerText = `${role} তথ্য এডিট (${m.member_code})`;
+      document.getElementById(isT ? 'tchSubmitBtn' : 'stfSubmitBtn').innerText = 'আপডেট সংরক্ষণ করুন';
+      document.getElementById(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn').classList.remove('hidden');
+
+      document.getElementById(isT ? 'tchName' : 'stfName').value = m.name || '';
+      document.getElementById(isT ? 'tchDesignation' : 'stfDesignation').value = m.designation || m.class_or_designation || '';
+      document.getElementById(isT ? 'tchDept' : 'stfDept').value = m.department || '';
+      document.getElementById(isT ? 'tchResidence' : 'stfResidence').value = m.residence_type || 'অনাবাসিক';
+      document.getElementById(isT ? 'tchPhone' : 'stfPhone').value = m.guardian_phone || '';
+      document.getElementById(isT ? 'panel-teachers' : 'panel-staff').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetMemberForm(role) {
+      const isT = role === 'শিক্ষক';
+      if (isT) editingTeacherId = null; else editingStaffId = null;
+      document.getElementById(isT ? 'tchFormTitle' : 'stfFormTitle').innerText = isT ? 'নতুন শিক্ষক যুক্ত করুন' : 'নতুন স্টাফ যুক্ত করুন';
+      document.getElementById(isT ? 'tchSubmitBtn' : 'stfSubmitBtn').innerText = isT ? 'শিক্ষক সংরক্ষণ করুন' : 'স্টাফ সংরক্ষণ করুন';
+      document.getElementById(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn').classList.add('hidden');
+      document.getElementById(isT ? 'tchName' : 'stfName').value = '';
+      document.getElementById(isT ? 'tchDept' : 'stfDept').value = '';
+      document.getElementById(isT ? 'tchPhone' : 'stfPhone').value = '';
+      document.getElementById(isT ? 'tchPhoto' : 'stfPhoto').value = '';
+    }
+
+    async function addOrUpdateMember(role) {
+      const isT = role === 'শিক্ষক';
+      const editId = isT ? editingTeacherId : editingStaffId;
       const name = document.getElementById(isT ? 'tchName' : 'stfName').value.trim();
       const desig = document.getElementById(isT ? 'tchDesignation' : 'stfDesignation').value;
       const dept = document.getElementById(isT ? 'tchDept' : 'stfDept').value.trim();
@@ -1043,6 +1251,23 @@
       const phone = document.getElementById(isT ? 'tchPhone' : 'stfPhone').value.trim();
       const file = document.getElementById(isT ? 'tchPhoto' : 'stfPhoto').files[0];
       if (!name || !phone) return alert('নাম ও মোবাইল দিন');
+
+      if (editId) {
+        const existing = membersCache[editId];
+        let photoUrl = existing.photo_url || null;
+        if (file) {
+          try { photoUrl = await uploadFileToBucket('member-photos', isT ? 'teachers' : 'staff', file, existing.member_code); } catch (e) { return alert(e.message); }
+        }
+        const { error } = await db.from('students_staff').update({
+          name, designation: desig, department: dept || null, class_or_designation: desig,
+          residence_type: res, guardian_phone: phone, photo_url: photoUrl
+        }).eq('id', editId);
+        if (error) return alert(error.message);
+        resetMemberForm(role);
+        await loadMembers(role);
+        return alert(`${role}-এর তথ্য আপডেট হয়েছে!`);
+      }
+
       const code = `${isT ? 'TCH' : 'STF'}-${Date.now().toString().slice(-6)}`;
       let photoUrl = null;
       try { photoUrl = await uploadFileToBucket('member-photos', isT ? 'teachers' : 'staff', file, code); } catch (e) { return alert(e.message); }
@@ -1051,6 +1276,7 @@
         department: dept || null, class_or_designation: desig, residence_type: res, guardian_phone: phone, photo_url: photoUrl
       }]);
       if (error) return alert(error.message);
+      resetMemberForm(role);
       await loadMembers(role);
     }
 
@@ -1073,6 +1299,7 @@
               </div>
             </div>
             <div class="row">
+              <button class="outline sm" onclick="startEditStudent('${m.id}')">এডিট</button>
               <button class="outline sm" onclick="openAdmissionForm('${m.id}')">ভর্তি ফরম</button>
               <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
               <button class="danger sm" onclick="expelStudent('${m.id}')">বহিষ্কার</button>
@@ -1087,7 +1314,10 @@
             <div class="row">${m.photo_url ? `<img src="${m.photo_url}" class="thumb" />` : '<div class="thumb"></div>'}
               <div><strong>${m.name}</strong> <span class="pill">${m.member_code}</span><div style="font-size:13px;color:var(--muted);">${m.designation || '-'} • ${m.guardian_phone}</div></div>
             </div>
-            <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
+            <div class="row">
+              <button class="outline sm" onclick="startEditMember('${m.id}', '${role}')">এডিট</button>
+              <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
+            </div>
           </div>
         `).join('') || '<p style="color:var(--muted);">কোনো তথ্য নেই</p>';
         kpiStaff.innerText = teachersArr.length + staffArr.length;
@@ -1189,12 +1419,18 @@
       `).join('') || '<p style="color:var(--muted);">কোনো ভাউচার নেই</p>';
     }
 
+    /* Exam Results (Supports both member_id and student_id) */
     async function saveExamResult() {
       const marks = parseFloat(exMarks.value);
       const subj = exBookSelect.value;
       if (!exStudentId.value || !subj || isNaN(marks)) return alert('শিক্ষার্থী, কিতাব ও নম্বর দিন');
       const { error } = await db.from('exam_results').insert([{
-        institution_id: currentInst.id, student_id: exStudentId.value, exam_type: exType.value, subject: subj, marks
+        institution_id: currentInst.id,
+        member_id: exStudentId.value,
+        student_id: exStudentId.value,
+        exam_type: exType.value,
+        subject: subj,
+        marks
       }]);
       if (error) return alert(error.message);
       exMarks.value = '';
@@ -1205,8 +1441,9 @@
       const { data } = await db.from('exam_results').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false });
       examRows = data || [];
       examList.innerHTML = examRows.map(r => {
-        const s = membersCache[r.student_id];
-        return `<div class="list-row"><div><strong>${s?.name || r.student_id}</strong> • ${r.exam_type} • ${r.subject}: <strong>${r.marks}</strong></div></div>`;
+        const sid = r.student_id || r.member_id;
+        const s = membersCache[sid];
+        return `<div class="list-row"><div><strong>${s?.name || sid}</strong> • ${r.exam_type} • ${r.subject}: <strong>${r.marks}</strong></div></div>`;
       }).join('') || '<p style="color:var(--muted);">কোনো ফলাফল নেই</p>';
     }
 
@@ -1221,7 +1458,7 @@
     function exportStudentsCsv() { downloadCsv('students.csv', [['ID', 'Name', 'Guardian', 'Phone', 'Blood Group', 'Department', 'Class'], ...studentsArr.map(s => [s.member_code, s.name, s.guardian_name, s.guardian_phone, s.blood_group, s.department, s.class_or_designation])]); }
     function exportMembersCsv(role) { const arr = role === 'শিক্ষক' ? teachersArr : staffArr; downloadCsv(`${role}.csv`, [['ID', 'Name', 'Designation', 'Phone'], ...arr.map(m => [m.member_code, m.name, m.designation, m.guardian_phone])]); }
     function exportVouchersCsv() { downloadCsv('vouchers.csv', [['Voucher No', 'Type', 'Fund', 'Amount', 'Note'], ...vouchersList.map(v => [v.voucher_no, v.voucher_type, v.fund_name, v.amount, v.note])]); }
-    function exportExamsCsv() { downloadCsv('exam_results.csv', [['Student', 'Exam', 'Subject', 'Marks'], ...examRows.map(r => [membersCache[r.student_id]?.name || r.student_id, r.exam_type, r.subject, r.marks])]); }
+    function exportExamsCsv() { downloadCsv('exam_results.csv', [['Student', 'Exam', 'Subject', 'Marks'], ...examRows.map(r => { const sid = r.student_id || r.member_id; return [membersCache[sid]?.name || sid, r.exam_type, r.subject, r.marks]; })]); }
     function exportAttendanceCsv() {
       const date = attDate.value || new Date().toISOString().slice(0, 10);
       const rec = attendanceMap[date] || {};
@@ -1250,7 +1487,7 @@
       const rowsHtml = stuList.map((s, idx) => {
         let total = 0;
         const cells = books.map(b => {
-          const rec = examRows.find(r => r.student_id === s.id && r.exam_type === examName && r.subject === b);
+          const rec = examRows.find(r => (r.student_id || r.member_id) === s.id && r.exam_type === examName && r.subject === b);
           const val = rec ? Number(rec.marks) : 0; total += val;
           return `<td>${rec ? val : '-'}</td>`;
         }).join('');
