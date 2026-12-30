@@ -6,7 +6,7 @@
   <title>আমার বিদ্যালয় — Complete ERP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Li Ador Noirrit";
@@ -51,7 +51,10 @@
       --border: #334155;
     }
 
-    * { box-sizing: border-box; font-family: "Li Ador Noirrit", "Noto Sans Arabic", system-ui, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Li Ador Noirrit", "Hind Siliguri", "Noto Sans Arabic", "Amiri", system-ui, sans-serif;
+    }
     body { margin: 0; background: var(--bg); color: var(--text); transition: background .2s, color .2s; }
 
     header {
@@ -63,7 +66,7 @@
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .brand-logo { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,.45); }
 
-    /* Collapsible Drawer Sidebar (All Screens) */
+    /* Collapsible Drawer Sidebar */
     .drawer-toggle-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35);
@@ -72,7 +75,7 @@
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.48); z-index: 40; }
     .sidebar-backdrop.open { display: block; }
     aside.sidebar {
-      position: fixed; left: 0; top: 0; bottom: 0; width: 270px; max-width: 82vw;
+      position: fixed; left: 0; top: 0; bottom: 0; width: 275px; max-width: 84vw;
       background: var(--card); border-right: 1px solid var(--border);
       padding: 16px 12px; overflow-y: auto; z-index: 45;
       transform: translateX(-105%); transition: transform .24s ease;
@@ -114,9 +117,12 @@
     .kpi strong { font-size: 24px; color: var(--accent); }
     .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: #0f172a; font-size: 12px; font-weight: 700; }
     .pill.danger { background: #fee2e2; color: #991b1b; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
     .list-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .clickable-member { cursor: pointer; transition: background .15s; border-radius: 10px; }
+    .clickable-member:hover { background: var(--section-bg); }
     .thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
-    .item-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 10px; }
+    .item-chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin-top: 10px; max-height: 230px; overflow-y: auto; padding-right: 4px; }
     .item-chip { border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; gap: 6px; align-items: center; background: var(--card); font-size: 13px; }
 
     /* Password Eye Wrapper */
@@ -128,30 +134,47 @@
     }
     .eye-btn:hover { color: var(--text); filter: none; }
 
-    /* Square Prayer & Fasting Box */
+    /* Uniform Equal-Sized Prayer Schedule Cards */
     .prayer-square-card {
-      background: var(--section-bg); border: 1.5px solid var(--border);
-      border-radius: 18px; padding: 18px; margin-top: 16px;
+      background: linear-gradient(180deg, var(--section-bg), var(--card));
+      border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 20px; margin-top: 18px;
     }
     .prayer-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px; margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
     }
     .prayer-slot {
-      aspect-ratio: 1 / 1; min-height: 122px; border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; background: var(--card);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 5px;
+      height: 148px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15,23,42,.04);
+      transition: transform .18s ease, box-shadow .18s ease;
     }
+    .prayer-slot:hover { transform: translateY(-2px); }
     .prayer-slot .p-icon {
-      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
       font-size: 18px; background: var(--section-bg); border: 1px solid var(--border);
     }
+    .prayer-slot .p-title { font-size: 14px; font-weight: 700; }
+    .prayer-slot .p-time { font-size: 15px; font-weight: 700; color: var(--primary); }
+    body[data-mode="dark"] .prayer-slot .p-time { color: var(--accent); }
+    .prayer-slot .p-range { font-size: 10.5px; color: var(--muted); min-height: 15px; }
     .prayer-slot.active {
-      background: var(--soft); color: #0f172a; border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(15,61,33,.16);
+      background: var(--soft); color: #0f172a; border: 2px solid var(--primary);
+      box-shadow: 0 6px 18px rgba(15,61,33,.16);
     }
     .prayer-slot.active .p-icon { background: #fff; }
+    .prayer-slot.active .p-time { color: #0f172a; }
 
     .chart-bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 180px; padding: 14px 8px 4px; border-bottom: 1px solid var(--border); }
     .bar-group { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
@@ -160,19 +183,35 @@
     .bar-exp { width: 14px; background: var(--danger); border-radius: 6px 6px 0 0; min-height: 3px; }
     .hidden { display: none !important; }
 
+    /* Rich Footer */
     footer.site-footer {
-      max-width: 1140px; width: calc(100% - 36px); margin: 0 auto 28px; padding: 18px 20px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      color: var(--muted); font-size: 13px;
+      max-width: 1140px; width: calc(100% - 36px); margin: 12px auto 30px; padding: 26px 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(15,23,42,.06);
+      color: var(--muted); font-size: 13.5px;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .footer-bottom {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .hadiya-btn {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
     }
 
-    /* Print Modal & CR80 ID Card */
+    /* Print Modal, Signature Alignment & CR80 ID Card */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 16px; overflow: auto; }
-    .doc-sheet { width: 100%; max-width: 820px; background: #fff; color: #0f172a; border-radius: 16px; padding: 24px; border: 2px solid var(--primary); }
+    .doc-sheet { width: 100%; max-width: 820px; background: #fff; color: #0f172a; border-radius: 16px; padding: 26px; border: 2px solid var(--primary); }
     .doc-sheet table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     .doc-sheet th, .doc-sheet td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; }
     .doc-sheet th { background: #f1f5f9; }
+    .sig-footer-wrap { margin-top: 34px; display: flex; justify-content: flex-end; width: 100%; }
+    .sig-box { text-align: center; min-width: 170px; }
+    .sig-img { max-height: 44px; max-width: 150px; object-fit: contain; display: block; margin: 0 auto 4px; }
+    .sig-line { border-top: 1.5px solid #334155; padding-top: 4px; font-size: 12.5px; font-weight: 700; color: #0f172a; }
+
     .id-pair { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
     .id-card {
       width: 3.375in; height: 2.125in; background: #fff; color: #0f172a; border-radius: 0.12in;
@@ -189,14 +228,20 @@
     .id-meta { font-size: 9.5px; line-height: 1.38; text-align: left; }
     .id-meta strong.name { font-size: 11.5px; color: var(--primary); display: block; margin-bottom: 2px; }
     .id-back-body { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; font-size: 9.5px; line-height: 1.45; }
-    .sig-img { max-height: 36px; object-fit: contain; display: block; margin: 4px auto 1px; }
-    .id-sig-img { max-height: 24px; object-fit: contain; display: block; margin-left: auto; }
+    .id-sig-img { max-height: 24px; object-fit: contain; display: block; margin: 0 auto 2px; }
+
+    /* Certificate Ornamental Frame */
+    .cert-sheet {
+      background: #fffdf7; color: #0f172a; padding: 34px; border-radius: 14px;
+      border: 8px double var(--primary); box-shadow: inset 0 0 0 3px #d97706;
+    }
+
     @media print {
       body * { visibility: hidden !important; }
       #printModal, #printModal * { visibility: visible !important; }
       .no-print { display: none !important; }
       #printModal { position: static; background: none; padding: 0; }
-      .doc-sheet { box-shadow: none; max-width: 100%; }
+      .doc-sheet, .cert-sheet { box-shadow: none; max-width: 100%; }
       .id-card { box-shadow: none; }
     }
   </style>
@@ -244,6 +289,8 @@
     <button class="nav-item" data-tab="attendance" onclick="switchTab('attendance', this)"><span class="nav-ico">🗓️</span><span>হাজিরা</span></button>
     <button class="nav-item" data-tab="accounts" onclick="switchTab('accounts', this)"><span class="nav-ico">🧾</span><span>আয়-ব্যয় ও ভাউচার</span></button>
     <button class="nav-item" data-tab="exams" onclick="switchTab('exams', this)"><span class="nav-ico">📚</span><span>কিতাব ও মার্কশিট</span></button>
+    <button class="nav-item" data-tab="qpaper" onclick="switchTab('qpaper', this)"><span class="nav-ico">📝</span><span>প্রশ্নপত্র তৈরি</span></button>
+    <button class="nav-item" data-tab="certificate" onclick="switchTab('certificate', this)"><span class="nav-ico">🏅</span><span>সার্টিফিকেট তৈরি</span></button>
     <button class="nav-item" data-tab="sms" onclick="switchTab('sms', this)"><span class="nav-ico">✉️</span><span>SMS ও নোটিশ</span></button>
     <button class="nav-item" data-tab="expelled" onclick="switchTab('expelled', this)"><span class="nav-ico">🚫</span><span>বহিষ্কৃত</span></button>
     <button class="nav-item" data-tab="settings" onclick="switchTab('settings', this)"><span class="nav-ico">⚙️</span><span>সেটিংস ও পাসওয়ার্ড</span></button>
@@ -253,7 +300,7 @@
   <div class="main-area">
     <div class="container no-print">
       <!-- Auth & Gmail OTP Verification -->
-      <div id="authBox" class="card" style="max-width:520px;margin:28px auto;">
+      <div id="authBox" class="card" style="max-width:540px;margin:28px auto;">
         <div class="row" style="margin-bottom:12px;">
           <button id="btnModeLogin" class="nav-item active" style="width:auto;margin:0;" onclick="setAuthMode('login')"></button>
           <button id="btnModeSignup" class="nav-item" style="width:auto;margin:0;border:1px solid var(--border);" onclick="setAuthMode('signup')"></button>
@@ -261,8 +308,17 @@
         <h2 id="authTitle" style="margin-top:0;"></h2>
         <div id="authCredentialsForm" style="display:grid;gap:10px;">
           <div id="signupFields" class="hidden" style="display:grid;gap:10px;">
-            <input id="regInstName" placeholder="প্রতিষ্ঠানের নাম *" />
-            <select id="regInstType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
+            <label style="font-size:13px;font-weight:700;">একাউন্টের ধরন নির্বাচন করুন *</label>
+            <select id="regAccountRole" onchange="toggleSignupRoleFields()">
+              <option value="principal">প্রিন্সিপাল / প্রতিষ্ঠান প্রধান হিসেবে যোগ দিন</option>
+              <option value="general">সাধারণ ইউজার / শিক্ষক / স্টাফ হিসেবে যোগ দিন</option>
+            </select>
+            <input id="regFullName" placeholder="আপনার পূর্ণ নাম *" />
+            <div id="principalSignupFields" style="display:grid;gap:10px;">
+              <input id="regInstName" placeholder="প্রতিষ্ঠানের নাম *" />
+              <select id="regInstType"><option value="মাদ্রাসা">মাদ্রাসা</option><option value="স্কুল">স্কুল</option></select>
+              <input id="regInstAddress" placeholder="প্রতিষ্ঠানের ঠিকানা *" />
+            </div>
             <input id="regPhone" placeholder="মোবাইল নম্বর" />
           </div>
           <input id="authEmail" type="email" placeholder="জিমেইল / Email *" />
@@ -290,7 +346,35 @@
         </div>
       </div>
 
-      <!-- Main App -->
+      <!-- General User Portal (Public Lookup & Teacher/Staff Join Request) -->
+      <div id="generalPortalBox" class="card hidden" style="max-width:760px;margin:20px auto;">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;">সাধারণ ইউজার পোর্টাল</h2>
+            <p id="genUserWelcome" style="margin:4px 0 0;color:var(--muted);"></p>
+          </div>
+          <span class="pill">General User</span>
+        </div>
+
+        <div id="pendingReqBanner" class="section-box hidden" style="border-color:#d97706;">
+          <strong>⏳ আপনার জয়েন আবেদন প্রক্রিয়াধীন</strong>
+          <div id="pendingReqText" style="font-size:13px;margin-top:4px;"></div>
+        </div>
+
+        <div class="section-box">
+          <strong>১. প্রতিষ্ঠানের নাম ও ইউনিক কোড দিয়ে পাবলিক তথ্য দেখুন এবং শিক্ষক/স্টাফ হিসেবে যোগ দিন</strong>
+          <div class="grid-2" style="margin-top:10px;">
+            <input id="lookupInstName" placeholder="প্রতিষ্ঠানের নাম (ঐচ্ছিক)" />
+            <input id="lookupInstCode" placeholder="প্রতিষ্ঠানের ইউনিক কোড (যেমন: INST-A1B2C3) *" />
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <button onclick="searchInstitutionByCode()">প্রতিষ্ঠান খুঁজুন</button>
+          </div>
+          <div id="publicInstResult" class="section-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- Main Institution ERP App -->
       <div id="appBox" class="hidden">
         <!-- Overview -->
         <div id="panel-overview" class="card">
@@ -300,7 +384,10 @@
               <h2 id="ovName" style="margin:0;"></h2>
               <p id="ovMeta" style="margin:6px 0 0;color:var(--muted);"></p>
             </div>
-            <span class="pill" id="ovTypeBadge"></span>
+            <div class="row">
+              <span class="pill" id="ovInstCodeBadge" title="শিক্ষক ও স্টাফ জয়েন কোড">কোড: -</span>
+              <span class="pill" id="ovTypeBadge"></span>
+            </div>
           </div>
           <div class="grid-4" style="margin-top:16px;">
             <div class="kpi"><small>শিক্ষার্থী</small><strong id="kpiStudents">0</strong></div>
@@ -320,11 +407,11 @@
             <div id="financeChart" class="chart-bars"></div>
           </div>
 
-          <!-- Square Prayer, Sunrise/Sunset, Sehri & Iftar Box -->
+          <!-- Uniform Prayer, Sunrise/Sunset, Sehri & Iftar Box -->
           <div class="prayer-square-card">
             <div class="row" style="justify-content:space-between;">
               <div>
-                <strong>🕌 নামাজ, সূর্যোদয়-সূর্যাস্ত, সেহরি ও ইফতার (১২-ঘণ্টা সময়সূচি)</strong>
+                <strong>🕌 নামাজ, সূর্যোদয়-সূর্যাস্ত, সেহরি ও ইফতার (সঠিক সিরিয়াল ও ১২-ঘণ্টা সময়সূচি)</strong>
                 <div id="liveClockText" style="font-size:13px;color:var(--muted);"></div>
               </div>
               <span class="pill" id="currentWaqtBadge">চলমান ওয়াক্ত: যাচাই হচ্ছে...</span>
@@ -385,7 +472,7 @@
             <button id="stuCancelEditBtn" class="secondary hidden" onclick="resetStudentForm()">এডিট বাতিল</button>
           </div>
           <div class="section-box">
-            <h3 style="margin-top:0;">শিক্ষার্থী তালিকা</h3>
+            <h3 style="margin-top:0;">শিক্ষার্থী তালিকা <small style="font-weight:400;color:var(--muted);">(বিস্তারিত দেখতে নামের ওপর ক্লিক করুন)</small></h3>
             <div id="studentList"></div>
           </div>
         </div>
@@ -413,7 +500,10 @@
               <button id="tchCancelEditBtn" class="secondary hidden" onclick="resetMemberForm('শিক্ষক')">এডিট বাতিল</button>
             </div>
           </div>
-          <div class="section-box"><div id="teacherList"></div></div>
+          <div class="section-box">
+            <h4 style="margin-top:0;">শিক্ষক তালিকা <small style="font-weight:400;color:var(--muted);">(বিস্তারিত দেখতে নামের ওপর ক্লিক করুন)</small></h4>
+            <div id="teacherList"></div>
+          </div>
         </div>
 
         <!-- Staff -->
@@ -439,7 +529,19 @@
               <button id="stfCancelEditBtn" class="secondary hidden" onclick="resetMemberForm('স্টাফ')">এডিট বাতিল</button>
             </div>
           </div>
-          <div class="section-box"><div id="staffList"></div></div>
+          <div class="section-box">
+            <h4 style="margin-top:0;">স্টাফ তালিকা <small style="font-weight:400;color:var(--muted);">(বিস্তারিত দেখতে নামের ওপর ক্লিক করুন)</small></h4>
+            <div id="staffList"></div>
+          </div>
+        </div>
+
+        <!-- Individual Member Details Page (Student / Teacher / Staff) -->
+        <div id="panel-member-detail" class="card hidden">
+          <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+            <button class="outline sm" onclick="backFromMemberDetail()">← তালিকায় ফিরে যান</button>
+            <div id="mdActionBtns" class="row"></div>
+          </div>
+          <div id="memberDetailContent"></div>
         </div>
 
         <!-- Attendance -->
@@ -464,28 +566,38 @@
           </div>
           <div class="section-box">
             <div class="grid-4">
-              <select id="vType" onchange="toggleExpensePicker()">
+              <select id="vType" onchange="onVoucherTypeChange()">
                 <option value="income">আয় (মানি রিসিপ্ট)</option>
                 <option value="expense">ব্যয় (ক্রয়/খরচ ভাউচার)</option>
               </select>
-              <select id="vFund">
-                <option>শিক্ষার্থীদের বেতন ও খোরাকি</option><option>যাকাত ফান্ড</option><option>উন্নয়ন ফান্ড</option>
-                <option>জেনারেল ফান্ড</option><option>মানত ফান্ড</option><option>শিক্ষক ও স্টাফদের বেতন ফান্ড</option><option>বাজার ক্রয় ফান্ড</option>
-              </select>
-              <select id="vStudentId"><option value="">শিক্ষার্থী (ঐচ্ছিক)</option></select>
+              <select id="vFund" onchange="updateStudentFeeContext()"></select>
+              <select id="vStudentId" onchange="updateStudentFeeContext()"><option value="">শিক্ষার্থী (ঐচ্ছিক)</option></select>
               <input id="vAmount" type="number" step="0.01" placeholder="টাকার পরিমাণ *" />
             </div>
+
+            <!-- Student Fee Month & Due Display (Shown for Income -> Student Fee) -->
+            <div id="studentFeeBox" class="section-box hidden">
+              <div class="grid-2">
+                <div>
+                  <label style="font-size:12px;font-weight:700;">কোন মাসের বেতন / খোরাকি:</label>
+                  <select id="vFeeMonth" style="width:100%;margin-top:4px;"></select>
+                </div>
+                <div>
+                  <label style="font-size:12px;font-weight:700;">নির্বাচিত শিক্ষার্থীর বকেয়া মাসসমূহ:</label>
+                  <div id="vStudentDueInfo" style="margin-top:6px;font-size:13px;color:var(--muted);">শিক্ষার্থী সিলেক্ট করলে বকেয়া মাস দেখাবে।</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expense Categories & Items -->
             <div id="expensePicker" class="section-box hidden">
               <div class="grid-2">
-                <select id="vCategory" onchange="renderCategoryItems()">
-                  <option value="মোদি পণ্য">মোদি পণ্য</option>
-                  <option value="কাঁচা বাজার পণ্য">কাঁচা বাজার পণ্য</option>
-                  <option value="মাছ মাংস">মাছ মাংস</option>
-                </select>
+                <select id="vCategory" onchange="renderCategoryItems()"></select>
                 <input type="file" id="vReceiptPhoto" accept="image/*" />
               </div>
               <div id="vItemChips" class="item-chip-grid"></div>
             </div>
+
             <div class="row" style="margin-top:12px;">
               <input id="vNote" placeholder="বিবরণ / নোট" style="flex:1;" />
               <label><input type="checkbox" id="vSig" checked /> স্বাক্ষর যুক্ত করুন</label>
@@ -495,7 +607,7 @@
           <div class="section-box"><div id="voucherList"></div></div>
         </div>
 
-        <!-- Exams, Syllabus Books & Class Marksheet -->
+        <!-- Exams, Syllabus Books & Class Marksheet (With Total, Average & Grade) -->
         <div id="panel-exams" class="card hidden">
           <div class="row" style="justify-content:space-between;">
             <h3 style="margin:0;">শ্রেণিভিত্তিক কিতাব/বিষয় ও মার্কশিট</h3>
@@ -525,11 +637,59 @@
             <div class="row" style="margin-top:10px;">
               <input id="exMarks" type="number" placeholder="প্রাপ্ত নম্বর (০-১০০)" style="max-width:220px;" />
               <button onclick="saveExamResult()">ফলাফল সংরক্ষণ</button>
-              <button class="outline" onclick="openClassMarksheetPrint()">এই শ্রেণির সকলের মার্কশিট এক কাগজে প্রিন্ট</button>
+              <button class="outline" onclick="openClassMarksheetPrint()">শ্রেণিভিত্তিক রেজাল্ট শিট (মোট, গড় ও গ্রেডসহ) প্রিন্ট</button>
             </div>
           </div>
 
           <div class="section-box"><div id="examList"></div></div>
+        </div>
+
+        <!-- Editable Exam Question Paper Maker (BN / EN / AR) -->
+        <div id="panel-qpaper" class="card hidden">
+          <h3>পরীক্ষার প্রশ্নপত্র তৈরি (বাংলা / English / العربية)</h3>
+          <div class="section-box">
+            <div class="grid-4">
+              <select id="qpLang">
+                <option value="bn">বাংলা প্রশ্নপত্র</option>
+                <option value="en">English Question Paper</option>
+                <option value="ar">ورقة الأسئلة (العربية)</option>
+              </select>
+              <input id="qpExamTitle" placeholder="পরীক্ষার নাম (যেমন: বার্ষিক পরীক্ষা ২০২৬)" />
+              <input id="qpClass" placeholder="শ্রেণি / জামাত" />
+              <input id="qpSubject" placeholder="বিষয় / কিতাব" />
+              <input id="qpTime" placeholder="সময় (যেমন: ২ ঘণ্টা ৩০ মিনিট)" />
+              <input id="qpFullMarks" placeholder="পূর্ণমান (যেমন: ১০০)" />
+            </div>
+            <textarea id="qpBody" rows="10" style="width:100%;margin-top:12px;" placeholder="এখানে প্রশ্নগুলো লিখুন (প্রিন্ট প্রিভিউতেও সরাসরি এডিট করতে পারবেন)...&#10;১. নিচের প্রশ্নগুলোর উত্তর দাও:&#10;ক) ...&#10;খ) ..."></textarea>
+            <div class="row" style="margin-top:12px;">
+              <button onclick="openQuestionPaperPrint()">প্রশ্নপত্র প্রিভিউ ও প্রিন্ট / PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate Maker (BN / EN / AR) -->
+        <div id="panel-certificate" class="card hidden">
+          <h3>প্রশংসাপত্র / সার্টিফিকেট তৈরি (বাংলা / English / العربية)</h3>
+          <div class="section-box">
+            <div class="grid-3">
+              <select id="certLang" onchange="fillCertificateTemplate()">
+                <option value="bn">বাংলা সার্টিফিকেট</option>
+                <option value="en">English Certificate</option>
+                <option value="ar">شهادة تقدير / تخرج (العربية)</option>
+              </select>
+              <select id="certStudentSelect" onchange="applyCertStudent()">
+                <option value="">তালিকা থেকে শিক্ষার্থী নির্বাচন (ঐচ্ছিক)</option>
+              </select>
+              <input id="certTitle" placeholder="সার্টিফিকেটের শিরোনাম" />
+              <input id="certRecipient" placeholder="শিক্ষার্থীর নাম *" />
+              <input id="certGuardian" placeholder="পিতা / অভিভাবকের নাম" />
+              <input id="certClass" placeholder="শ্রেণি / বিভাগ / সন" />
+            </div>
+            <textarea id="certBodyText" rows="5" style="width:100%;margin-top:12px;"></textarea>
+            <div class="row" style="margin-top:12px;">
+              <button onclick="openCertificatePrint()">সার্টিফিকেট প্রিভিউ ও প্রিন্ট / PDF সেভ</button>
+            </div>
+          </div>
         </div>
 
         <!-- SMS & Notices -->
@@ -599,11 +759,17 @@
           </div>
         </div>
 
-        <!-- Roles & Accounts Permission -->
+        <!-- Roles, Join Requests & Accounts Permission -->
         <div id="panel-roles" class="card hidden">
-          <h3>রোল ও এক্সেস</h3>
+          <h3>রোল, শিক্ষক/স্টাফ নিয়োগ কনফার্মেশন ও এক্সেস</h3>
+
           <div class="section-box">
-            <strong>আয়-ব্যয় হিসাবের অনুমতি দিন</strong>
+            <strong>📩 নতুন শিক্ষক / স্টাফ যোগদান আবেদন (আপনার প্রতিষ্ঠানের কোড: <span id="roleInstCodeText">-</span>)</strong>
+            <div id="joinRequestsList" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="section-box">
+            <strong>সরাসরি আয়-ব্যয় হিসাবের অনুমতি দিন</strong>
             <div class="grid-3" style="margin-top:10px;">
               <input id="accPermEmail" type="email" placeholder="সহকর্মীর জিমেইল (ঐচ্ছিক)" />
               <input id="roleUserId" placeholder="Supabase Auth User UUID" />
@@ -621,12 +787,41 @@
       </div>
     </div>
 
+    <!-- Enhanced Footer with Terms, Contact & Hadiya -->
     <footer class="site-footer no-print">
-      <div>
-        <strong id="ftrInstName">আমার বিদ্যালয়</strong> — <span id="ftrDecl">পরিচালিত ও সংরক্ষিত ERP সিস্টেম</span>
+      <div class="footer-grid">
+        <div>
+          <strong id="ftrInstName" style="font-size:16px;color:var(--text);">আমার বিদ্যালয়</strong>
+          <p style="margin:6px 0 0;">স্কুল ও মাদ্রাসার আধুনিক ডিজিটাল ব্যবস্থাপনা, হিসাবরক্ষণ, ফলাফল ও নথিপত্র পরিচালনার পূর্ণাঙ্গ ERP সিস্টেম।</p>
+        </div>
+        <div>
+          <strong style="color:var(--text);">গুরুত্বপূর্ণ লিংক</strong>
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="outline sm" onclick="openTermsModal()">Terms & Conditions</button>
+            <button type="button" class="outline sm" onclick="openContactModal()">Contact / যোগাযোগ</button>
+          </div>
+        </div>
+        <div>
+          <strong style="color:var(--text);">ডেভেলপারকে সহযোগিতা</strong>
+          <p style="margin:6px 0 8px;">সিস্টেমটি সম্পূর্ণ ফ্রি-তে উন্মুক্ত রাখা হয়েছে।</p>
+          <button type="button" class="hadiya-btn" onclick="openHadiyaModal()">🎁 হাদিয়া দিন</button>
+        </div>
       </div>
-      <div>© <span id="ftrYear">2026</span> সর্বস্বত্ব সংরক্ষিত</div>
+      <div class="footer-bottom">
+        <div>© <span id="ftrYear">2026</span> <strong id="ftrCopyrightOwner">আমার বিদ্যালয়</strong> — সর্বস্বত্ব সংরক্ষিত।</div>
+        <div>Developed with ❤️ for Education & Madrasa Management</div>
+      </div>
     </footer>
+  </div>
+
+  <!-- General Info / Hadiya / Terms / Contact Modal -->
+  <div id="infoModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeInfoModal()">
+    <div class="card" style="width:100%;max-width:520px;margin:auto;">
+      <div id="infoModalBody"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:16px;">
+        <button class="secondary sm" onclick="closeInfoModal()">বন্ধ করুন</button>
+      </div>
+    </div>
   </div>
 
   <!-- Print Modal -->
@@ -634,7 +829,7 @@
     <div style="width:100%;max-width:860px;display:grid;gap:12px;">
       <div id="printBody"></div>
       <div class="row no-print" style="justify-content:center;">
-        <button onclick="window.print()">প্রিন্ট করুন</button>
+        <button onclick="window.print()">প্রিন্ট / PDF সেভ করুন</button>
         <button class="secondary" onclick="closeModal()">বন্ধ করুন</button>
       </div>
     </div>
@@ -748,34 +943,63 @@
       }
     };
 
+    const INCOME_FUNDS = [
+      'শিক্ষার্থীদের বেতন ও খোরাকি',
+      'ভর্তি ও সেশন ফি ফান্ড',
+      'যাকাত ফান্ড',
+      'সদকা ও লিল্লাহ ফান্ড',
+      'উন্নয়ন ও নির্মাণ ফান্ড',
+      'মানত ফান্ড',
+      'জেনারেল / সাধারণ অনুদান ফান্ড'
+    ];
+
+    const EXPENSE_FUNDS = [
+      'বাজার ও বোর্ডিং খরচ ফান্ড',
+      'শিক্ষক ও স্টাফ বেতন-ভাতা ফান্ড',
+      'বিদ্যুৎ, গ্যাস ও পানি বিল ফান্ড',
+      'নির্মাণ ও মেরামত ব্যয় ফান্ড',
+      'শিক্ষা উপকরণ ও ছাপাখানা ব্যয় ফান্ড',
+      'আপ্যায়ন ও অতিথি ব্যয় ফান্ড',
+      'জেনারেল অফিস ব্যয় ফান্ড'
+    ];
+
     const MARKET_ITEMS = {
-      'মোদি পণ্য': ['চাল', 'ডাল', 'সয়াবিন তেল', 'চিনি', 'লবণ', 'আটা', 'মসলা'],
-      'কাঁচা বাজার পণ্য': ['আলু', 'পেঁয়াজ', 'টমেটো', 'বেগুন', 'শসা', 'কাঁচামরিচ', 'শাক'],
-      'মাছ মাংস': ['গরুর মাংস', 'খাসির মাংস', 'মুরগি', 'রুই মাছ', 'পাঙাশ', 'ইলিশ']
+      'মোদি ও মুদিখানা পণ্য': ['মিনিকেট চাল', 'আতপ চাল', 'মসুর ডাল', 'মুগ ডাল', 'ছোলা বুট', 'সয়াবিন তেল', 'সরিষার তেল', 'ঘি', 'চিনি', 'গুড়', 'লবণ', 'আটা', 'ময়দা', 'সুজি', 'মুড়ি', 'চিড়া', 'সেমাই', 'চা পাতা', 'গুঁড়ো দুধ', 'হলুদ গুঁড়ো', 'মরিচ গুঁড়ো', 'ধনিয়া গুঁড়ো', 'জিরা', 'এলাচ-দারুচিনি', 'তেজপাতা', 'সাবান ও ডিটারজেন্ট'],
+      'কাঁচা বাজার ও শাকসবজি': ['আলু', 'পেঁয়াজ', 'রসুন', 'আদা', 'কাঁচামরিচ', 'টমেটো', 'বেগুন', 'পটল', 'ঢেঁড়স', 'করলা', 'শসা', 'গাজর', 'মুলা', 'ফুলকপি', 'বাঁধাকপি', 'লাউ', 'মিষ্টি কুমড়া', 'পেঁপে', 'কাঁচকলা', 'লাল শাক', 'পালং শাক', 'পুঁই শাক', 'ধনেপাতা', 'লেবু'],
+      'মাছ, মাংস ও ডিম': ['গরুর মাংস', 'খাসির মাংস', 'ব্রয়লার মুরগি', 'সোনালি মুরগি', 'দেশি মুরগি', 'ফার্মের ডিম', 'হাঁসের ডিম', 'রুই মাছ', 'কাতলা মাছ', 'পাঙাশ মাছ', 'তেলাপিয়া মাছ', 'কৈ মাছ', 'শিং মাছ', 'ইলিশ মাছ', 'চিংড়ি মাছ', 'ছোট মাছ / পাঁচমিশালি'],
+      'স্টেশনারি, বই ও ছাপাখানা': ['রেজিস্টার খাতা', 'হাজিরা খাতা', 'রসিদ বই ছাপা', 'ভর্তি ফরম ছাপা', 'প্রশ্নপত্র ফটোকপি', 'কলম ও পেন্সিল', 'হোয়াইটবোর্ড মার্কার', 'ডাস্টার ও চক', 'এ-ফোর কাগজ রিম', 'ফাইল ও ফোল্ডার', 'স্ট্যাপলার ও পিন', 'আইডি কার্ড ও ফিতা', 'পরীক্ষার খাতা'],
+      'ইলেকট্রিক ও হার্ডওয়্যার': ['এলইডি বাল্ব', 'টিউবলাইট', 'সিলিং ফ্যান', 'সুইচ ও সকেট', 'বৈদ্যুতিক তার', 'মাল্টিপ্লাগ', 'তালা ও চাবি', 'পানির কল ও পাইপ', 'মোটর মেরামত', 'ব্যাটারি'],
+      'পরিচ্ছন্নতা ও স্বাস্থ্য সুরক্ষা': ['ফিনাইল ও জীবাণুনাশক', 'হারপিক ও টয়লেট ক্লিনার', 'ঝাড়ু ও ব্রাশ', 'মপ ও বালতি', 'হ্যান্ডওয়াশ', 'টিস্যু পেপার', 'প্রাথমিক চিকিৎসা ওষুধ', 'প্যারাসিটামল ও স্যালাইন', 'ব্যান্ডেজ ও তুলা'],
+      'আসবাবপত্র ও মেরামত': ['বেঞ্চ ও টেবিল মেরামত', 'চেয়ার ক্রয়', 'আলমারি ও র‍্যাক', 'মাদুর ও কার্পেট', 'জানালার পর্দা', 'রঙ ও বার্নিশ', 'মিস্ত্রি মজুরি'],
+      'আপ্যায়ন ও বিশেষ অনুষ্ঠান': ['মেহমান আপ্যায়ন নাশতা', 'বিস্কুট ও কেক', 'ফলমূল (আপেল/কলা/খেজুর)', 'মিষ্টি ও দই', 'বোতলজাত পানি', 'মাইক ও সাউন্ড ভাড়া', 'ব্যানার ও পোস্টার']
     };
 
+    const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+    /* Strict Chronological Order of Daily Prayer & Fasting Times */
     const PRAYER_SCHEDULE_BD = [
-      { key: 'sehri', name: 'সেহরি শেষ', icon: '🌙', time24: '05:05', range: '' },
+      { key: 'sehri', name: 'সেহরি শেষ', icon: '🌙', time24: '05:05', range: 'সুবহে সাদিকের পূর্বে' },
       { key: 'fajr', name: 'ফজর', icon: '🕌', time24: '05:15', range: '০৫:১৫ AM – ০৬:৩৮ AM' },
-      { key: 'sunrise', name: 'সূর্যোদয়', icon: '🌅', time24: '06:40', range: '' },
+      { key: 'sunrise', name: 'সূর্যোদয়', icon: '🌅', time24: '06:40', range: 'মাকরূহ ওয়াক্ত শুরু' },
       { key: 'dhuhr', name: 'যোহর', icon: '☀️', time24: '12:02', range: '১২:০২ PM – ০৩:৪৫ PM' },
       { key: 'asr', name: 'আসর', icon: '⛅', time24: '15:46', range: '০৩:৪৬ PM – ০৫:১৮ PM' },
-      { key: 'sunset', name: 'সূর্যাস্ত', icon: '🌇', time24: '17:20', range: '' },
-      { key: 'iftar', name: 'ইফতার', icon: '🌴', time24: '17:21', range: '' },
-      { key: 'maghrib', name: 'মাগরিব', icon: '🕯️', time24: '17:20', range: '০৫:২০ PM – ০৬:৩৫ PM' },
+      { key: 'sunset', name: 'সূর্যাস্ত', icon: '🌇', time24: '17:20', range: 'দিনের সমাপ্তি' },
+      { key: 'iftar', name: 'ইফতার', icon: '🌴', time24: '17:21', range: 'সূর্যাস্তের পরপরই' },
+      { key: 'maghrib', name: 'মাগরিব', icon: '🕯️', time24: '17:21', range: '০৫:২১ PM – ০৬:৩৮ PM' },
       { key: 'isha', name: 'ইশা', icon: '✨', time24: '18:40', range: '০৬:৪০ PM – ০৫:১৪ AM' }
     ];
 
     const I18N = {
-      bn: { login: 'লগইন', signup: 'নতুন প্রতিষ্ঠান নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও জিমেইলে OTP পাঠান', logout: 'লগআউট' },
-      en: { login: 'Login', signup: 'Register Institution', submitLogin: 'Sign In', submitSignup: 'Register & Send Gmail OTP', logout: 'Logout' },
-      ar: { login: 'تسجيل الدخول', signup: 'تسجيل مؤسسة جديدة', submitLogin: 'دخول', submitSignup: 'تسجيل وإرسال رمز OTP', logout: 'خروج' }
+      bn: { login: 'লগইন', signup: 'নতুন একাউন্ট নিবন্ধন', submitLogin: 'লগইন করুন', submitSignup: 'নিবন্ধন ও জিমেইলে OTP পাঠান', logout: 'লগআউট' },
+      en: { login: 'Login', signup: 'Create Account', submitLogin: 'Sign In', submitSignup: 'Register & Send Gmail OTP', logout: 'Logout' },
+      ar: { login: 'تسجيل الدخول', signup: 'إنشاء حساب جديد', submitLogin: 'دخول', submitSignup: 'تسجيل وإرسال رمز OTP', logout: 'خروج' }
     };
 
     let currentLang = 'bn', authMode = 'login', currentUser = null, currentInst = null, myRole = 'principal';
     let membersCache = {}, vouchersCache = {}, studentsArr = [], teachersArr = [], staffArr = [], examRows = [], vouchersList = [];
     let syllabusMap = {}, attendanceMap = {};
     let editingStudentId = null, editingTeacherId = null, editingStaffId = null, pendingSignupEmail = '';
+    let activeDetailMemberId = null, lastMemberTab = 'students';
 
     function togglePwd(inputId, btn) {
       const inp = document.getElementById(inputId);
@@ -828,16 +1052,16 @@
       let activeKey = 'isha', activeName = 'ইশা';
       if (hhmm >= '05:15' && hhmm < '12:02') { activeKey = 'fajr'; activeName = 'ফজর'; }
       else if (hhmm >= '12:02' && hhmm < '15:46') { activeKey = 'dhuhr'; activeName = 'যোহর'; }
-      else if (hhmm >= '15:46' && hhmm < '17:20') { activeKey = 'asr'; activeName = 'আসর'; }
-      else if (hhmm >= '17:20' && hhmm < '18:40') { activeKey = 'maghrib'; activeName = 'মাগরিব'; }
+      else if (hhmm >= '15:46' && hhmm < '17:21') { activeKey = 'asr'; activeName = 'আসর'; }
+      else if (hhmm >= '17:21' && hhmm < '18:40') { activeKey = 'maghrib'; activeName = 'মাগরিব'; }
 
       currentWaqtBadge.innerText = `চলমান ওয়াক্ত: ${activeName}`;
       prayerTimesGrid.innerHTML = PRAYER_SCHEDULE_BD.map(p => `
         <div class="prayer-slot ${p.key === activeKey ? 'active' : ''}">
           <div class="p-icon">${p.icon}</div>
-          <strong>${p.name}</strong>
-          <div style="font-size:14px;font-weight:700;">${format12h(p.time24)}</div>
-          ${p.range ? `<div style="font-size:11px;color:var(--muted);">${p.range}</div>` : ''}
+          <div class="p-title">${p.name}</div>
+          <div class="p-time">${format12h(p.time24)}</div>
+          <div class="p-range">${p.range || '&nbsp;'}</div>
         </div>
       `).join('');
     }
@@ -884,8 +1108,13 @@
       btnModeSignup.classList.toggle('active', mode === 'signup');
       signupFields.classList.toggle('hidden', mode !== 'signup');
       signupConfirmWrap.classList.toggle('hidden', mode !== 'signup');
+      toggleSignupRoleFields();
       cancelOtpStep();
       applyTexts();
+    }
+
+    function toggleSignupRoleFields() {
+      principalSignupFields.classList.toggle('hidden', regAccountRole.value !== 'principal');
     }
 
     function cancelOtpStep() {
@@ -894,22 +1123,44 @@
       otpCodeInput.value = '';
     }
 
+    function generateAutoInstCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'INST-';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
     async function handleAuth() {
       const email = authEmail.value.trim();
       const password = authPassword.value;
       if (!email || !password) return alert('জিমেইল ও পাসওয়ার্ড দিন');
       if (authMode === 'signup') {
+        const accountRole = regAccountRole.value;
+        const fullName = regFullName.value.trim();
         const instName = regInstName.value.trim();
         const instType = regInstType.value;
+        const instAddress = regInstAddress.value.trim();
         const phone = regPhone.value.trim();
         const confirmPwd = authConfirmPassword.value;
-        if (!instName) return alert('প্রতিষ্ঠানের নাম দিন');
+
+        if (!fullName) return alert('আপনার পূর্ণ নাম দিন');
+        if (accountRole === 'principal' && !instName) return alert('প্রতিষ্ঠানের নাম দিন');
         if (password.length < 6) return alert('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে');
         if (password !== confirmPwd) return alert('পাসওয়ার্ড ও কনফার্ম পাসওয়ার্ড মেলেনি');
 
         const { data, error } = await db.auth.signUp({
           email, password,
-          options: { data: { inst_name: instName, inst_type: instType, phone, lang: currentLang } }
+          options: {
+            data: {
+              account_role: accountRole,
+              full_name: fullName,
+              inst_name: instName,
+              inst_type: instType,
+              inst_address: instAddress,
+              phone,
+              lang: currentLang
+            }
+          }
         });
         if (error) return alert(error.message);
         if (data.session) {
@@ -962,18 +1213,118 @@
 
     async function initSession(user) {
       currentUser = user;
-      let { data: list, error } = await db.from('institutions').select('*').eq('owner_id', user.id).limit(1);
-      if (error) return alert(error.message);
-      if (!list?.length) {
+      const meta = user.user_metadata || {};
+
+      // 1. Check if Principal/Owner of an institution
+      let { data: ownedList } = await db.from('institutions').select('*').eq('owner_id', user.id).limit(1);
+      if (ownedList?.length) {
+        currentInst = ownedList[0];
+        if (!currentInst.inst_code) {
+          const newCode = generateAutoInstCode();
+          const { data: updated } = await db.from('institutions').update({ inst_code: newCode }).eq('id', currentInst.id).select().single();
+          if (updated) currentInst = updated;
+        }
+        myRole = 'principal';
+        return enterInstitutionApp();
+      }
+
+      // 2. Check if already approved as Teacher/Staff/Accountant
+      const { data: roleRow } = await db.from('institution_staff_roles').select('*').eq('user_id', user.id).limit(1).maybeSingle();
+      if (roleRow?.institution_id) {
+        const { data: instRow } = await db.from('institutions').select('*').eq('id', roleRow.institution_id).single();
+        if (instRow) {
+          currentInst = instRow;
+          myRole = roleRow.role_name || 'teacher';
+          return enterInstitutionApp();
+        }
+      }
+
+      // 3. If registered as Principal but institution not created yet
+      if (meta.account_role === 'principal' || meta.inst_name) {
+        const autoCode = generateAutoInstCode();
         const { data: created, error: cErr } = await db.from('institutions').insert([{
-          owner_id: user.id, name: user.user_metadata?.inst_name || 'আমার প্রতিষ্ঠান',
-          inst_type: user.user_metadata?.inst_type || 'মাদ্রাসা', phone: user.user_metadata?.phone || null,
-          default_lang: user.user_metadata?.lang || currentLang
+          owner_id: user.id,
+          name: meta.inst_name || 'আমার প্রতিষ্ঠান',
+          inst_type: meta.inst_type || 'মাদ্রাসা',
+          address: meta.inst_address || null,
+          phone: meta.phone || null,
+          inst_code: autoCode,
+          default_lang: meta.lang || currentLang
         }]).select().single();
         if (cErr) return alert(cErr.message);
         currentInst = created;
-      } else currentInst = list[0];
+        myRole = 'principal';
+        return enterInstitutionApp();
+      }
 
+      // 4. Otherwise General User Portal
+      authBox.classList.add('hidden');
+      generalPortalBox.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+      genUserWelcome.innerText = `স্বাগতম, ${meta.full_name || user.email}`;
+      await loadMyJoinRequests();
+    }
+
+    async function loadMyJoinRequests() {
+      const { data } = await db.from('institution_join_requests').select('*, institutions(name, inst_code)').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(1);
+      if (data?.length) {
+        const r = data[0];
+        pendingReqBanner.classList.remove('hidden');
+        pendingReqText.innerText = `প্রতিষ্ঠান: ${r.institutions?.name || '-'} (${r.institutions?.inst_code || '-'}) • পদবি: ${r.requested_role === 'teacher' ? 'শিক্ষক' : 'স্টাফ'} • অবস্থা: ${r.status === 'pending' ? 'প্রিন্সিপালের অনুমোদনের অপেক্ষায়' : r.status}`;
+      }
+    }
+
+    async function searchInstitutionByCode() {
+      const code = lookupInstCode.value.trim().toUpperCase();
+      const nameQ = lookupInstName.value.trim();
+      if (!code && !nameQ) return alert('প্রতিষ্ঠানের ইউনিক কোড বা নাম দিন');
+
+      let query = db.from('institutions').select('id, name, inst_type, address, phone, eiin_or_code, inst_code, logo_url');
+      if (code) query = query.eq('inst_code', code);
+      else query = query.ilike('name', `%${nameQ}%`);
+
+      const { data, error } = await query.limit(1).maybeSingle();
+      if (error || !data) {
+        publicInstResult.classList.remove('hidden');
+        publicInstResult.innerHTML = '<p style="color:var(--danger);margin:0;">এই কোড বা নামে কোনো প্রতিষ্ঠান পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      publicInstResult.classList.remove('hidden');
+      publicInstResult.innerHTML = `
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <strong style="font-size:16px;">${data.name}</strong> <span class="pill">${data.inst_code}</span>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">ধরন: ${data.inst_type} • ঠিকানা: ${data.address || '-'} • ফোন: ${data.phone || '-'} • EIIN: ${data.eiin_or_code || '-'}</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <select id="joinRoleSelect">
+            <option value="teacher">শিক্ষক হিসেবে যোগ দিন</option>
+            <option value="staff">স্টাফ হিসেবে যোগ দিন</option>
+          </select>
+          <button onclick="sendJoinRequest('${data.id}')">জয়েন রিকোয়েস্ট পাঠান</button>
+        </div>
+      `;
+    }
+
+    async function sendJoinRequest(instId) {
+      const role = document.getElementById('joinRoleSelect').value;
+      const fullName = currentUser.user_metadata?.full_name || currentUser.email;
+      const { error } = await db.from('institution_join_requests').insert([{
+        institution_id: instId,
+        user_id: currentUser.id,
+        applicant_name: fullName,
+        applicant_email: currentUser.email,
+        requested_role: role,
+        status: 'pending'
+      }]);
+      if (error) return alert(error.message);
+      alert('প্রিন্সিপালের নিকট কনফার্মেশন রিকোয়েস্ট পাঠানো হয়েছে! প্রিন্সিপাল কনফার্ম করলে আপনি ড্যাশবোর্ডে প্রবেশ করতে পারবেন।');
+      await loadMyJoinRequests();
+    }
+
+    async function enterInstitutionApp() {
       syllabusMap = JSON.parse(localStorage.getItem('syllabus_' + currentInst.id) || '{}');
       attendanceMap = JSON.parse(localStorage.getItem('attendance_' + currentInst.id) || '{}');
       attDate.value = new Date().toISOString().slice(0, 10);
@@ -981,10 +1332,8 @@
       currentLang = currentInst.default_lang || 'bn';
       applyTexts();
 
-      const { data: roleRow } = await db.from('institution_staff_roles').select('role_name').eq('institution_id', currentInst.id).eq('user_id', user.id).maybeSingle();
-      myRole = currentInst.owner_id === user.id ? 'principal' : (roleRow?.role_name || 'teacher');
-
       authBox.classList.add('hidden');
+      generalPortalBox.classList.add('hidden');
       appBox.classList.remove('hidden');
       sidebarNav.classList.remove('hidden');
       drawerMenuBtn.classList.remove('hidden');
@@ -993,11 +1342,14 @@
       renderInstitution();
       initGeoSelectors();
       populateDepartments();
-      renderCategoryItems();
-      toggleExpensePicker();
+      initExpenseCategories();
+      onVoucherTypeChange();
+      initFeeMonths();
+      fillCertificateTemplate();
+
       await Promise.all([
         loadMembers('শিক্ষার্থী'), loadMembers('শিক্ষক'), loadMembers('স্টাফ'),
-        loadExpelled(), loadVouchers(), loadExams(), loadRoles()
+        loadExpelled(), loadVouchers(), loadExams(), loadRoles(), loadJoinRequestsForPrincipal()
       ]);
       renderAttendanceSheet();
     }
@@ -1006,9 +1358,12 @@
       hdrName.innerText = currentInst.name;
       hdrSub.innerText = `${currentInst.inst_type} • ${currentInst.address || ''}`;
       ftrInstName.innerText = currentInst.name;
+      ftrCopyrightOwner.innerText = currentInst.name;
       ovName.innerText = currentInst.name;
       ovMeta.innerText = `${currentInst.phone || '-'} | EIIN: ${currentInst.eiin_or_code || '-'}`;
       ovTypeBadge.innerText = currentInst.inst_type;
+      ovInstCodeBadge.innerText = `প্রতিষ্ঠান কোড: ${currentInst.inst_code || '-'}`;
+      roleInstCodeText.innerText = currentInst.inst_code || '-';
       setImg('hdrLogo', currentInst.logo_url);
       setImg('coverPreviewBanner', currentInst.cover_url);
 
@@ -1152,6 +1507,7 @@
         if (perm.upazila) permUpa.value = perm.upazila;
       }
       permDetail.value = perm.detail || '';
+      switchTab('students');
       document.getElementById('panel-students').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1226,6 +1582,7 @@
       document.getElementById(isT ? 'tchDept' : 'stfDept').value = m.department || '';
       document.getElementById(isT ? 'tchResidence' : 'stfResidence').value = m.residence_type || 'অনাবাসিক';
       document.getElementById(isT ? 'tchPhone' : 'stfPhone').value = m.guardian_phone || '';
+      switchTab(isT ? 'teachers' : 'staff');
       document.getElementById(isT ? 'panel-teachers' : 'panel-staff').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -1289,39 +1646,168 @@
         const opts = list.map(s => `<option value="${s.id}">${s.name} (${s.member_code})</option>`).join('');
         vStudentId.innerHTML = '<option value="">শিক্ষার্থী (ঐচ্ছিক)</option>' + opts;
         smsStudentId.innerHTML = '<option value="">সব অভিভাবক (নোটিশ)</option>' + opts;
+        certStudentSelect.innerHTML = '<option value="">তালিকা থেকে শিক্ষার্থী নির্বাচন (ঐচ্ছিক)</option>' + opts;
         populateExamStudentsAndBooks();
+
+        /* Clean List Without Edit/Expel Buttons — Click Name to Open Full Detail Page */
         studentList.innerHTML = list.map(m => `
-          <div class="list-row">
+          <div class="list-row clickable-member" onclick="openMemberDetail('${m.id}', 'students')">
             <div class="row">
               ${m.photo_url ? `<img src="${m.photo_url}" class="thumb" />` : '<div class="thumb"></div>'}
-              <div><strong>${m.name}</strong> <span class="pill">${m.member_code}</span> ${m.blood_group ? `<span class="pill danger">${m.blood_group}</span>` : ''}
+              <div>
+                <strong style="color:var(--primary);text-decoration:underline;">${m.name}</strong> <span class="pill">${m.member_code}</span> ${m.blood_group ? `<span class="pill danger">${m.blood_group}</span>` : ''}
                 <div style="font-size:13px;color:var(--muted);">${m.department || '-'} • ${m.class_or_designation || '-'} • অভিভাবক: ${m.guardian_name || '-'} (${m.guardian_phone})</div>
               </div>
             </div>
-            <div class="row">
-              <button class="outline sm" onclick="startEditStudent('${m.id}')">এডিট</button>
-              <button class="outline sm" onclick="openAdmissionForm('${m.id}')">ভর্তি ফরম</button>
-              <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
-              <button class="danger sm" onclick="expelStudent('${m.id}')">বহিষ্কার</button>
-            </div>
+            <span style="font-size:12px;color:var(--muted);">বিস্তারিত →</span>
           </div>
         `).join('') || '<p style="color:var(--muted);">কোনো শিক্ষার্থী নেই</p>';
       } else {
         if (role === 'শিক্ষক') teachersArr = list; else staffArr = list;
         const target = role === 'শিক্ষক' ? teacherList : staffList;
+        const tabKey = role === 'শিক্ষক' ? 'teachers' : 'staff';
         target.innerHTML = list.map(m => `
-          <div class="list-row">
+          <div class="list-row clickable-member" onclick="openMemberDetail('${m.id}', '${tabKey}')">
             <div class="row">${m.photo_url ? `<img src="${m.photo_url}" class="thumb" />` : '<div class="thumb"></div>'}
-              <div><strong>${m.name}</strong> <span class="pill">${m.member_code}</span><div style="font-size:13px;color:var(--muted);">${m.designation || '-'} • ${m.guardian_phone}</div></div>
+              <div>
+                <strong style="color:var(--primary);text-decoration:underline;">${m.name}</strong> <span class="pill">${m.member_code}</span>
+                <div style="font-size:13px;color:var(--muted);">${m.designation || '-'} • ${m.guardian_phone}</div>
+              </div>
             </div>
-            <div class="row">
-              <button class="outline sm" onclick="startEditMember('${m.id}', '${role}')">এডিট</button>
-              <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
-            </div>
+            <span style="font-size:12px;color:var(--muted);">বিস্তারিত →</span>
           </div>
         `).join('') || '<p style="color:var(--muted);">কোনো তথ্য নেই</p>';
         kpiStaff.innerText = teachersArr.length + staffArr.length;
       }
+    }
+
+    /* Student Fee Dues Calculation */
+    function getStudentFeeSummary(studentId) {
+      const yr = new Date().getFullYear();
+      const curMonthIdx = new Date().getMonth();
+      const paidVouchers = vouchersList.filter(v => v.voucher_type === 'income' && v.member_id === studentId);
+      const paidMonths = new Set(paidVouchers.map(v => v.fee_month).filter(Boolean));
+      const dueMonths = [];
+      for (let i = 0; i <= curMonthIdx; i++) {
+        const label = `${MONTHS_BN[i]} ${yr}`;
+        if (!paidMonths.has(label)) dueMonths.push(label);
+      }
+      const totalPaid = paidVouchers.reduce((sum, v) => sum + Number(v.amount || 0), 0);
+      return { paidVouchers, paidMonths: [...paidMonths], dueMonths, totalPaid };
+    }
+
+    /* Separate Individual Profile Page (Student / Teacher / Staff) */
+    function openMemberDetail(id, sourceTab) {
+      const m = membersCache[id];
+      if (!m) return;
+      activeDetailMemberId = id;
+      lastMemberTab = sourceTab || 'students';
+      const isStu = m.role === 'শিক্ষার্থী';
+      const pres = m.present_address || {}, perm = m.permanent_address || {};
+
+      mdActionBtns.innerHTML = `
+        <button class="outline sm" onclick="${isStu ? `startEditStudent('${m.id}')` : `startEditMember('${m.id}', '${m.role}')`}">✏️ এডিট</button>
+        ${isStu ? `<button class="outline sm" onclick="openAdmissionForm('${m.id}')">ভর্তি ফরম</button>` : ''}
+        <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
+        ${isStu ? `<button class="outline sm" onclick="openStudentFullReportPrint('${m.id}')">📄 সম্পূর্ণ রিপোর্ট প্রিন্ট / PDF</button>` : ''}
+        <button class="danger sm" onclick="expelStudent('${m.id}')">🚫 বহিষ্কার</button>
+      `;
+
+      let studentExtrasHtml = '';
+      if (isStu) {
+        const feeInfo = getStudentFeeSummary(m.id);
+        const stuExams = examRows.filter(r => (r.student_id || r.member_id) === m.id);
+        const totalMarks = stuExams.reduce((s, r) => s + Number(r.marks || 0), 0);
+        const avgMarks = stuExams.length ? (totalMarks / stuExams.length).toFixed(2) : '0.00';
+
+        studentExtrasHtml = `
+          <div class="section-box">
+            <strong>💰 বেতন, খোরাকি ও বকেয়ার হিসাব (${new Date().getFullYear()})</strong>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="kpi"><small>মোট পরিশোধিত</small><strong>${feeInfo.totalPaid} ৳</strong></div>
+              <div class="kpi"><small>পরিশোধিত মাস</small><strong style="font-size:15px;">${feeInfo.paidMonths.join(', ') || 'কোনোটি নয়'}</strong></div>
+              <div class="kpi"><small>বকেয়া মাসসমূহ</small><strong style="font-size:15px;color:var(--danger);">${feeInfo.dueMonths.join(', ') || 'কোনো বকেয়া নেই'}</strong></div>
+            </div>
+            <div style="margin-top:10px;">
+              ${feeInfo.paidVouchers.map(v => `<div class="list-row"><span>${v.voucher_no} • ${v.fund_name} ${v.fee_month ? `(${v.fee_month})` : ''}</span><strong>${v.amount} ৳</strong></div>`).join('') || '<small style="color:var(--muted);">কোনো লেনদেনের রেকর্ড নেই</small>'}
+            </div>
+          </div>
+
+          <div class="section-box">
+            <strong>📊 পরীক্ষার ফলাফল (মোট: ${totalMarks} | গড়: ${avgMarks} | গ্রেড: ${calcLetterGrade(Number(avgMarks))})</strong>
+            <div style="margin-top:8px;">
+              ${stuExams.map(r => `<div class="list-row"><span>${r.exam_type} — <strong>${r.subject}</strong></span><span>নম্বর: <strong>${r.marks}</strong> (${calcLetterGrade(Number(r.marks))})</span></div>`).join('') || '<small style="color:var(--muted);">কোনো পরীক্ষার ফলাফল নেই</small>'}
+            </div>
+          </div>
+        `;
+      }
+
+      memberDetailContent.innerHTML = `
+        <div class="section-box" style="margin-top:0;">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;">
+            <div style="display:grid;gap:6px;">
+              <h2 style="margin:0;">${m.name} <span class="pill">${m.member_code}</span></h2>
+              <div><strong>পদবি / ধরন:</strong> ${m.role} ${m.blood_group ? `• <span class="pill danger">রক্তের গ্রুপ: ${m.blood_group}</span>` : ''}</div>
+              ${isStu ? `<div><strong>অভিভাবকের নাম:</strong> ${m.guardian_name || '-'}</div>` : ''}
+              <div><strong>মোবাইল:</strong> ${m.guardian_phone || '-'}</div>
+              <div><strong>বিভাগ ও শ্রেণি/পদবি:</strong> ${m.department || '-'} — ${m.class_or_designation || m.designation || '-'} (${m.residence_type || '-'})</div>
+              ${isStu ? `<div><strong>পূর্বের প্রতিষ্ঠান:</strong> ${m.previous_institution || '-'} (${m.previous_class || '-'})</div>` : ''}
+              ${isStu ? `<div><strong>বর্তমান ঠিকানা:</strong> ${[pres.detail, pres.upazila, pres.district, pres.division].filter(Boolean).join(', ') || '-'}</div>` : ''}
+              ${isStu ? `<div><strong>স্থায়ী ঠিকানা:</strong> ${[perm.detail, perm.upazila, perm.district, perm.division].filter(Boolean).join(', ') || '-'}</div>` : ''}
+            </div>
+            ${m.photo_url ? `<img src="${m.photo_url}" style="width:120px;height:145px;object-fit:cover;border-radius:14px;border:2px solid var(--primary);" />` : ''}
+          </div>
+        </div>
+        ${studentExtrasHtml}
+      `;
+
+      document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-member-detail').classList.remove('hidden');
+    }
+
+    function backFromMemberDetail() {
+      switchTab(lastMemberTab);
+    }
+
+    function openStudentFullReportPrint(id) {
+      const m = membersCache[id];
+      if (!m) return;
+      const pres = m.present_address || {}, perm = m.permanent_address || {};
+      const feeInfo = getStudentFeeSummary(m.id);
+      const stuExams = examRows.filter(r => (r.student_id || r.member_id) === m.id);
+      const totalMarks = stuExams.reduce((s, r) => s + Number(r.marks || 0), 0);
+      const avgMarks = stuExams.length ? (totalMarks / stuExams.length).toFixed(2) : '0.00';
+
+      printBody.innerHTML = `
+        <div class="doc-sheet">
+          ${docHeaderHtml('শিক্ষার্থীর পূর্ণাঙ্গ প্রোফাইল, বেতন-বকেয়া ও ফলাফল বিবরণী')}
+          <div class="row" style="justify-content:space-between;margin-top:14px;">
+            <div>
+              <p><strong>নাম:</strong> ${m.name} (${m.member_code}) | <strong>রক্তের গ্রুপ:</strong> ${m.blood_group || '-'}</p>
+              <p><strong>অভিভাবক:</strong> ${m.guardian_name || '-'} | <strong>মোবাইল:</strong> ${m.guardian_phone}</p>
+              <p><strong>বিভাগ ও শ্রেণি:</strong> ${m.department || '-'} — ${m.class_or_designation || '-'} (${m.residence_type})</p>
+              <p><strong>বর্তমান ঠিকানা:</strong> ${[pres.detail, pres.upazila, pres.district, pres.division].filter(Boolean).join(', ') || '-'}</p>
+              <p><strong>স্থায়ী ঠিকানা:</strong> ${[perm.detail, perm.upazila, perm.district, perm.division].filter(Boolean).join(', ') || '-'}</p>
+            </div>
+            ${m.photo_url ? `<img src="${m.photo_url}" style="width:100px;height:120px;object-fit:cover;border-radius:10px;border:1.5px solid var(--primary);" />` : ''}
+          </div>
+          <h4 style="margin:14px 0 6px;">বেতন ও খোরাকির হিসাব (${new Date().getFullYear()})</h4>
+          <table>
+            <tr><th>মোট পরিশোধ</th><th>পরিশোধিত মাস</th><th>বকেয়া মাসসমূহ</th></tr>
+            <tr><td>${feeInfo.totalPaid} টাকা</td><td>${feeInfo.paidMonths.join(', ') || '-'}</td><td>${feeInfo.dueMonths.join(', ') || 'বকেয়া নেই'}</td></tr>
+          </table>
+          <h4 style="margin:14px 0 6px;">পরীক্ষার ফলাফল</h4>
+          <table>
+            <thead><tr><th>পরীক্ষা</th><th>বিষয় / কিতাব</th><th>নম্বর</th><th>গ্রেড</th></tr></thead>
+            <tbody>
+              ${stuExams.map(r => `<tr><td>${r.exam_type}</td><td>${r.subject}</td><td>${r.marks}</td><td>${calcLetterGrade(Number(r.marks))}</td></tr>`).join('') || '<tr><td colspan="4">কোনো ফলাফল নেই</td></tr>'}
+              <tr><th colspan="2">মোট ও গড়</th><th>মোট: ${totalMarks} | গড়: ${avgMarks}</th><th>${calcLetterGrade(Number(avgMarks))}</th></tr>
+            </tbody>
+          </table>
+          ${sigHtml()}
+        </div>
+      `;
+      printModal.classList.remove('hidden');
     }
 
     function renderAttendanceSheet() {
@@ -1360,7 +1846,8 @@
       const letterNo = 'EXP-' + Date.now().toString().slice(-6);
       await db.from('students_staff').update({ is_expelled: true, expelled_reason: reason, expelled_at: new Date().toISOString() }).eq('id', id);
       await db.from('expulsion_letters').insert([{ institution_id: currentInst.id, member_id: id, reason, letter_no: letterNo, include_signature: true }]);
-      await Promise.all([loadMembers('শিক্ষার্থী'), loadExpelled()]);
+      await Promise.all([loadMembers('শিক্ষার্থী'), loadMembers('শিক্ষক'), loadMembers('স্টাফ'), loadExpelled()]);
+      switchTab('expelled');
       openExpulsionLetter(id, reason, letterNo);
     }
 
@@ -1375,7 +1862,38 @@
       `).join('') || '<p style="color:var(--muted);">বহিষ্কৃত কেউ নেই</p>';
     }
 
-    function toggleExpensePicker() { expensePicker.classList.toggle('hidden', vType.value !== 'expense'); }
+    /* Accounts Income vs Expense Fund Switching & Fee Month Due Lookup */
+    function initExpenseCategories() {
+      const cats = Object.keys(MARKET_ITEMS);
+      vCategory.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+      renderCategoryItems();
+    }
+    function initFeeMonths() {
+      const yr = new Date().getFullYear();
+      vFeeMonth.innerHTML = MONTHS_BN.map(m => `<option value="${m} ${yr}">${m} ${yr}</option>`).join('');
+      vFeeMonth.selectedIndex = new Date().getMonth();
+    }
+    function onVoucherTypeChange() {
+      const isInc = vType.value === 'income';
+      const funds = isInc ? INCOME_FUNDS : EXPENSE_FUNDS;
+      vFund.innerHTML = funds.map(f => `<option value="${f}">${f}</option>`).join('');
+      expensePicker.classList.toggle('hidden', isInc);
+      updateStudentFeeContext();
+    }
+    function updateStudentFeeContext() {
+      const showFee = vType.value === 'income' && vFund.value.includes('বেতন');
+      studentFeeBox.classList.toggle('hidden', !showFee);
+      if (!showFee) return;
+      const sid = vStudentId.value;
+      if (!sid) {
+        vStudentDueInfo.innerHTML = 'শিক্ষার্থী সিলেক্ট করলে বকেয়া মাস দেখাবে।';
+        return;
+      }
+      const summary = getStudentFeeSummary(sid);
+      vStudentDueInfo.innerHTML = summary.dueMonths.length
+        ? `<span class="pill danger">বকেয়া: ${summary.dueMonths.join(', ')}</span>`
+        : `<span class="pill">চলতি বছর পর্যন্ত কোনো বকেয়া নেই</span>`;
+    }
     function renderCategoryItems() {
       vItemChips.innerHTML = (MARKET_ITEMS[vCategory.value] || []).map(it => `<label class="item-chip"><input type="checkbox" value="${it}" class="v-item-chk" /> ${it}</label>`).join('');
     }
@@ -1385,19 +1903,30 @@
       if (!amount || amount <= 0) return alert('সঠিক টাকার পরিমাণ দিন');
       const vNo = 'VCH-' + Date.now().toString().slice(-6);
       const items = [...document.querySelectorAll('.v-item-chk:checked')].map(c => c.value);
+      const isFee = vType.value === 'income' && vFund.value.includes('বেতন');
       let receiptUrl = null;
       if (vType.value === 'expense' && vReceiptPhoto.files[0]) {
         try { receiptUrl = await uploadFileToBucket('member-photos', 'receipts', vReceiptPhoto.files[0], vNo); } catch (e) { return alert(e.message); }
       }
       const { data, error } = await db.from('accounts_vouchers').insert([{
-        institution_id: currentInst.id, voucher_type: vType.value, fund_name: vFund.value,
-        category: vType.value === 'expense' ? vCategory.value : null, items,
-        member_id: vStudentId.value || null, amount, voucher_no: vNo,
-        receipt_photo_url: receiptUrl, lang: currentLang, include_signature: vSig.checked, note: vNote.value.trim() || null
+        institution_id: currentInst.id,
+        voucher_type: vType.value,
+        fund_name: vFund.value,
+        fee_month: isFee ? vFeeMonth.value : null,
+        category: vType.value === 'expense' ? vCategory.value : null,
+        items,
+        member_id: vStudentId.value || null,
+        amount,
+        voucher_no: vNo,
+        receipt_photo_url: receiptUrl,
+        lang: currentLang,
+        include_signature: vSig.checked,
+        note: vNote.value.trim() || null
       }]).select().single();
       if (error) return alert(error.message);
       vAmount.value = vNote.value = '';
       await loadVouchers();
+      updateStudentFeeContext();
       openVoucherPrint(data.id);
     }
 
@@ -1411,15 +1940,25 @@
       renderFinanceChart(list);
       voucherList.innerHTML = list.map(v => `
         <div class="list-row">
-          <div><strong>${v.voucher_no}</strong> • ${v.fund_name} <span class="pill ${v.voucher_type === 'expense' ? 'danger' : ''}">${v.voucher_type === 'income' ? 'আয়' : 'ব্যয়'}</span>
-            <div style="font-size:13px;color:var(--muted);">টাকা: ${v.amount} • ${(v.items || []).join(', ')}</div>
+          <div><strong>${v.voucher_no}</strong> • ${v.fund_name} ${v.fee_month ? `<span class="pill warn">${v.fee_month}</span>` : ''} <span class="pill ${v.voucher_type === 'expense' ? 'danger' : ''}">${v.voucher_type === 'income' ? 'আয়' : 'ব্যয়'}</span>
+            <div style="font-size:13px;color:var(--muted);">টাকা: ${v.amount} ${v.member_id && membersCache[v.member_id] ? `• শিক্ষার্থী: ${membersCache[v.member_id].name}` : ''} ${(v.items || []).length ? `• ${(v.items || []).join(', ')}` : ''}</div>
           </div>
           <button class="outline sm" onclick="openVoucherPrint('${v.id}')">ভাউচার / রসিদ</button>
         </div>
       `).join('') || '<p style="color:var(--muted);">কোনো ভাউচার নেই</p>';
     }
 
-    /* Exam Results (Supports both member_id and student_id) */
+    /* Exam Results & Grading */
+    function calcLetterGrade(avg) {
+      if (avg >= 80) return 'A+';
+      if (avg >= 70) return 'A';
+      if (avg >= 60) return 'A-';
+      if (avg >= 50) return 'B';
+      if (avg >= 40) return 'C';
+      if (avg >= 33) return 'D';
+      return 'F';
+    }
+
     async function saveExamResult() {
       const marks = parseFloat(exMarks.value);
       const subj = exBookSelect.value;
@@ -1443,7 +1982,7 @@
       examList.innerHTML = examRows.map(r => {
         const sid = r.student_id || r.member_id;
         const s = membersCache[sid];
-        return `<div class="list-row"><div><strong>${s?.name || sid}</strong> • ${r.exam_type} • ${r.subject}: <strong>${r.marks}</strong></div></div>`;
+        return `<div class="list-row"><div><strong>${s?.name || sid}</strong> • ${r.exam_type} • ${r.subject}: <strong>${r.marks}</strong> (${calcLetterGrade(Number(r.marks))})</div></div>`;
       }).join('') || '<p style="color:var(--muted);">কোনো ফলাফল নেই</p>';
     }
 
@@ -1457,8 +1996,8 @@
     }
     function exportStudentsCsv() { downloadCsv('students.csv', [['ID', 'Name', 'Guardian', 'Phone', 'Blood Group', 'Department', 'Class'], ...studentsArr.map(s => [s.member_code, s.name, s.guardian_name, s.guardian_phone, s.blood_group, s.department, s.class_or_designation])]); }
     function exportMembersCsv(role) { const arr = role === 'শিক্ষক' ? teachersArr : staffArr; downloadCsv(`${role}.csv`, [['ID', 'Name', 'Designation', 'Phone'], ...arr.map(m => [m.member_code, m.name, m.designation, m.guardian_phone])]); }
-    function exportVouchersCsv() { downloadCsv('vouchers.csv', [['Voucher No', 'Type', 'Fund', 'Amount', 'Note'], ...vouchersList.map(v => [v.voucher_no, v.voucher_type, v.fund_name, v.amount, v.note])]); }
-    function exportExamsCsv() { downloadCsv('exam_results.csv', [['Student', 'Exam', 'Subject', 'Marks'], ...examRows.map(r => { const sid = r.student_id || r.member_id; return [membersCache[sid]?.name || sid, r.exam_type, r.subject, r.marks]; })]); }
+    function exportVouchersCsv() { downloadCsv('vouchers.csv', [['Voucher No', 'Type', 'Fund', 'Month', 'Amount', 'Note'], ...vouchersList.map(v => [v.voucher_no, v.voucher_type, v.fund_name, v.fee_month || '', v.amount, v.note])]); }
+    function exportExamsCsv() { downloadCsv('exam_results.csv', [['Student', 'Exam', 'Subject', 'Marks', 'Grade'], ...examRows.map(r => { const sid = r.student_id || r.member_id; return [membersCache[sid]?.name || sid, r.exam_type, r.subject, r.marks, calcLetterGrade(Number(r.marks))]; })]); }
     function exportAttendanceCsv() {
       const date = attDate.value || new Date().toISOString().slice(0, 10);
       const rec = attendanceMap[date] || {};
@@ -1479,21 +2018,118 @@
       printModal.classList.remove('hidden');
     }
 
+    /* Class Result Sheet with Automatic Total, Average & Grade */
     function openClassMarksheetPrint() {
       const key = exClassFilter.value, examName = exType.value;
       const books = syllabusMap[key] || [...new Set(examRows.map(r => r.subject))];
       const matched = studentsArr.filter(s => `${s.department} — ${s.class_or_designation}` === key);
       const stuList = matched.length ? matched : studentsArr;
+
       const rowsHtml = stuList.map((s, idx) => {
-        let total = 0;
+        let total = 0, count = 0;
         const cells = books.map(b => {
           const rec = examRows.find(r => (r.student_id || r.member_id) === s.id && r.exam_type === examName && r.subject === b);
-          const val = rec ? Number(rec.marks) : 0; total += val;
-          return `<td>${rec ? val : '-'}</td>`;
+          if (rec) {
+            const val = Number(rec.marks);
+            total += val;
+            count++;
+            return `<td>${val}</td>`;
+          }
+          return `<td>-</td>`;
         }).join('');
-        return `<tr><td>${idx + 1}</td><td>${s.member_code}</td><td><strong>${s.name}</strong></td>${cells}<td><strong>${total}</strong></td></tr>`;
+        const avg = count ? (total / count) : 0;
+        const grade = count ? calcLetterGrade(avg) : '-';
+        return `<tr><td>${idx + 1}</td><td>${s.member_code}</td><td><strong>${s.name}</strong></td>${cells}<td><strong>${total}</strong></td><td><strong>${avg.toFixed(2)}</strong></td><td><strong>${grade}</strong></td></tr>`;
       }).join('');
-      printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(`শ্রেণিভিত্তিক মার্কশিট — ${key} (${examName})`)}<table><thead><tr><th>ক্র.</th><th>আইডি</th><th>শিক্ষার্থীর নাম</th>${books.map(b => `<th>${b}</th>`).join('')}<th>মোট</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="5">কোনো তথ্য নেই</td></tr>'}</tbody></table>${sigHtml()}</div>`;
+
+      printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(`শ্রেণিভিত্তিক ফলাফল ও মার্কশিট — ${key} (${examName})`)}<table><thead><tr><th>ক্র.</th><th>আইডি</th><th>শিক্ষার্থীর নাম</th>${books.map(b => `<th>${b}</th>`).join('')}<th>মোট</th><th>গড়</th><th>গ্রেড</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="7">কোনো তথ্য নেই</td></tr>'}</tbody></table>${sigHtml()}</div>`;
+      printModal.classList.remove('hidden');
+    }
+
+    /* Editable Question Paper Print (BN / EN / AR) */
+    function openQuestionPaperPrint() {
+      const lang = qpLang.value;
+      const dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const title = qpExamTitle.value.trim() || (lang === 'ar' ? 'الامتحان السنوي' : lang === 'en' ? 'Annual Examination' : 'সাময়িক পরীক্ষা');
+      const cls = qpClass.value.trim() || '-';
+      const subj = qpSubject.value.trim() || '-';
+      const time = qpTime.value.trim() || '-';
+      const fMarks = qpFullMarks.value.trim() || '100';
+      const bodyLines = (qpBody.value || 'প্রশ্ন লিখুন...').replace(/\n/g, '<br/>');
+
+      const labels = lang === 'ar'
+        ? { cls: 'الصف / الفصل', subj: 'المادة / الكتاب', time: 'الوقت', marks: 'الدرجة الكاملة' }
+        : lang === 'en'
+          ? { cls: 'Class', subj: 'Subject', time: 'Time', marks: 'Full Marks' }
+          : { cls: 'শ্রেণি / জামাত', subj: 'বিষয় / কিতাব', time: 'সময়', marks: 'পূর্ণমান' };
+
+      printBody.innerHTML = `
+        <div class="doc-sheet" dir="${dir}" style="text-align:${dir === 'rtl' ? 'right' : 'left'};">
+          ${docHeaderHtml(title)}
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 4px;border-bottom:1.5px solid #334155;font-weight:700;font-size:13px;">
+            <span>${labels.cls}: ${cls}</span>
+            <span>${labels.subj}: ${subj}</span>
+            <span>${labels.time}: ${time}</span>
+            <span>${labels.marks}: ${fMarks}</span>
+          </div>
+          <div contenteditable="true" style="margin-top:16px;line-height:1.85;font-size:15px;min-height:320px;outline:none;">
+            ${bodyLines}
+          </div>
+          ${sigHtml()}
+        </div>
+      `;
+      printModal.classList.remove('hidden');
+    }
+
+    /* Certificate Maker (BN / EN / AR) */
+    function fillCertificateTemplate() {
+      const lang = certLang.value;
+      if (lang === 'bn') {
+        certTitle.value = 'প্রশংসাপত্র / চারিত্রিক সনদপত্র';
+        certBodyText.value = 'এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের একজন নিয়মিত, অধ্যবসায়ী ও উত্তম চরিত্রের অধিকারী শিক্ষার্থী। প্রতিষ্ঠানে অধ্যয়নকালীন সময়ে তার আচার-আচরণ সন্তোষজনক ছিল। আমরা তার উজ্জ্বল ভবিষ্যৎ ও সর্বাঙ্গীণ সফলতা কামনা করি।';
+      } else if (lang === 'en') {
+        certTitle.value = 'CERTIFICATE OF CHARACTER & MERIT';
+        certBodyText.value = 'This is to certify that the student named above is a bonafide and diligent student of this institution. During the period of study, their conduct and moral character have been found exemplary. We wish them every success in life.';
+      } else {
+        certTitle.value = 'شهادة حسن السيرة والسلوك والتقدير';
+        certBodyText.value = 'تشهد إدارة هذه المؤسسة بأن الطالب المذكور أعلاه كان من الطلاب المنتظمين المجتهدين، وقد اتصف بحسن الخلق والسلوك القويم طوال فترة دراسته. نسأل الله له التوفيق والسداد في الدارين.';
+      }
+    }
+    function applyCertStudent() {
+      const s = membersCache[certStudentSelect.value];
+      if (!s) return;
+      certRecipient.value = s.name || '';
+      certGuardian.value = s.guardian_name || '';
+      certClass.value = `${s.department || ''} — ${s.class_or_designation || ''}`;
+    }
+    function openCertificatePrint() {
+      const lang = certLang.value;
+      const dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const title = certTitle.value.trim() || 'Certificate';
+      const recName = certRecipient.value.trim() || '....................';
+      const guardName = certGuardian.value.trim() || '....................';
+      const clsName = certClass.value.trim() || '....................';
+      const body = (certBodyText.value || '').replace(/\n/g, '<br/>');
+
+      const metaLine = lang === 'ar'
+        ? `الاسم: <strong>${recName}</strong> &nbsp;|&nbsp; ولي الأمر: <strong>${guardName}</strong> &nbsp;|&nbsp; الصف: <strong>${clsName}</strong>`
+        : lang === 'en'
+          ? `Student Name: <strong>${recName}</strong> &nbsp;|&nbsp; Father/Guardian: <strong>${guardName}</strong> &nbsp;|&nbsp; Class/Dept: <strong>${clsName}</strong>`
+          : `শিক্ষার্থীর নাম: <strong>${recName}</strong> &nbsp;|&nbsp; পিতা/অভিভাবক: <strong>${guardName}</strong> &nbsp;|&nbsp; শ্রেণি/বিভাগ: <strong>${clsName}</strong>`;
+
+      printBody.innerHTML = `
+        <div class="cert-sheet" dir="${dir}" style="text-align:center;">
+          ${docHeaderHtml(title)}
+          <div style="margin:22px 0 14px;font-size:15px;">${metaLine}</div>
+          <div contenteditable="true" style="font-size:16px;line-height:1.95;max-width:680px;margin:0 auto;text-align:${dir === 'rtl' ? 'right' : 'justify'};outline:none;">
+            ${body}
+          </div>
+          <div style="margin-top:20px;text-align:${dir === 'rtl' ? 'right' : 'left'};font-size:13px;">
+            ${lang === 'ar' ? 'التاريخ' : lang === 'en' ? 'Date' : 'তারিখ'}: ${new Date().toLocaleDateString()}
+          </div>
+          ${sigHtml()}
+        </div>
+      `;
       printModal.classList.remove('hidden');
     }
 
@@ -1509,20 +2145,34 @@
       }
     }
 
-    function docHeaderHtml(title) { return `<div class="doc-hdr">${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}<strong>${currentInst.name}</strong><div style="font-size:12px;">${currentInst.address || ''} • ${currentInst.phone || ''}</div><div style="margin-top:6px;font-weight:700;">${title}</div></div>`; }
-    function sigHtml() { return `<div style="margin-top:24px;text-align:right;">${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="sig-img" />` : '<div style="height:36px;"></div>'}<div style="border-top:1px solid #334155;display:inline-block;padding-top:4px;font-size:12px;">প্রিন্সিপাল / মুহতামিম</div></div>`; }
+    function docHeaderHtml(title) {
+      return `<div class="doc-hdr">${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}<strong>${currentInst.name}</strong><div style="font-size:12px;">${currentInst.address || ''} • ${currentInst.phone || ''}</div><div style="margin-top:6px;font-weight:700;">${title}</div></div>`;
+    }
+
+    /* Principal Signature Properly Aligned Directly Above Principal Title at Bottom-Right */
+    function sigHtml() {
+      return `
+        <div class="sig-footer-wrap">
+          <div class="sig-box">
+            ${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="sig-img" />` : '<div style="height:40px;"></div>'}
+            <div class="sig-line">প্রিন্সিপাল / মুহতামিম</div>
+          </div>
+        </div>
+      `;
+    }
 
     function openIdCard(id) {
       const m = membersCache[id], isStudent = m.role === 'শিক্ষার্থী';
       const frontCard = `<div class="id-card"><div class="id-card-hdr">${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}<div style="font-size:10.5px;font-weight:700;">${currentInst.name}</div></div><div class="id-front-body"><div>${m.photo_url ? `<img src="${m.photo_url}" class="id-photo-lg" />` : '<div class="id-photo-lg"></div>'}</div><div class="id-meta"><strong class="name">${m.name}</strong><div><strong>${isStudent ? 'শ্রেণি' : 'পদবি'}:</strong> ${m.class_or_designation || m.designation || '-'}</div><div><strong>আইডি:</strong> ${m.member_code || '-'}</div>${isStudent ? `<div><strong>ব্লাড গ্রুপ:</strong> ${m.blood_group || '-'}</div>` : ''}<div><strong>${isStudent ? 'অভিভাবক ফোন' : 'ফোন'}:</strong> ${m.guardian_phone || '-'}</div></div></div></div>`;
-      const backCard = `<div class="id-card"><div class="id-card-hdr"><div style="font-size:10px;font-weight:700;">পরিচয়পত্র নির্দেশিকা ও ঘোষণা</div></div><div class="id-back-body"><div><strong>হারিয়ে যাওয়ার ডিক্লারেশন:</strong><br/>এই পরিচয়পত্রটি হারিয়ে গেলে অনুগ্রহ করে প্রতিষ্ঠানের ঠিকানা বা নম্বরে যোগাযোগ করে পৌঁছে দিন।</div><div style="color:var(--muted);">${currentInst.address || ''}${currentInst.phone ? ` • ফোন: ${currentInst.phone}` : ''}</div><div style="text-align:right;">${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="id-sig-img" />` : '<div style="height:22px;"></div>'}<div style="border-top:1px solid #334155;display:inline-block;padding-top:2px;font-size:8.5px;">প্রিন্সিপাল / মুহতামিম</div></div></div></div>`;
+      const backCard = `<div class="id-card"><div class="id-card-hdr"><div style="font-size:10px;font-weight:700;">পরিচয়পত্র নির্দেশিকা ও ঘোষণা</div></div><div class="id-back-body"><div><strong>হারিয়ে যাওয়ার ডিক্লারেশন:</strong><br/>এই পরিচয়পত্রটি হারিয়ে গেলে অনুগ্রহ করে প্রতিষ্ঠানের ঠিকানা বা নম্বরে যোগাযোগ করে পৌঁছে দিন।</div><div style="color:var(--muted);">${currentInst.address || ''}${currentInst.phone ? ` • ফোন: ${currentInst.phone}` : ''}</div><div style="display:flex;justify-content:flex-end;"><div style="text-align:center;">${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="id-sig-img" />` : '<div style="height:22px;"></div>'}<div style="border-top:1px solid #334155;padding-top:2px;font-size:8.5px;font-weight:700;">প্রিন্সিপাল / মুহতামিম</div></div></div></div></div>`;
       printBody.innerHTML = `<div class="id-pair">${frontCard}${backCard}</div>`;
       printModal.classList.remove('hidden');
     }
 
     function openVoucherPrint(id) {
       const v = vouchersCache[id];
-      printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(v.voucher_type === 'income' ? 'মানি রিসিপ্ট / আয় ভাউচার' : 'খরচ / ক্রয় ভাউচার')}<p style="margin-top:14px;"><strong>ভাউচার নং:</strong> ${v.voucher_no} | <strong>ফান্ড:</strong> ${v.fund_name}</p><p><strong>পরিমাণ:</strong> ${v.amount} টাকা | <strong>ক্যাটাগরি:</strong> ${v.category || '-'}</p><p><strong>নির্বাচিত পণ্য:</strong> ${(v.items || []).join(', ') || '-'}</p><p><strong>নোট:</strong> ${v.note || '-'}</p>${v.receipt_photo_url ? `<img src="${v.receipt_photo_url}" style="max-height:220px;border-radius:10px;" />` : ''}${v.include_signature ? sigHtml() : ''}</div>`;
+      const stuName = v.member_id && membersCache[v.member_id] ? `${membersCache[v.member_id].name} (${membersCache[v.member_id].member_code})` : '-';
+      printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(v.voucher_type === 'income' ? 'মানি রিসিপ্ট / আয় ভাউচার' : 'খরচ / ক্রয় ভাউচার')}<p style="margin-top:14px;"><strong>ভাউচার নং:</strong> ${v.voucher_no} | <strong>ফান্ড:</strong> ${v.fund_name} ${v.fee_month ? `| <strong>মাস:</strong> ${v.fee_month}` : ''}</p>${v.member_id ? `<p><strong>শিক্ষার্থী:</strong> ${stuName}</p>` : ''}<p><strong>পরিমাণ:</strong> ${v.amount} টাকা | <strong>ক্যাটাগরি:</strong> ${v.category || '-'}</p><p><strong>নির্বাচিত পণ্য:</strong> ${(v.items || []).join(', ') || '-'}</p><p><strong>নোট:</strong> ${v.note || '-'}</p>${v.receipt_photo_url ? `<img src="${v.receipt_photo_url}" style="max-height:220px;border-radius:10px;" />` : ''}${v.include_signature ? sigHtml() : ''}</div>`;
       printModal.classList.remove('hidden');
     }
 
@@ -1533,6 +2183,51 @@
     }
 
     function closeModal() { printModal.classList.add('hidden'); }
+    function closeInfoModal() { infoModal.classList.add('hidden'); }
+
+    /* Footer Modals: Terms, Contact & Hadiya */
+    function openTermsModal() {
+      infoModalBody.innerHTML = `
+        <h3 style="margin-top:0;">📜 Terms & Conditions (ব্যবহারের শর্তাবলি)</h3>
+        <ul style="line-height:1.7;padding-left:18px;font-size:14px;">
+          <li>এই ERP সিস্টেমটি শিক্ষা প্রতিষ্ঠান ও মাদ্রাসার প্রশাসনিক ও একাডেমিক পরিচালনার জন্য উন্মুক্ত।</li>
+          <li>প্রতিষ্ঠানের শিক্ষার্থী, শিক্ষক ও আর্থিক তথ্যের গোপনীয়তা রক্ষার দায়িত্ব সংশ্লিষ্ট প্রতিষ্ঠান প্রধানের।</li>
+          <li>কোনো বেআইনি, প্রতারণামূলক বা ক্ষতিকর উদ্দেশ্যে এই প্ল্যাটফর্ম ব্যবহার করা সম্পূর্ণ নিষিদ্ধ।</li>
+        </ul>
+      `;
+      infoModal.classList.remove('hidden');
+    }
+
+    function openContactModal() {
+      infoModalBody.innerHTML = `
+        <h3 style="margin-top:0;">📞 যোগাযোগ (Contact)</h3>
+        <p style="line-height:1.7;font-size:14px;">যেকোনো কারিগরি সহায়তা, পরামর্শ বা নতুন ফিচারের অনুরোধের জন্য যোগাযোগ করুন:</p>
+        <div class="section-box">
+          <div><strong>মোবাইল / হোয়াটসঅ্যাপ:</strong> 01728072671</div>
+          <div style="margin-top:6px;"><strong>ইমেইল:</strong> mdomarhasan09@gmail.com</div>
+        </div>
+      `;
+      infoModal.classList.remove('hidden');
+    }
+
+    function openHadiyaModal() {
+      infoModalBody.innerHTML = `
+        <h3 style="margin-top:0;color:#b45309;">🤲 ডেভেলপারের জন্য হাদিয়া</h3>
+        <p style="line-height:1.85;font-size:15px;background:var(--section-bg);padding:14px;border-radius:12px;border-left:4px solid #d97706;">
+          “আল্লাহর সন্তুষ্টির জন্য এত বড় ও পরিশ্রমসাধ্য প্রজেক্টটিকে সম্পূর্ণ ফ্রি-তে আপনাদের ব্যবহারের সুযোগ করে দিয়েছি। আপনি চাইলে খুশি হয়ে ডেভেলপারের এই মহৎ কাজকে মূল্যায়ন করে আল্লাহর সন্তুষ্টির উদ্দেশ্যে সামর্থ্য অনুযায়ী কিছু হাদিয়া প্রেরণ করতে পারেন। আপনার এই ভালোবাসা ও দোয়া আমাদের আরও ভালো কাজ করার অনুপ্রেরণা জোগাবে।”
+        </p>
+        <div class="section-box">
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <strong>📱 বিকাশ ও নগদ (Personal):</strong>
+              <div style="font-size:20px;font-weight:700;color:var(--primary);margin-top:4px;">01728072671</div>
+            </div>
+            <button type="button" class="sm" onclick="navigator.clipboard.writeText('01728072671');alert('নম্বর কপি হয়েছে: 01728072671')">নম্বর কপি করুন</button>
+          </div>
+        </div>
+      `;
+      infoModal.classList.remove('hidden');
+    }
 
     async function saveProfile() {
       const payload = { name: setName.value.trim(), inst_type: setType.value, phone: setPhone.value.trim() || null, eiin_or_code: setEiin.value.trim() || null, student_id_prefix: setPrefix.value.trim() || 'STD', address: setAddress.value.trim() || null };
@@ -1549,6 +2244,44 @@
         if (error) return alert(error.message);
         currentInst = data; renderInstitution();
       } catch (e) { alert(e.message); }
+    }
+
+    /* Principal Confirmation of Teacher/Staff Join Requests */
+    async function loadJoinRequestsForPrincipal() {
+      if (myRole !== 'principal') return;
+      const { data } = await db.from('institution_join_requests').select('*').eq('institution_id', currentInst.id).eq('status', 'pending').order('created_at', { ascending: false });
+      const list = data || [];
+      joinRequestsList.innerHTML = list.map(r => `
+        <div class="list-row">
+          <div>
+            <strong>${r.applicant_name}</strong> (${r.applicant_email || '-'})
+            <div style="font-size:12.5px;color:var(--muted);">আবেদনের পদবি: <strong>${r.requested_role === 'teacher' ? 'শিক্ষক' : 'স্টাফ'}</strong></div>
+          </div>
+          <div class="row">
+            <button class="sm" onclick="approveJoinRequest('${r.id}', '${r.user_id}', '${r.requested_role}')">✓ কনফার্ম করুন</button>
+            <button class="danger sm" onclick="rejectJoinRequest('${r.id}')">✕ বাতিল</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:var(--muted);font-size:13px;">নতুন কোনো যোগদান আবেদন নেই।</p>';
+    }
+
+    async function approveJoinRequest(reqId, userId, roleName) {
+      const { error: rErr } = await db.from('institution_staff_roles').upsert([{
+        institution_id: currentInst.id,
+        user_id: userId,
+        role_name: roleName,
+        permissions: { accounts: false, all: false }
+      }], { onConflict: 'institution_id,user_id' });
+      if (rErr) return alert(rErr.message);
+
+      await db.from('institution_join_requests').update({ status: 'approved' }).eq('id', reqId);
+      await Promise.all([loadJoinRequestsForPrincipal(), loadRoles()]);
+      alert('আবেদন কনফার্ম হয়েছে! তিনি এখন আপনার প্রতিষ্ঠানে যুক্ত হয়েছেন।');
+    }
+
+    async function rejectJoinRequest(reqId) {
+      await db.from('institution_join_requests').update({ status: 'rejected' }).eq('id', reqId);
+      await loadJoinRequestsForPrincipal();
     }
 
     async function assignRole() {
@@ -1571,8 +2304,7 @@
 
     function switchTab(name, btn) {
       document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + name));
-      document.querySelectorAll('aside.sidebar .nav-item').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      document.querySelectorAll('aside.sidebar .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       toggleSidebar(false);
     }
 
