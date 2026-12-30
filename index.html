@@ -195,7 +195,7 @@
     .sig-img { max-height: 44px; max-width: 150px; object-fit: contain; display: block; margin: 0 auto 4px; }
     .sig-line { border-top: 1.5px solid #334155; padding-top: 4px; font-size: 12.5px; font-weight: 700; color: #0f172a; }
 
-    /* A4 Portrait Question Paper (No Website Theme Color, Classic White Exam Header) */
+    /* A4 Portrait Question Paper */
     .a4-qpaper {
       width: 210mm; min-height: 297mm; max-width: 100%; margin: 0 auto;
       background: #ffffff; color: #000000; padding: 16mm 18mm;
@@ -208,7 +208,7 @@
     .qp-classic-hdr img { height: 54px; width: auto; object-fit: contain; }
     .qp-classic-hdr h1 { margin: 0; font-size: 28px; font-weight: 700; color: #000; line-height: 1.2; }
 
-    /* Classic Realistic Certificate with Equal-Height Logo & Institution Name + Repeated Watermark */
+    /* Classic Realistic Certificate */
     .cert-sheet {
       position: relative; overflow: hidden; background: #fffdf5; color: #0f172a;
       padding: 36px 40px; border-radius: 8px;
@@ -236,7 +236,7 @@
     .doc-hdr { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; text-align: center; padding: 14px; border-radius: 12px; }
     .doc-hdr img { width: 42px; height: 42px; border-radius: 8px; object-fit: contain; background: #fff; vertical-align: middle; margin-inline-end: 8px; }
 
-    /* Portrait Student ID Card (2.125in x 3.375in) */
+    /* Portrait Student ID Card */
     .id-pair { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
     .id-card-portrait {
       width: 2.125in; height: 3.375in; background: #ffffff; color: #0f172a;
@@ -496,7 +496,6 @@
             </div>
           </div>
 
-          <!-- Live Triple Calendar Box -->
           <div class="calendar-triple-grid">
             <div class="cal-box cal-hijri">
               <small style="opacity:.9;">🌙 আরবি (হিজরি) মাস ও তারিখ</small>
@@ -647,7 +646,7 @@
           <div class="section-box"><div id="staffList"></div></div>
         </div>
 
-        <!-- Teacher & Staff Payroll, Dues, Attendance & Monthly Leave -->
+        <!-- Payroll -->
         <div id="panel-payroll" class="card hidden">
           <h3>শিক্ষক ও স্টাফ বেতন, বকেয়া, হাজিরা ও মাসিক ছুটি</h3>
           <div class="section-box">
@@ -888,7 +887,7 @@
           </div>
         </div>
 
-        <!-- Roles (UUID Field Removed) -->
+        <!-- Roles -->
         <div id="panel-roles" class="card hidden">
           <h3>রোল, নিয়োগ কনফার্মেশন ও এক্সেস</h3>
           <div class="section-box">
@@ -913,7 +912,7 @@
       </div>
     </div>
 
-    <!-- Footer with Developer Copyright & Direct bKash Payment Button -->
+    <!-- Footer -->
     <footer class="site-footer no-print">
       <div class="footer-grid">
         <div>
@@ -960,7 +959,9 @@
   <script>
     const SUPABASE_URL = 'https://bqagyyjdptxouenddreg.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxYWd5eWpkcHR4b3VlbmRkcmVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1MjE4NTEsImV4cCI6MjExNDA5Nzg1MX0.nhplvlKcPyIofEA6RWAykEIFazeQ0Z7dFzAAlmBlfW8';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const db = (window.supabase && window.supabase.createClient)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
 
     const DEFAULT_VISIBILITY = {
       overview: true, prayer_calendar: true, students: false, teachers: true,
@@ -1012,17 +1013,16 @@
 
     const PRAYER_SCHEDULE_BD = [
       { key: 'sehri', name: 'সেহরি শেষ', icon: '🌙', time24: '05:05', range: 'সুবহে সাদিকের পূর্বে' },
-      { key: 'iftar', name: 'ইফতার', icon: '🌴', time24: '17:21', range: 'সূর্যাস্তের পরপরই' },
-      { key: 'sunrise', name: 'সূর্যোদয়', icon: '🌅', time24: '06:40', range: 'মাকরূহ ওয়াক্ত শুরু' },
-      { key: 'sunset', name: 'সূর্যাস্ত', icon: '🌇', time24: '17:20', range: 'দিনের সমাপ্তি' },
       { key: 'fajr', name: 'ফজর', icon: '🕌', time24: '05:15', range: '০৫:১৫ AM – ০৬:৩৮ AM' },
+      { key: 'sunrise', name: 'সূর্যোদয়', icon: '🌅', time24: '06:40', range: 'মাকরূহ ওয়াক্ত শুরু' },
       { key: 'dhuhr', name: 'যোহর', icon: '☀️', time24: '12:02', range: '১২:০২ PM – ০৩:৪৫ PM' },
-      { key: 'asr', name: 'আসর', icon: '⛅', time24: '15:46', range: '০৩:৪৬ PM – ০৫:১৮ PM' }
+      { key: 'asr', name: 'আসর', icon: '⛅', time24: '15:46', range: '০৩:৪৬ PM – ০৫:১৮ PM' },
+      { key: 'sunset', name: 'সূর্যাস্ত', icon: '🌇', time24: '17:20', range: 'দিনের সমাপ্তি' },
+      { key: 'iftar', name: 'ইফতার', icon: '🌴', time24: '17:21', range: 'সূর্যাস্তের পরপরই' },
       { key: 'maghrib', name: 'মাগরিব', icon: '🕯️', time24: '17:21', range: '০৫:২১ PM – ০৬:৩৮ PM' },
       { key: 'isha', name: 'ইশা', icon: '✨', time24: '18:40', range: '০৬:৪০ PM – ০৫:১৪ AM' }
     ];
 
-    /* Complete Multilingual UI Dictionary (BN / EN / AR) */
     const UI_LANG = {
       bn: {
         menu: 'মেনু', signIn: 'সাইন ইন', signUp: 'সাইন আপ', logout: 'লগআউট', navTitle: 'মেনু নেভিগেশন',
@@ -1074,66 +1074,77 @@
     let syllabusMap = {}, attendanceMap = {};
     let editingStudentId = null, editingTeacherId = null, editingStaffId = null, pendingSignupEmail = '', lastMemberTab = 'students';
 
+    const byId = (id) => document.getElementById(id);
+    const setHidden = (el, hidden) => {
+      if (!el) return;
+      el.classList.toggle('hidden', !!hidden);
+      el.style.display = hidden ? 'none' : '';
+    };
     const toBnDigits = (s) => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
     const format12h = (hhmm) => {
       const [h, m] = hhmm.split(':').map(Number);
       return `${String(h % 12 || 12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
     };
 
-    function togglePwd(id, btn) { const el = document.getElementById(id); const show = el.type === 'password'; el.type = show ? 'text' : 'password'; btn.innerText = show ? '🙈' : '👁'; }
-    function openAuthModal(mode) { setAuthMode(mode); authModal.classList.remove('hidden'); }
-    function closeAuthModal() { authModal.classList.add('hidden'); }
+    function togglePwd(id, btn) { const el = byId(id); if (!el) return; const show = el.type === 'password'; el.type = show ? 'text' : 'password'; if (btn) btn.innerText = show ? '🙈' : '👁'; }
+    function openAuthModal(mode = 'login') { setAuthMode(mode); setHidden(byId('authModal'), false); }
+    function closeAuthModal() { setHidden(byId('authModal'), true); }
     function setAuthMode(mode) {
-      authMode = mode;
-      btnModeLogin.classList.toggle('active', mode === 'login');
-      btnModeSignup.classList.toggle('active', mode === 'signup');
-      signupFields.classList.toggle('hidden', mode !== 'signup');
-      signupConfirmWrap.classList.toggle('hidden', mode !== 'signup');
-      principalSignupFields.classList.toggle('hidden', regAccountRole.value !== 'principal');
+      authMode = mode === 'signup' ? 'signup' : 'login';
+      byId('btnModeLogin')?.classList.toggle('active', authMode === 'login');
+      byId('btnModeSignup')?.classList.toggle('active', authMode === 'signup');
+      setHidden(byId('signupFields'), authMode !== 'signup');
+      setHidden(byId('signupConfirmWrap'), authMode !== 'signup');
+      setHidden(byId('otpVerifyBox'), true);
+      setHidden(byId('authCredentialsForm'), false);
+      toggleSignupRoleFields();
       applyTexts();
     }
-    function toggleSignupRoleFields() { principalSignupFields.classList.toggle('hidden', regAccountRole.value !== 'principal'); }
+    function toggleSignupRoleFields() {
+      const role = byId('regAccountRole')?.value || 'principal';
+      setHidden(byId('principalSignupFields'), role !== 'principal');
+    }
 
     function changeTheme(t) { document.body.dataset.theme = t; localStorage.setItem('amar_bidyalay_theme', t); }
     function toggleDarkMode() {
       const next = document.body.dataset.mode === 'dark' ? 'light' : 'dark';
       document.body.dataset.mode = next; localStorage.setItem('amar_bidyalay_mode', next);
-      modeToggleBtn.innerText = next === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
+      byId('modeToggleBtn').innerText = next === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
     }
     function toggleSidebar(force) {
-      const open = typeof force === 'boolean' ? force : !sidebarNav.classList.contains('open');
-      sidebarNav.classList.toggle('open', open); sidebarBackdrop.classList.toggle('open', open);
+      const sb = byId('sidebarNav'), bd = byId('sidebarBackdrop');
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open); bd.classList.toggle('open', open);
     }
 
     function applyTexts() {
       const t = UI_LANG[currentLang] || UI_LANG.bn;
       document.documentElement.lang = currentLang;
       document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      langSelect.value = currentLang;
+      if (byId('langSelect')) byId('langSelect').value = currentLang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (t[key]) el.innerText = t[key];
       });
-      btnModeLogin.innerText = t.login;
-      btnModeSignup.innerText = t.signup;
-      authTitle.innerText = authMode === 'login' ? t.login : t.signup;
-      authSubmit.innerText = authMode === 'login' ? t.submitLogin : t.submitSignup;
-      ftrYear.innerText = new Date().getFullYear();
+      if (byId('btnModeLogin')) byId('btnModeLogin').innerText = t.login;
+      if (byId('btnModeSignup')) byId('btnModeSignup').innerText = t.signup;
+      if (byId('authTitle')) byId('authTitle').innerText = authMode === 'login' ? t.login : t.signup;
+      if (byId('authSubmit')) byId('authSubmit').innerText = authMode === 'login' ? t.submitLogin : t.submitSignup;
+      if (byId('ftrYear')) byId('ftrYear').innerText = new Date().getFullYear();
     }
 
     function updateLiveCalendarsAndPrayer() {
       const now = new Date();
       const hhmm = now.toTimeString().slice(0, 5);
-      liveClockText.innerText = `বর্তমান সময়: ${now.toLocaleTimeString('en-US', { hour12: true })}`;
-
-      liveGregDate.innerText = now.toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      if (byId('liveClockText')) byId('liveClockText').innerText = `বর্তমান সময়: ${now.toLocaleTimeString('en-US', { hour12: true })}`;
+      if (byId('liveGregDate')) byId('liveGregDate').innerText = now.toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
       try {
-        liveHijriDate.innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-      } catch { liveHijriDate.innerText = 'হিজরি তারিখ লোড হচ্ছে'; }
+        if (byId('liveHijriDate')) byId('liveHijriDate').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch { if (byId('liveHijriDate')) byId('liveHijriDate').innerText = 'হিজরি তারিখ লোড হচ্ছে'; }
       const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
       const bnYear = (m > 3 || (m === 3 && d >= 14)) ? y - 593 : y - 594;
       const bnMonthIdx = (m + 8) % 12;
-      liveBanglaDate.innerText = `${toBnDigits(d)} ${BANGLA_MONTHS[bnMonthIdx]} ${toBnDigits(bnYear)} বঙ্গাব্দ`;
+      if (byId('liveBanglaDate')) byId('liveBanglaDate').innerText = `${toBnDigits(d)} ${BANGLA_MONTHS[bnMonthIdx]} ${toBnDigits(bnYear)} বঙ্গাব্দ`;
 
       let activeKey = 'isha', activeName = 'ইশা';
       if (hhmm >= '05:15' && hhmm < '12:02') { activeKey = 'fajr'; activeName = 'ফজর'; }
@@ -1141,18 +1152,22 @@
       else if (hhmm >= '15:46' && hhmm < '17:21') { activeKey = 'asr'; activeName = 'আসর'; }
       else if (hhmm >= '17:21' && hhmm < '18:40') { activeKey = 'maghrib'; activeName = 'মাগরিব'; }
 
-      currentWaqtBadge.innerText = `চলমান ওয়াক্ত: ${activeName}`;
-      prayerTimesGrid.innerHTML = PRAYER_SCHEDULE_BD.map(p => `
-        <div class="prayer-slot ${p.key === activeKey ? 'active' : ''}">
-          <div class="p-icon">${p.icon}</div>
-          <div class="p-title">${p.name}</div>
-          <div class="p-time">${format12h(p.time24)}</div>
-          <div class="p-range">${p.range}</div>
-        </div>
-      `).join('');
+      if (byId('currentWaqtBadge')) byId('currentWaqtBadge').innerText = `চলমান ওয়াক্ত: ${activeName}`;
+      if (byId('prayerTimesGrid')) {
+        byId('prayerTimesGrid').innerHTML = PRAYER_SCHEDULE_BD.map(p => `
+          <div class="prayer-slot ${p.key === activeKey ? 'active' : ''}">
+            <div class="p-icon">${p.icon}</div>
+            <div class="p-title">${p.name}</div>
+            <div class="p-time">${format12h(p.time24)}</div>
+            <div class="p-range">${p.range}</div>
+          </div>
+        `).join('');
+      }
     }
 
     function renderFinanceChart(list) {
+      const el = byId('financeChart');
+      if (!el) return;
       const months = [], now = new Date();
       for (let i = 5; i >= 0; i--) {
         const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -1165,7 +1180,7 @@
         if (v.voucher_type === 'income') m.inc += Number(v.amount || 0); else m.exp += Number(v.amount || 0);
       });
       const maxVal = Math.max(1, ...months.flatMap(m => [m.inc, m.exp]));
-      financeChart.innerHTML = months.map(m => `
+      el.innerHTML = months.map(m => `
         <div class="bar-group"><div class="bar-pair">
           <div class="bar-inc" style="height:${Math.round((m.inc / maxVal) * 125)}px;"></div>
           <div class="bar-exp" style="height:${Math.round((m.exp / maxVal) * 125)}px;"></div>
@@ -1176,44 +1191,70 @@
     async function changeLanguage(lang) {
       currentLang = lang;
       applyTexts();
-      if (currentInst) await db.from('institutions').update({ default_lang: lang }).eq('id', currentInst.id);
+      if (currentInst && db) await db.from('institutions').update({ default_lang: lang }).eq('id', currentInst.id);
     }
 
     async function handleAuth() {
-      const email = authEmail.value.trim(), password = authPassword.value;
-      if (!email || !password) return alert('জিমেইল ও পাসওয়ার্ড দিন');
-      if (authMode === 'signup') {
-        const role = regAccountRole.value, fullName = regFullName.value.trim();
-        if (!fullName) return alert('পূর্ণ নাম দিন');
-        if (role === 'principal' && !regInstName.value.trim()) return alert('প্রতিষ্ঠানের নাম দিন');
-        if (password !== authConfirmPassword.value) return alert('পাসওয়ার্ড মেলেনি');
-        const { data, error } = await db.auth.signUp({
-          email, password,
-          options: {
-            data: {
-              account_role: role, full_name: fullName, inst_name: regInstName.value.trim(),
-              inst_name_en: regInstNameEn.value.trim(), inst_name_ar: regInstNameAr.value.trim(),
-              inst_type: regInstType.value, inst_address: regInstAddress.value.trim(), phone: regPhone.value.trim(), lang: currentLang
+      if (!db) return alert('Supabase SDK লোড হয়নি। ইন্টারনেট সংযোগ চেক করুন।');
+      const email = (byId('authEmail')?.value || '').trim();
+      const password = byId('authPassword')?.value || '';
+      if (!email || !password) return alert('জিমেইল ও পাসওয়ার্ড দিন।');
+
+      const btn = byId('authSubmit');
+      if (btn) btn.disabled = true;
+
+      try {
+        if (authMode === 'signup') {
+          const role = byId('regAccountRole')?.value || 'principal';
+          const fullName = (byId('regFullName')?.value || '').trim();
+          const instName = (byId('regInstName')?.value || '').trim();
+          if (!fullName) return alert('আপনার পূর্ণ নাম দিন।');
+          if (role === 'principal' && !instName) return alert('প্রতিষ্ঠানের নাম দিন।');
+          if (password !== (byId('authConfirmPassword')?.value || '')) return alert('পাসওয়ার্ড মেলেনি।');
+
+          const { data, error } = await db.auth.signUp({
+            email, password,
+            options: {
+              data: {
+                account_role: role, full_name: fullName, inst_name: instName,
+                inst_name_en: (byId('regInstNameEn')?.value || '').trim(),
+                inst_name_ar: (byId('regInstNameAr')?.value || '').trim(),
+                inst_type: byId('regInstType')?.value || 'মাদ্রাসা',
+                inst_address: (byId('regInstAddress')?.value || '').trim(),
+                phone: (byId('regPhone')?.value || '').trim(), lang: currentLang
+              }
             }
+          });
+          if (error) return alert('সাইন আপ ব্যর্থ: ' + error.message);
+          if (data?.session?.user) {
+            closeAuthModal();
+            await initSession(data.session.user);
+          } else {
+            pendingSignupEmail = email;
+            byId('otpInfoText').innerText = `${email} ঠিকানায় OTP পাঠানো হয়েছে।`;
+            setHidden(byId('authCredentialsForm'), true);
+            setHidden(byId('otpVerifyBox'), false);
           }
-        });
-        if (error) return alert(error.message);
-        if (data.session) { closeAuthModal(); await initSession(data.session.user); }
-        else { pendingSignupEmail = email; otpInfoText.innerText = `${email} ঠিকানায় OTP পাঠানো হয়েছে।`; authCredentialsForm.classList.add('hidden'); otpVerifyBox.classList.remove('hidden'); }
-      } else {
-        const { data, error } = await db.auth.signInWithPassword({ email, password });
-        if (error) return alert(error.message);
-        closeAuthModal(); await initSession(data.user);
+        } else {
+          const { data, error } = await db.auth.signInWithPassword({ email, password });
+          if (error) return alert('লগইন ব্যর্থ: ' + error.message);
+          closeAuthModal();
+          await initSession(data.user);
+        }
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
     async function verifySignupOtp() {
-      const { data, error } = await db.auth.verifyOtp({ email: pendingSignupEmail, token: otpCodeInput.value.trim(), type: 'signup' });
-      if (error) return alert(error.message);
+      if (!db || !pendingSignupEmail) return;
+      const { data, error } = await db.auth.verifyOtp({ email: pendingSignupEmail, token: byId('otpCodeInput').value.trim(), type: 'signup' });
+      if (error) return alert('OTP যাচাই ব্যর্থ: ' + error.message);
       closeAuthModal();
       if (data?.session?.user) await initSession(data.session.user);
     }
     async function resendSignupOtp() {
+      if (!db || !pendingSignupEmail) return;
       const { error } = await db.auth.resend({ type: 'signup', email: pendingSignupEmail });
       if (error) return alert(error.message);
       alert('নতুন OTP পাঠানো হয়েছে।');
@@ -1228,65 +1269,75 @@
 
     async function initSession(user) {
       currentUser = user;
-      guestShowcaseBox.classList.add('hidden');
-      guestAuthActions.classList.add('hidden');
-      logoutBtn.classList.remove('hidden');
+      setHidden(byId('guestShowcaseBox'), true);
+      setHidden(byId('guestAuthActions'), true);
+      setHidden(byId('logoutBtn'), false);
 
-      const { data: owned } = await db.from('institutions').select('*').eq('owner_id', user.id).limit(1);
-      if (owned?.length) {
-        currentInst = owned[0];
-        if (!currentInst.inst_code) {
-          const { data: upd } = await db.from('institutions').update({ inst_code: generateAutoInstCode() }).eq('id', currentInst.id).select().single();
-          if (upd) currentInst = upd;
+      try {
+        const { data: owned } = await db.from('institutions').select('*').eq('owner_id', user.id).limit(1);
+        if (owned?.length) {
+          currentInst = owned[0];
+          if (!currentInst.inst_code) {
+            const { data: upd } = await db.from('institutions').update({ inst_code: generateAutoInstCode() }).eq('id', currentInst.id).select().single();
+            if (upd) currentInst = upd;
+          }
+          myRole = 'principal';
+          return await enterInstitutionApp();
         }
-        myRole = 'principal';
-        return enterInstitutionApp();
+
+        const { data: roleRow } = await db.from('institution_staff_roles').select('*').eq('user_id', user.id).limit(1).maybeSingle();
+        if (roleRow?.institution_id) {
+          const { data: instRow } = await db.from('institutions').select('*').eq('id', roleRow.institution_id).single();
+          if (instRow) { currentInst = instRow; myRole = roleRow.role_name || 'teacher'; return await enterInstitutionApp(); }
+        }
+
+        const meta = user.user_metadata || {};
+        if (meta.account_role === 'principal' || meta.inst_name) {
+          const { data: created, error } = await db.from('institutions').insert([{
+            owner_id: user.id, name: meta.inst_name || 'আমার প্রতিষ্ঠান',
+            name_en: meta.inst_name_en || null, name_ar: meta.inst_name_ar || null,
+            inst_type: meta.inst_type || 'মাদ্রাসা', address: meta.inst_address || null,
+            phone: meta.phone || null, inst_code: generateAutoInstCode(),
+            visibility_settings: DEFAULT_VISIBILITY, default_lang: meta.lang || currentLang
+          }]).select().single();
+          if (error) {
+            alert('প্রতিষ্ঠান তৈরি করা যায়নি: ' + error.message);
+          } else {
+            currentInst = created; myRole = 'principal';
+            return await enterInstitutionApp();
+          }
+        }
+      } catch (err) {
+        console.error(err);
       }
 
-      const { data: roleRow } = await db.from('institution_staff_roles').select('*').eq('user_id', user.id).limit(1).maybeSingle();
-      if (roleRow?.institution_id) {
-        const { data: instRow } = await db.from('institutions').select('*').eq('id', roleRow.institution_id).single();
-        if (instRow) { currentInst = instRow; myRole = roleRow.role_name || 'teacher'; return enterInstitutionApp(); }
-      }
-
-      const meta = user.user_metadata || {};
-      if (meta.account_role === 'principal' || meta.inst_name) {
-        const { data: created, error } = await db.from('institutions').insert([{
-          owner_id: user.id, name: meta.inst_name || 'আমার প্রতিষ্ঠান',
-          name_en: meta.inst_name_en || null, name_ar: meta.inst_name_ar || null,
-          inst_type: meta.inst_type || 'মাদ্রাসা', address: meta.inst_address || null,
-          phone: meta.phone || null, inst_code: generateAutoInstCode(),
-          visibility_settings: DEFAULT_VISIBILITY, default_lang: meta.lang || currentLang
-        }]).select().single();
-        if (error) return alert(error.message);
-        currentInst = created; myRole = 'principal';
-        return enterInstitutionApp();
-      }
-
-      generalPortalBox.classList.remove('hidden');
-      genUserWelcome.innerText = `স্বাগতম, ${meta.full_name || user.email}`;
+      setHidden(byId('generalPortalBox'), false);
+      byId('genUserWelcome').innerText = `স্বাগতম, ${user.user_metadata?.full_name || user.email}`;
       await loadMyJoinRequests();
     }
 
     async function loadMyJoinRequests() {
+      if (!db || !currentUser) return;
       const { data } = await db.from('institution_join_requests').select('*, institutions(name, inst_code)').eq('user_id', currentUser.id).order('created_at', { ascending: false }).limit(1);
       if (data?.length) {
         const r = data[0];
-        pendingReqBanner.classList.remove('hidden');
-        pendingReqText.innerText = `${r.institutions?.name || '-'} (${r.institutions?.inst_code || '-'}) • ${r.requested_role} • ${r.status}`;
+        setHidden(byId('pendingReqBanner'), false);
+        byId('pendingReqText').innerText = `${r.institutions?.name || '-'} (${r.institutions?.inst_code || '-'}) • ${r.requested_role} • ${r.status}`;
       }
     }
 
     async function searchInstitutionByCode() {
-      const code = lookupInstCode.value.trim().toUpperCase(), nameQ = lookupInstName.value.trim();
+      if (!db) return;
+      const code = byId('lookupInstCode').value.trim().toUpperCase(), nameQ = byId('lookupInstName').value.trim();
       let q = db.from('institutions').select('id, name, inst_type, address, phone, eiin_or_code, inst_code, visibility_settings');
       q = code ? q.eq('inst_code', code) : q.ilike('name', `%${nameQ}%`);
       const { data } = await q.limit(1).maybeSingle();
-      publicInstResult.classList.remove('hidden');
-      if (!data) { publicInstResult.innerHTML = '<p style="color:var(--danger);margin:0;">প্রতিষ্ঠান পাওয়া যায়নি।</p>'; return; }
+      const resBox = byId('publicInstResult');
+      setHidden(resBox, false);
+      if (!data) { resBox.innerHTML = '<p style="color:var(--danger);margin:0;">প্রতিষ্ঠান পাওয়া যায়নি।</p>'; return; }
       const vis = { ...DEFAULT_VISIBILITY, ...(data.visibility_settings || {}) };
       const publicSections = Object.entries(vis).filter(([, v]) => v).map(([k]) => `<span class="pill">${VISIBILITY_LABELS[k] || k}</span>`).join(' ');
-      publicInstResult.innerHTML = `
+      resBox.innerHTML = `
         <strong>${data.name}</strong> <span class="pill">${data.inst_code}</span>
         <div style="font-size:13px;color:var(--muted);margin:6px 0;">${data.inst_type} • ${data.address || '-'} • ${data.phone || '-'}</div>
         <div style="margin-bottom:10px;">পাবলিক সেকশন: ${publicSections || 'নেই'}</div>
@@ -1301,7 +1352,7 @@
       const { error } = await db.from('institution_join_requests').insert([{
         institution_id: instId, user_id: currentUser.id,
         applicant_name: currentUser.user_metadata?.full_name || currentUser.email,
-        applicant_email: currentUser.email, requested_role: joinRoleSelect.value, status: 'pending'
+        applicant_email: currentUser.email, requested_role: byId('joinRoleSelect').value, status: 'pending'
       }]);
       if (error) return alert(error.message);
       alert('প্রিন্সিপালের নিকট আবেদন পাঠানো হয়েছে।');
@@ -1312,9 +1363,11 @@
       syllabusMap = JSON.parse(localStorage.getItem('syllabus_' + currentInst.id) || '{}');
       attendanceMap = JSON.parse(localStorage.getItem('attendance_' + currentInst.id) || '{}');
       visibilityMap = { ...DEFAULT_VISIBILITY, ...(currentInst.visibility_settings || {}) };
-      attDate.value = new Date().toISOString().slice(0, 10);
+      byId('attDate').value = new Date().toISOString().slice(0, 10);
 
-      appBox.classList.remove('hidden'); sidebarNav.classList.remove('hidden'); drawerMenuBtn.classList.remove('hidden');
+      setHidden(byId('appBox'), false);
+      setHidden(byId('sidebarNav'), false);
+      setHidden(byId('drawerMenuBtn'), false);
       renderInstitution(); renderVisibilityToggles(); initGeoSelectors(); populateDepartments();
       initExpenseCategories(); onVoucherTypeChange(); initFeeMonths(); initPayrollMonths(); fillCertificateTemplate();
 
@@ -1337,25 +1390,25 @@
     }
 
     function renderInstitution() {
-      hdrName.innerText = currentInst.name; hdrSub.innerText = `${currentInst.inst_type} • ${currentInst.address || ''}`;
-      ovName.innerText = currentInst.name; ovMeta.innerText = `${currentInst.phone || '-'} | EIIN: ${currentInst.eiin_or_code || '-'}`;
-      ovTypeBadge.innerText = currentInst.inst_type; ovInstCodeBadge.innerText = `কোড: ${currentInst.inst_code || '-'}`;
-      roleInstCodeText.innerText = currentInst.inst_code || '-';
+      byId('hdrName').innerText = currentInst.name; byId('hdrSub').innerText = `${currentInst.inst_type} • ${currentInst.address || ''}`;
+      byId('ovName').innerText = currentInst.name; byId('ovMeta').innerText = `${currentInst.phone || '-'} | EIIN: ${currentInst.eiin_or_code || '-'}`;
+      byId('ovTypeBadge').innerText = currentInst.inst_type; byId('ovInstCodeBadge').innerText = `কোড: ${currentInst.inst_code || '-'}`;
+      byId('roleInstCodeText').innerText = currentInst.inst_code || '-';
       setImg('hdrLogo', currentInst.logo_url); setImg('coverPreviewBanner', currentInst.cover_url);
 
-      setName.value = currentInst.name || ''; setNameEn.value = currentInst.name_en || ''; setNameAr.value = currentInst.name_ar || '';
-      setType.value = currentInst.inst_type || 'মাদ্রাসা'; setPhone.value = currentInst.phone || ''; setEiin.value = currentInst.eiin_or_code || '';
-      setPrefix.value = currentInst.student_id_prefix || 'STD';
-      setAddress.value = currentInst.address || ''; setAddressEn.value = currentInst.address_en || ''; setAddressAr.value = currentInst.address_ar || '';
+      byId('setName').value = currentInst.name || ''; byId('setNameEn').value = currentInst.name_en || ''; byId('setNameAr').value = currentInst.name_ar || '';
+      byId('setType').value = currentInst.inst_type || 'মাদ্রাসা'; byId('setPhone').value = currentInst.phone || ''; byId('setEiin').value = currentInst.eiin_or_code || '';
+      byId('setPrefix').value = currentInst.student_id_prefix || 'STD';
+      byId('setAddress').value = currentInst.address || ''; byId('setAddressEn').value = currentInst.address_en || ''; byId('setAddressAr').value = currentInst.address_ar || '';
       syncQpInstName();
 
       const isPrincipal = myRole === 'principal';
-      document.querySelector('[data-tab="settings"]').classList.toggle('hidden', !isPrincipal);
-      document.querySelector('[data-tab="roles"]').classList.toggle('hidden', !isPrincipal);
+      setHidden(document.querySelector('[data-tab="settings"]'), !isPrincipal);
+      setHidden(document.querySelector('[data-tab="roles"]'), !isPrincipal);
     }
 
     function renderVisibilityToggles() {
-      visibilityTogglesGrid.innerHTML = Object.keys(DEFAULT_VISIBILITY).map(key => `
+      byId('visibilityTogglesGrid').innerHTML = Object.keys(DEFAULT_VISIBILITY).map(key => `
         <label class="item-chip">
           <input type="checkbox" data-vis-key="${key}" ${visibilityMap[key] ? 'checked' : ''} />
           <span>${VISIBILITY_LABELS[key]} (পাবলিক)</span>
@@ -1371,49 +1424,49 @@
       alert('পাবলিক/প্রাইভেট সেটিংস সংরক্ষিত হয়েছে।');
     }
 
-    function setImg(id, url) { const el = document.getElementById(id); if (url) { el.src = url; el.classList.remove('hidden'); } else el.classList.add('hidden'); }
-    function initGeoSelectors() { const divs = Object.keys(BD_GEO); ['pres', 'perm'].forEach(p => { document.getElementById(p + 'Div').innerHTML = divs.map(d => `<option>${d}</option>`).join(''); fillDistricts(p); }); }
-    function fillDistricts(p) { const d = document.getElementById(p + 'Div').value; document.getElementById(p + 'Dist').innerHTML = Object.keys(BD_GEO[d] || {}).map(x => `<option>${x}</option>`).join(''); fillUpazilas(p); }
-    function fillUpazilas(p) { const d = document.getElementById(p + 'Div').value, dist = document.getElementById(p + 'Dist').value; document.getElementById(p + 'Upa').innerHTML = (BD_GEO[d]?.[dist] || []).map(u => `<option>${u}</option>`).join(''); }
-    function copyAddress() { if (!sameAddrChk.checked) return; permDiv.value = presDiv.value; fillDistricts('perm'); permDist.value = presDist.value; fillUpazilas('perm'); permUpa.value = presUpa.value; permDetail.value = presDetail.value; }
+    function setImg(id, url) { const el = byId(id); if (!el) return; if (url) { el.src = url; setHidden(el, false); } else setHidden(el, true); }
+    function initGeoSelectors() { const divs = Object.keys(BD_GEO); ['pres', 'perm'].forEach(p => { byId(p + 'Div').innerHTML = divs.map(d => `<option>${d}</option>`).join(''); fillDistricts(p); }); }
+    function fillDistricts(p) { const d = byId(p + 'Div').value; byId(p + 'Dist').innerHTML = Object.keys(BD_GEO[d] || {}).map(x => `<option>${x}</option>`).join(''); fillUpazilas(p); }
+    function fillUpazilas(p) { const d = byId(p + 'Div').value, dist = byId(p + 'Dist').value; byId(p + 'Upa').innerHTML = (BD_GEO[d]?.[dist] || []).map(u => `<option>${u}</option>`).join(''); }
+    function copyAddress() { if (!byId('sameAddrChk').checked) return; byId('permDiv').value = byId('presDiv').value; fillDistricts('perm'); byId('permDist').value = byId('presDist').value; fillUpazilas('perm'); byId('permUpa').value = byId('presUpa').value; byId('permDetail').value = byId('presDetail').value; }
 
     function populateDepartments() {
       const depts = Object.keys(DEPT_CONFIG[currentInst?.inst_type] || DEPT_CONFIG['মাদ্রাসা']);
-      stuDept.innerHTML = depts.map(d => `<option>${d}</option>`).join(''); sylDept.innerHTML = depts.map(d => `<option>${d}</option>`).join('');
+      byId('stuDept').innerHTML = depts.map(d => `<option>${d}</option>`).join(''); byId('sylDept').innerHTML = depts.map(d => `<option>${d}</option>`).join('');
       populateClasses('stu'); populateClasses('syl'); populateClassFilter();
     }
     function populateClasses(prefix) {
-      const cls = DEPT_CONFIG[currentInst?.inst_type]?.[document.getElementById(prefix + 'Dept').value] || [];
-      document.getElementById(prefix + 'Class').innerHTML = cls.map(c => `<option>${c}</option>`).join('');
+      const cls = DEPT_CONFIG[currentInst?.inst_type]?.[byId(prefix + 'Dept').value] || [];
+      byId(prefix + 'Class').innerHTML = cls.map(c => `<option>${c}</option>`).join('');
       if (prefix === 'syl') renderSyllabusList();
     }
     function populateClassFilter() {
       const all = [];
       Object.entries(DEPT_CONFIG[currentInst?.inst_type] || {}).forEach(([dept, arr]) => arr.forEach(c => all.push(`${dept} — ${c}`)));
-      exClassFilter.innerHTML = all.map(c => `<option>${c}</option>`).join('');
-      certClassSelect.innerHTML = all.map(c => `<option>${c}</option>`).join('');
+      byId('exClassFilter').innerHTML = all.map(c => `<option>${c}</option>`).join('');
+      byId('certClassSelect').innerHTML = all.map(c => `<option>${c}</option>`).join('');
       populateExamStudentsAndBooks();
     }
 
     function addSyllabusBook() {
-      const key = `${sylDept.value} — ${sylClass.value}`, book = sylBookName.value.trim();
+      const key = `${byId('sylDept').value} — ${byId('sylClass').value}`, book = byId('sylBookName').value.trim();
       if (!book) return;
       syllabusMap[key] = syllabusMap[key] || [];
       if (!syllabusMap[key].includes(book)) syllabusMap[key].push(book);
       localStorage.setItem('syllabus_' + currentInst.id, JSON.stringify(syllabusMap));
-      sylBookName.value = ''; renderSyllabusList(); populateExamStudentsAndBooks();
+      byId('sylBookName').value = ''; renderSyllabusList(); populateExamStudentsAndBooks();
     }
     function renderSyllabusList() {
-      const books = syllabusMap[`${sylDept.value} — ${sylClass.value}`] || [];
-      syllabusBooksBox.innerHTML = books.map(b => `<span class="pill" style="margin-right:6px;">${b}</span>`).join('') || '<span style="color:var(--muted);">কিতাব নেই</span>';
+      const books = syllabusMap[`${byId('sylDept').value} — ${byId('sylClass').value}`] || [];
+      byId('syllabusBooksBox').innerHTML = books.map(b => `<span class="pill" style="margin-right:6px;">${b}</span>`).join('') || '<span style="color:var(--muted);">কিতাব নেই</span>';
     }
     function populateExamStudentsAndBooks() {
-      const key = exClassFilter.value;
+      const key = byId('exClassFilter').value;
       const list = studentsArr.filter(s => `${s.department} — ${s.class_or_designation}` === key);
       const target = list.length ? list : studentsArr;
-      exStudentId.innerHTML = target.map(s => `<option value="${s.id}">${s.name} (${s.member_code})</option>`).join('');
+      byId('exStudentId').innerHTML = target.map(s => `<option value="${s.id}">${s.name} (${s.member_code})</option>`).join('');
       const books = syllabusMap[key] || ['সাধারণ বিষয়'];
-      exBookSelect.innerHTML = books.map(b => `<option>${b}</option>`).join('');
+      byId('exBookSelect').innerHTML = books.map(b => `<option>${b}</option>`).join('');
     }
 
     async function uploadFileToBucket(bucket, folder, file, tag) {
@@ -1426,43 +1479,43 @@
     }
 
     async function addOrUpdateStudent() {
-      const name = stuName.value.trim(), guardianName = stuGuardianName.value.trim(), phone = stuPhone.value.trim();
+      const name = byId('stuName').value.trim(), guardianName = byId('stuGuardianName').value.trim(), phone = byId('stuPhone').value.trim();
       if (!name || !guardianName || !phone) return alert('নাম, অভিভাবক ও মোবাইল দিন');
       const payload = {
-        name, guardian_name: guardianName, guardian_phone: phone, blood_group: stuBloodGroup.value || null,
-        department: stuDept.value, class_or_designation: stuClass.value, residence_type: stuResidence.value,
-        previous_institution: stuPrevInst.value.trim() || null, previous_class: stuPrevClass.value.trim() || null,
-        present_address: { division: presDiv.value, district: presDist.value, upazila: presUpa.value, detail: presDetail.value.trim() },
-        permanent_address: { division: permDiv.value, district: permDist.value, upazila: permUpa.value, detail: permDetail.value.trim() }
+        name, guardian_name: guardianName, guardian_phone: phone, blood_group: byId('stuBloodGroup').value || null,
+        department: byId('stuDept').value, class_or_designation: byId('stuClass').value, residence_type: byId('stuResidence').value,
+        previous_institution: byId('stuPrevInst').value.trim() || null, previous_class: byId('stuPrevClass').value.trim() || null,
+        present_address: { division: byId('presDiv').value, district: byId('presDist').value, upazila: byId('presUpa').value, detail: byId('presDetail').value.trim() },
+        permanent_address: { division: byId('permDiv').value, district: byId('permDist').value, upazila: byId('permUpa').value, detail: byId('permDetail').value.trim() }
       };
       if (editingStudentId) {
-        if (stuPhoto.files[0]) payload.photo_url = await uploadFileToBucket('member-photos', 'students', stuPhoto.files[0], membersCache[editingStudentId].member_code);
+        if (byId('stuPhoto').files[0]) payload.photo_url = await uploadFileToBucket('member-photos', 'students', byId('stuPhoto').files[0], membersCache[editingStudentId].member_code);
         await db.from('students_staff').update(payload).eq('id', editingStudentId);
-        editingStudentId = null; stuSubmitBtn.innerText = 'ইউনিক আইডিসহ ভর্তি করুন'; stuCancelEditBtn.classList.add('hidden');
+        resetStudentForm();
       } else {
         const { data: code } = await db.rpc('generate_unique_student_code', { p_inst_id: currentInst.id });
-        const photoUrl = await uploadFileToBucket('member-photos', 'students', stuPhoto.files[0], code);
-        await db.from('students_staff').insert([{ ...payload, institution_id: currentInst.id, role: 'শিক্ষার্থী', member_code: code, photo_url: photoUrl }]);
+        const photoUrl = await uploadFileToBucket('member-photos', 'students', byId('stuPhoto').files[0], code || Date.now());
+        await db.from('students_staff').insert([{ ...payload, institution_id: currentInst.id, role: 'শিক্ষার্থী', member_code: code || `STD-${Date.now().toString().slice(-6)}`, photo_url: photoUrl }]);
       }
       await loadMembers('শিক্ষার্থী'); renderAttendanceSheet(); alert('সংরক্ষিত হয়েছে');
     }
 
     function startEditStudent(id) {
       const s = membersCache[id]; editingStudentId = id;
-      stuName.value = s.name || ''; stuGuardianName.value = s.guardian_name || ''; stuPhone.value = s.guardian_phone || '';
-      stuBloodGroup.value = s.blood_group || ''; stuResidence.value = s.residence_type || 'অনাবাসিক';
-      stuSubmitBtn.innerText = 'আপডেট সংরক্ষণ করুন'; stuCancelEditBtn.classList.remove('hidden'); switchTab('students');
+      byId('stuName').value = s.name || ''; byId('stuGuardianName').value = s.guardian_name || ''; byId('stuPhone').value = s.guardian_phone || '';
+      byId('stuBloodGroup').value = s.blood_group || ''; byId('stuResidence').value = s.residence_type || 'অনাবাসিক';
+      byId('stuSubmitBtn').innerText = 'আপডেট সংরক্ষণ করুন'; setHidden(byId('stuCancelEditBtn'), false); switchTab('students');
     }
-    function resetStudentForm() { editingStudentId = null; stuSubmitBtn.innerText = 'ইউনিক আইডিসহ ভর্তি করুন'; stuCancelEditBtn.classList.add('hidden'); }
+    function resetStudentForm() { editingStudentId = null; byId('stuSubmitBtn').innerText = 'ইউনিক আইডিসহ ভর্তি করুন'; setHidden(byId('stuCancelEditBtn'), true); }
 
     async function addOrUpdateMember(role) {
       const isT = role === 'শিক্ষক', editId = isT ? editingTeacherId : editingStaffId;
-      const name = document.getElementById(isT ? 'tchName' : 'stfName').value.trim();
-      const desig = document.getElementById(isT ? 'tchDesignation' : 'stfDesignation').value;
-      const dept = document.getElementById(isT ? 'tchDept' : 'stfDept').value.trim();
-      const res = document.getElementById(isT ? 'tchResidence' : 'stfResidence').value;
-      const phone = document.getElementById(isT ? 'tchPhone' : 'stfPhone').value.trim();
-      const file = document.getElementById(isT ? 'tchPhoto' : 'stfPhoto').files[0];
+      const name = byId(isT ? 'tchName' : 'stfName').value.trim();
+      const desig = byId(isT ? 'tchDesignation' : 'stfDesignation').value;
+      const dept = byId(isT ? 'tchDept' : 'stfDept').value.trim();
+      const res = byId(isT ? 'tchResidence' : 'stfResidence').value;
+      const phone = byId(isT ? 'tchPhone' : 'stfPhone').value.trim();
+      const file = byId(isT ? 'tchPhoto' : 'stfPhoto').files[0];
       if (!name || !phone) return alert('নাম ও মোবাইল দিন');
       const photoUrl = await uploadFileToBucket('member-photos', isT ? 'teachers' : 'staff', file, Date.now());
       const payload = { name, designation: desig, department: dept || null, class_or_designation: desig, residence_type: res, guardian_phone: phone, ...(photoUrl ? { photo_url: photoUrl } : {}) };
@@ -1473,15 +1526,15 @@
     function startEditMember(id, role) {
       const m = membersCache[id], isT = role === 'শিক্ষক';
       if (isT) editingTeacherId = id; else editingStaffId = id;
-      document.getElementById(isT ? 'tchName' : 'stfName').value = m.name || '';
-      document.getElementById(isT ? 'tchPhone' : 'stfPhone').value = m.guardian_phone || '';
-      document.getElementById(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn').classList.remove('hidden');
+      byId(isT ? 'tchName' : 'stfName').value = m.name || '';
+      byId(isT ? 'tchPhone' : 'stfPhone').value = m.guardian_phone || '';
+      setHidden(byId(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn'), false);
       switchTab(isT ? 'teachers' : 'staff');
     }
     function resetMemberForm(role) {
       const isT = role === 'শিক্ষক';
       if (isT) editingTeacherId = null; else editingStaffId = null;
-      document.getElementById(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn').classList.add('hidden');
+      setHidden(byId(isT ? 'tchCancelEditBtn' : 'stfCancelEditBtn'), true);
     }
 
     async function loadMembers(role) {
@@ -1489,13 +1542,13 @@
       const list = data || [];
       list.forEach(m => membersCache[m.id] = m);
       if (role === 'শিক্ষার্থী') {
-        studentsArr = list; kpiStudents.innerText = list.length;
+        studentsArr = list; byId('kpiStudents').innerText = list.length;
         const opts = list.map(s => `<option value="${s.id}">${s.name} (${s.member_code})</option>`).join('');
-        vStudentId.innerHTML = '<option value="">শিক্ষার্থী (ঐচ্ছিক)</option>' + opts;
-        smsStudentId.innerHTML = '<option value="">সব অভিভাবক</option>' + opts;
-        certStudentSelect.innerHTML = '<option value="">শিক্ষার্থী নির্বাচন (ঐচ্ছিক)</option>' + opts;
+        byId('vStudentId').innerHTML = '<option value="">শিক্ষার্থী (ঐচ্ছিক)</option>' + opts;
+        byId('smsStudentId').innerHTML = '<option value="">সব অভিভাবক</option>' + opts;
+        byId('certStudentSelect').innerHTML = '<option value="">শিক্ষার্থী নির্বাচন (ঐচ্ছিক)</option>' + opts;
         populateExamStudentsAndBooks();
-        studentList.innerHTML = list.map(m => `
+        byId('studentList').innerHTML = list.map(m => `
           <div class="list-row clickable-member" onclick="openMemberDetail('${m.id}', 'students')">
             <div class="row">${m.photo_url ? `<img src="${m.photo_url}" class="thumb" />` : '<div class="thumb"></div>'}
               <div><strong style="color:var(--primary);text-decoration:underline;">${m.name}</strong> <span class="pill">${m.member_code}</span>
@@ -1506,7 +1559,7 @@
         `).join('') || '<p style="color:var(--muted);">কোনো শিক্ষার্থী নেই</p>';
       } else {
         if (role === 'শিক্ষক') teachersArr = list; else staffArr = list;
-        const target = role === 'শিক্ষক' ? teacherList : staffList;
+        const target = role === 'শিক্ষক' ? byId('teacherList') : byId('staffList');
         const tabKey = role === 'শিক্ষক' ? 'teachers' : 'staff';
         target.innerHTML = list.map(m => `
           <div class="list-row clickable-member" onclick="openMemberDetail('${m.id}', '${tabKey}')">
@@ -1517,31 +1570,31 @@
             </div><span>বিস্তারিত →</span>
           </div>
         `).join('') || '<p style="color:var(--muted);">কোনো তথ্য নেই</p>';
-        kpiStaff.innerText = teachersArr.length + staffArr.length;
+        byId('kpiStaff').innerText = teachersArr.length + staffArr.length;
         refreshPayrollMemberSelect();
       }
     }
 
     function initPayrollMonths() {
       const yr = new Date().getFullYear();
-      payMonthSelect.innerHTML = MONTHS_BN.map(m => `<option value="${m} ${yr}">${m} ${yr}</option>`).join('');
-      payMonthSelect.selectedIndex = new Date().getMonth();
+      byId('payMonthSelect').innerHTML = MONTHS_BN.map(m => `<option value="${m} ${yr}">${m} ${yr}</option>`).join('');
+      byId('payMonthSelect').selectedIndex = new Date().getMonth();
     }
     function refreshPayrollMemberSelect() {
       const all = [...teachersArr, ...staffArr];
-      payMemberSelect.innerHTML = all.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join('');
+      byId('payMemberSelect').innerHTML = all.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join('');
       renderMemberPayrollOverview();
     }
     async function saveStaffSalaryRecord() {
-      const memberId = payMemberSelect.value, base = Number(payBaseSalary.value || 0), paid = Number(payPaidAmount.value || 0);
+      const memberId = byId('payMemberSelect').value, base = Number(byId('payBaseSalary').value || 0), paid = Number(byId('payPaidAmount').value || 0);
       if (!memberId || !base) return alert('কর্মী ও নির্ধারিত বেতন দিন');
       const due = Math.max(0, base - paid);
       const { error } = await db.from('staff_salary_records').insert([{
-        institution_id: currentInst.id, member_id: memberId, salary_month: payMonthSelect.value,
-        base_salary: base, paid_amount: paid, due_amount: due, leave_days: Number(payLeaveDays.value || 0), note: payNote.value.trim() || null
+        institution_id: currentInst.id, member_id: memberId, salary_month: byId('payMonthSelect').value,
+        base_salary: base, paid_amount: paid, due_amount: due, leave_days: Number(byId('payLeaveDays').value || 0), note: byId('payNote').value.trim() || null
       }]);
       if (error) return alert(error.message);
-      payBaseSalary.value = payPaidAmount.value = payNote.value = '';
+      byId('payBaseSalary').value = byId('payPaidAmount').value = byId('payNote').value = '';
       await loadSalaryRecords();
     }
     async function loadSalaryRecords() {
@@ -1559,18 +1612,18 @@
       return { present, absent, leave };
     }
     function renderMemberPayrollOverview() {
-      const mid = payMemberSelect.value;
+      const mid = byId('payMemberSelect').value;
       const recs = salaryRecords.filter(r => r.member_id === mid);
       const totalDue = recs.reduce((s, r) => s + Number(r.due_amount || 0), 0);
       const totalLeave = recs.reduce((s, r) => s + Number(r.leave_days || 0), 0);
       const att = getMemberAttendanceStats(mid);
-      payMemberSummary.innerHTML = `<div class="grid-4">
+      byId('payMemberSummary').innerHTML = `<div class="grid-4">
         <div class="kpi"><small>মোট বকেয়া বেতন</small><strong style="color:var(--danger);">${totalDue} ৳</strong></div>
         <div class="kpi"><small>মাসিক ছুটি (রেকর্ড)</small><strong>${totalLeave} দিন</strong></div>
         <div class="kpi"><small>হাজিরা (উপস্থিত)</small><strong>${att.present} দিন</strong></div>
         <div class="kpi"><small>অনুপস্থিত / ছুটি</small><strong>${att.absent} / ${att.leave}</strong></div>
       </div>`;
-      salaryHistoryList.innerHTML = recs.map(r => `
+      byId('salaryHistoryList').innerHTML = recs.map(r => `
         <div class="list-row">
           <div><strong>${r.salary_month}</strong> • নির্ধারিত: ${r.base_salary} ৳ • পরিশোধ: ${r.paid_amount} ৳ • <span class="pill danger">বকেয়া: ${r.due_amount} ৳</span> • ছুটি: ${r.leave_days} দিন</div>
         </div>
@@ -1590,7 +1643,7 @@
       const m = membersCache[id]; if (!m) return;
       lastMemberTab = sourceTab || 'students';
       const isStu = m.role === 'শিক্ষার্থী', pres = m.present_address || {};
-      mdActionBtns.innerHTML = `
+      byId('mdActionBtns').innerHTML = `
         <button class="outline sm" onclick="${isStu ? `startEditStudent('${m.id}')` : `startEditMember('${m.id}', '${m.role}')`}">✏️ এডিট</button>
         ${isStu ? `<button class="outline sm" onclick="openAdmissionForm('${m.id}')">ভর্তি ফরম</button>` : ''}
         <button class="outline sm" onclick="openIdCard('${m.id}')">আইডি কার্ড</button>
@@ -1609,19 +1662,19 @@
         const att = getMemberAttendanceStats(m.id);
         extra = `<div class="section-box"><strong>💵 বেতন, বকেয়া, হাজিরা ও ছুটি</strong><div style="margin-top:6px;">বকেয়া: ${due} ৳ | ছুটি: ${lv} দিন | হাজিরা: ${att.present} দিন</div></div>`;
       }
-      memberDetailContent.innerHTML = `<div class="section-box"><h3>${m.name} <span class="pill">${m.member_code}</span></h3><p>মোবাইল: ${m.guardian_phone || '-'} • বিভাগ: ${m.department || '-'} • ঠিকানা: ${[pres.detail, pres.district].filter(Boolean).join(', ') || '-'}</p></div>${extra}`;
-      document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.add('hidden'));
-      document.getElementById('panel-member-detail').classList.remove('hidden');
+      byId('memberDetailContent').innerHTML = `<div class="section-box"><h3>${m.name} <span class="pill">${m.member_code}</span></h3><p>মোবাইল: ${m.guardian_phone || '-'} • বিভাগ: ${m.department || '-'} • ঠিকানা: ${[pres.detail, pres.district].filter(Boolean).join(', ') || '-'}</p></div>${extra}`;
+      document.querySelectorAll('[id^="panel-"]').forEach(p => setHidden(p, true));
+      setHidden(byId('panel-member-detail'), false);
     }
     function backFromMemberDetail() { switchTab(lastMemberTab); }
 
     function renderAttendanceSheet() {
-      const date = attDate.value || new Date().toISOString().slice(0, 10), rec = attendanceMap[date] || {};
+      const date = byId('attDate').value || new Date().toISOString().slice(0, 10), rec = attendanceMap[date] || {};
       const all = [...studentsArr, ...teachersArr, ...staffArr];
-      attendanceSheet.innerHTML = all.map(s => `<div class="list-row"><div><strong>${s.name}</strong> <span class="pill">${s.role}</span></div><select data-att-id="${s.id}"><option value="present" ${rec[s.id] === 'present' ? 'selected' : ''}>উপস্থিত</option><option value="absent" ${rec[s.id] === 'absent' ? 'selected' : ''}>অনুপস্থিত</option><option value="leave" ${rec[s.id] === 'leave' ? 'selected' : ''}>ছুটি</option></select></div>`).join('') || '<p>তথ্য নেই</p>';
+      byId('attendanceSheet').innerHTML = all.map(s => `<div class="list-row"><div><strong>${s.name}</strong> <span class="pill">${s.role}</span></div><select data-att-id="${s.id}"><option value="present" ${rec[s.id] === 'present' ? 'selected' : ''}>উপস্থিত</option><option value="absent" ${rec[s.id] === 'absent' ? 'selected' : ''}>অনুপস্থিত</option><option value="leave" ${rec[s.id] === 'leave' ? 'selected' : ''}>ছুটি</option></select></div>`).join('') || '<p>তথ্য নেই</p>';
     }
     function saveAttendance() {
-      const date = attDate.value || new Date().toISOString().slice(0, 10), rec = {};
+      const date = byId('attDate').value || new Date().toISOString().slice(0, 10), rec = {};
       document.querySelectorAll('[data-att-id]').forEach(sel => { rec[sel.dataset.attId] = sel.value; });
       attendanceMap[date] = rec; localStorage.setItem('attendance_' + currentInst.id, JSON.stringify(attendanceMap));
       alert('হাজিরা সংরক্ষিত হয়েছে');
@@ -1635,56 +1688,56 @@
     }
     async function loadExpelled() {
       const { data } = await db.from('students_staff').select('*').eq('institution_id', currentInst.id).eq('is_expelled', true);
-      expelledList.innerHTML = (data || []).map(m => `<div class="list-row"><strong>${m.name}</strong><span>${m.expelled_reason || '-'}</span></div>`).join('') || '<p>কেউ নেই</p>';
+      byId('expelledList').innerHTML = (data || []).map(m => `<div class="list-row"><strong>${m.name}</strong><span>${m.expelled_reason || '-'}</span></div>`).join('') || '<p>কেউ নেই</p>';
     }
 
-    function initExpenseCategories() { vCategory.innerHTML = Object.keys(MARKET_ITEMS).map(c => `<option>${c}</option>`).join(''); renderCategoryItems(); }
-    function initFeeMonths() { const yr = new Date().getFullYear(); vFeeMonth.innerHTML = MONTHS_BN.map(m => `<option>${m} ${yr}</option>`).join(''); vFeeMonth.selectedIndex = new Date().getMonth(); }
-    function onVoucherTypeChange() { const isInc = vType.value === 'income'; vFund.innerHTML = (isInc ? INCOME_FUNDS : EXPENSE_FUNDS).map(f => `<option>${f}</option>`).join(''); expensePicker.classList.toggle('hidden', isInc); updateStudentFeeContext(); }
+    function initExpenseCategories() { byId('vCategory').innerHTML = Object.keys(MARKET_ITEMS).map(c => `<option>${c}</option>`).join(''); renderCategoryItems(); }
+    function initFeeMonths() { const yr = new Date().getFullYear(); byId('vFeeMonth').innerHTML = MONTHS_BN.map(m => `<option>${m} ${yr}</option>`).join(''); byId('vFeeMonth').selectedIndex = new Date().getMonth(); }
+    function onVoucherTypeChange() { const isInc = byId('vType').value === 'income'; byId('vFund').innerHTML = (isInc ? INCOME_FUNDS : EXPENSE_FUNDS).map(f => `<option>${f}</option>`).join(''); setHidden(byId('expensePicker'), isInc); updateStudentFeeContext(); }
     function updateStudentFeeContext() {
-      const show = vType.value === 'income' && vFund.value.includes('বেতন');
-      studentFeeBox.classList.toggle('hidden', !show);
-      if (!show || !vStudentId.value) return;
-      const s = getStudentFeeSummary(vStudentId.value);
-      vStudentDueInfo.innerHTML = s.dueMonths.length ? `<span class="pill danger">বকেয়া: ${s.dueMonths.join(', ')}</span>` : '<span class="pill">বকেয়া নেই</span>';
+      const show = byId('vType').value === 'income' && byId('vFund').value.includes('বেতন');
+      setHidden(byId('studentFeeBox'), !show);
+      if (!show || !byId('vStudentId').value) return;
+      const s = getStudentFeeSummary(byId('vStudentId').value);
+      byId('vStudentDueInfo').innerHTML = s.dueMonths.length ? `<span class="pill danger">বকেয়া: ${s.dueMonths.join(', ')}</span>` : '<span class="pill">বকেয়া নেই</span>';
     }
-    function renderCategoryItems() { vItemChips.innerHTML = (MARKET_ITEMS[vCategory.value] || []).map(it => `<label class="item-chip"><input type="checkbox" value="${it}" class="v-item-chk" /> ${it}</label>`).join(''); }
+    function renderCategoryItems() { byId('vItemChips').innerHTML = (MARKET_ITEMS[byId('vCategory').value] || []).map(it => `<label class="item-chip"><input type="checkbox" value="${it}" class="v-item-chk" /> ${it}</label>`).join(''); }
 
     async function createVoucher() {
-      const amount = parseFloat(vAmount.value); if (!amount) return alert('পরিমাণ দিন');
+      const amount = parseFloat(byId('vAmount').value); if (!amount) return alert('পরিমাণ দিন');
       const vNo = 'VCH-' + Date.now().toString().slice(-6);
       const items = [...document.querySelectorAll('.v-item-chk:checked')].map(c => c.value);
-      const isFee = vType.value === 'income' && vFund.value.includes('বেতন');
+      const isFee = byId('vType').value === 'income' && byId('vFund').value.includes('বেতন');
       const { data, error } = await db.from('accounts_vouchers').insert([{
-        institution_id: currentInst.id, voucher_type: vType.value, fund_name: vFund.value, fee_month: isFee ? vFeeMonth.value : null,
-        category: vType.value === 'expense' ? vCategory.value : null, items, member_id: vStudentId.value || null,
-        amount, voucher_no: vNo, lang: currentLang, include_signature: vSig.checked, note: vNote.value.trim() || null
+        institution_id: currentInst.id, voucher_type: byId('vType').value, fund_name: byId('vFund').value, fee_month: isFee ? byId('vFeeMonth').value : null,
+        category: byId('vType').value === 'expense' ? byId('vCategory').value : null, items, member_id: byId('vStudentId').value || null,
+        amount, voucher_no: vNo, lang: currentLang, include_signature: byId('vSig').checked, note: byId('vNote').value.trim() || null
       }]).select().single();
       if (error) return alert(error.message);
-      vAmount.value = vNote.value = ''; await loadVouchers(); openVoucherPrint(data.id);
+      byId('vAmount').value = byId('vNote').value = ''; await loadVouchers(); openVoucherPrint(data.id);
     }
     async function loadVouchers() {
       const { data } = await db.from('accounts_vouchers').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false });
       vouchersList = data || []; let inc = 0, exp = 0;
       vouchersList.forEach(v => { vouchersCache[v.id] = v; if (v.voucher_type === 'income') inc += Number(v.amount); else exp += Number(v.amount); });
-      kpiIncome.innerText = inc.toFixed(0); kpiExpense.innerText = exp.toFixed(0); renderFinanceChart(vouchersList);
-      voucherList.innerHTML = vouchersList.map(v => `<div class="list-row"><div><strong>${v.voucher_no}</strong> • ${v.fund_name} ${v.fee_month ? `<span class="pill warn">${v.fee_month}</span>` : ''} • ${v.amount} ৳</div><button class="outline sm" onclick="openVoucherPrint('${v.id}')">প্রিন্ট</button></div>`).join('') || '<p>ভাউচার নেই</p>';
+      byId('kpiIncome').innerText = inc.toFixed(0); byId('kpiExpense').innerText = exp.toFixed(0); renderFinanceChart(vouchersList);
+      byId('voucherList').innerHTML = vouchersList.map(v => `<div class="list-row"><div><strong>${v.voucher_no}</strong> • ${v.fund_name} ${v.fee_month ? `<span class="pill warn">${v.fee_month}</span>` : ''} • ${v.amount} ৳</div><button class="outline sm" onclick="openVoucherPrint('${v.id}')">প্রিন্ট</button></div>`).join('') || '<p>ভাউচার নেই</p>';
     }
 
     const calcLetterGrade = (avg) => avg >= 80 ? 'A+' : avg >= 70 ? 'A' : avg >= 60 ? 'A-' : avg >= 50 ? 'B' : avg >= 40 ? 'C' : avg >= 33 ? 'D' : 'F';
     async function saveExamResult() {
-      const marks = parseFloat(exMarks.value); if (!exStudentId.value || isNaN(marks)) return alert('নম্বর দিন');
-      await db.from('exam_results').insert([{ institution_id: currentInst.id, member_id: exStudentId.value, student_id: exStudentId.value, exam_type: exType.value, subject: exBookSelect.value, marks }]);
-      exMarks.value = ''; await loadExams();
+      const marks = parseFloat(byId('exMarks').value); if (!byId('exStudentId').value || isNaN(marks)) return alert('নম্বর দিন');
+      await db.from('exam_results').insert([{ institution_id: currentInst.id, member_id: byId('exStudentId').value, student_id: byId('exStudentId').value, exam_type: byId('exType').value, subject: byId('exBookSelect').value, marks }]);
+      byId('exMarks').value = ''; await loadExams();
     }
     async function loadExams() {
       const { data } = await db.from('exam_results').select('*').eq('institution_id', currentInst.id).order('created_at', { ascending: false });
       examRows = data || [];
-      examList.innerHTML = examRows.map(r => `<div class="list-row"><strong>${membersCache[r.student_id || r.member_id]?.name || '-'}</strong> • ${r.subject}: ${r.marks} (${calcLetterGrade(Number(r.marks))})</div>`).join('') || '<p>ফলাফল নেই</p>';
+      byId('examList').innerHTML = examRows.map(r => `<div class="list-row"><strong>${membersCache[r.student_id || r.member_id]?.name || '-'}</strong> • ${r.subject}: ${r.marks} (${calcLetterGrade(Number(r.marks))})</div>`).join('') || '<p>ফলাফল নেই</p>';
     }
 
     function openClassMarksheetPrint() {
-      const key = exClassFilter.value, examName = exType.value, books = syllabusMap[key] || [...new Set(examRows.map(r => r.subject))];
+      const key = byId('exClassFilter').value, examName = byId('exType').value, books = syllabusMap[key] || [...new Set(examRows.map(r => r.subject))];
       const stuList = studentsArr.filter(s => `${s.department} — ${s.class_or_designation}` === key);
       const list = stuList.length ? stuList : studentsArr;
       const rows = list.map((s, i) => {
@@ -1693,18 +1746,14 @@
         const avg = cnt ? (tot / cnt) : 0;
         return `<tr><td>${i + 1}</td><td>${s.name}</td>${cells}<td><strong>${tot}</strong></td><td><strong>${avg.toFixed(2)}</strong></td><td><strong>${cnt ? calcLetterGrade(avg) : '-'}</strong></td></tr>`;
       }).join('');
-      printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(`মার্কশিট — ${key} (${examName})`)}<table><thead><tr><th>ক্র.</th><th>নাম</th>${books.map(b => `<th>${b}</th>`).join('')}<th>মোট</th><th>গড়</th><th>গ্রেড</th></tr></thead><tbody>${rows}</tbody></table>${sigHtml()}</div>`;
-      printModal.classList.remove('hidden');
+      byId('printBody').innerHTML = `<div class="doc-sheet">${docHeaderHtml(`মার্কশিট — ${key} (${examName})`)}<table><thead><tr><th>ক্র.</th><th>নাম</th>${books.map(b => `<th>${b}</th>`).join('')}<th>মোট</th><th>গড়</th><th>গ্রেড</th></tr></thead><tbody>${rows}</tbody></table>${sigHtml()}</div>`;
+      setHidden(byId('printModal'), false);
     }
 
-    /* A4 Portrait Question Paper (No Website Theme Color, Classic White Exam Header & Larger Institution Name) */
-    function syncQpInstName() {
-      if (!currentInst) return;
-      qpInstDisplay.value = getInstNameByLang(qpLang.value);
-    }
+    function syncQpInstName() { if (currentInst) byId('qpInstDisplay').value = getInstNameByLang(byId('qpLang').value); }
     function openQuestionPaperPrint() {
-      const lang = qpLang.value, dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const instTitle = qpInstDisplay.value.trim() || getInstNameByLang(lang);
+      const lang = byId('qpLang').value, dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const instTitle = byId('qpInstDisplay').value.trim() || getInstNameByLang(lang);
       const instAddr = getInstAddressByLang(lang);
       const labels = lang === 'ar'
         ? { cls: 'الصف / الفصل', subj: 'المادة / الكتاب', time: 'الوقت', marks: 'الدرجة الكاملة' }
@@ -1712,7 +1761,7 @@
           ? { cls: 'Class', subj: 'Subject', time: 'Time', marks: 'Full Marks' }
           : { cls: 'শ্রেণি / জামাত', subj: 'বিষয় / কিতাব', time: 'সময়', marks: 'পূর্ণমান' };
 
-      printBody.innerHTML = `
+      byId('printBody').innerHTML = `
         <div class="a4-qpaper" dir="${dir}" style="text-align:${dir === 'rtl' ? 'right' : 'left'};">
           <div class="qp-classic-hdr">
             <div class="qp-classic-hdr-top">
@@ -1720,89 +1769,68 @@
               <h1>${instTitle}</h1>
             </div>
             <div style="font-size:13px;color:#334155;margin-top:4px;">${instAddr}</div>
-            <div style="font-size:17px;font-weight:700;margin-top:6px;">${qpExamTitle.value || (lang === 'ar' ? 'الامتحان السنوي' : lang === 'en' ? 'Annual Examination' : 'বার্ষিক পরীক্ষা')}</div>
+            <div style="font-size:17px;font-weight:700;margin-top:6px;">${byId('qpExamTitle').value || (lang === 'ar' ? 'الامتحان السنوي' : lang === 'en' ? 'Annual Examination' : 'বার্ষিক পরীক্ষা')}</div>
           </div>
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 0 10px;border-bottom:1.5px solid #0f172a;font-weight:700;font-size:13.5px;">
-            <span>${labels.cls}: ${qpClass.value || '-'}</span>
-            <span>${labels.subj}: ${qpSubject.value || '-'}</span>
-            <span>${labels.time}: ${qpTime.value || '-'}</span>
-            <span>${labels.marks}: ${qpFullMarks.value || '১০০'}</span>
+            <span>${labels.cls}: ${byId('qpClass').value || '-'}</span>
+            <span>${labels.subj}: ${byId('qpSubject').value || '-'}</span>
+            <span>${labels.time}: ${byId('qpTime').value || '-'}</span>
+            <span>${labels.marks}: ${byId('qpFullMarks').value || '১০০'}</span>
           </div>
           <div contenteditable="true" style="margin-top:16px;line-height:1.95;font-size:15px;min-height:215mm;outline:none;">
-            ${(qpBody.value || 'প্রশ্ন লিখুন...').replace(/\n/g, '<br/>')}
+            ${(byId('qpBody').value || 'প্রশ্ন লিখুন...').replace(/\n/g, '<br/>')}
           </div>
         </div>
       `;
-      printModal.classList.remove('hidden');
+      setHidden(byId('printModal'), false);
     }
 
-    /* Multilingual & Multi-Type Certificate Generator (Testimonial, TC, Class Pass, Merit) */
     function fillCertificateTemplate() {
-      const l = certLang.value, type = certType.value, cls = certClassSelect.value || 'সংশ্লিষ্ট শ্রেণি';
+      const l = byId('certLang').value, type = byId('certType').value, cls = byId('certClassSelect').value || 'সংশ্লিষ্ট শ্রেণি';
       if (l === 'bn') {
-        if (type === 'tc') {
-          certBodyText.value = `এই মর্মে ছাড়পত্র প্রদান করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির একজন নিয়মিত শিক্ষার্থী ছিল। তার অভিভাবকের আবেদনের প্রেক্ষিতে অদ্য তাকে ছাড়পত্র প্রদান করা হলো। প্রতিষ্ঠানে অধ্যয়নকালীন সময়ে তার আচরণ ও চরিত্র সন্তোষজনক ছিল।`;
-        } else if (type === 'class_pass') {
-          certBodyText.value = `এই মর্মে সনদপত্র প্রদান করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির বার্ষিক পরীক্ষায় কৃতিত্বের সাথে উত্তীর্ণ হয়েছে। আমরা তার উত্তরোত্তর সাফল্য ও উজ্জ্বল ভবিষ্যৎ কামনা করি।`;
-        } else {
-          certBodyText.value = `এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির একজন নিয়মিত, অধ্যবসায়ী ও উত্তম চরিত্রের অধিকারী শিক্ষার্থী। আমরা তার সর্বাঙ্গীণ উন্নতি ও সাফল্য কামনা করি।`;
-        }
+        if (type === 'tc') byId('certBodyText').value = `এই মর্মে ছাড়পত্র প্রদান করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির একজন নিয়মিত শিক্ষার্থী ছিল। তার অভিভাবকের আবেদনের প্রেক্ষিতে অদ্য তাকে ছাড়পত্র প্রদান করা হলো। প্রতিষ্ঠানে অধ্যয়নকালীন সময়ে তার আচরণ ও চরিত্র সন্তোষজনক ছিল।`;
+        else if (type === 'class_pass') byId('certBodyText').value = `এই মর্মে সনদপত্র প্রদান করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির বার্ষিক পরীক্ষায় কৃতিত্বের সাথে উত্তীর্ণ হয়েছে। আমরা তার উত্তরোত্তর সাফল্য ও উজ্জ্বল ভবিষ্যৎ কামনা করি।`;
+        else byId('certBodyText').value = `এই মর্মে প্রত্যয়ন করা যাচ্ছে যে, উল্লিখিত শিক্ষার্থী অত্র প্রতিষ্ঠানের ${cls} শ্রেণির একজন নিয়মিত, অধ্যবসায়ী ও উত্তম চরিত্রের অধিকারী শিক্ষার্থী। আমরা তার সর্বাঙ্গীণ উন্নতি ও সাফল্য কামনা করি।`;
       } else if (l === 'en') {
-        if (type === 'tc') {
-          certBodyText.value = `This is to certify that the student named above was a bonafide student of Class ${cls} in this institution. Upon application of their guardian, this Transfer Certificate is issued today. Their conduct and moral character during the period of study were satisfactory.`;
-        } else if (type === 'class_pass') {
-          certBodyText.value = `This is to certify that the student named above has successfully passed the Annual Examination of Class ${cls} from this institution with commendable performance. We wish them every success in life.`;
-        } else {
-          certBodyText.value = `This is to certify that the student named above is a regular and diligent student of Class ${cls} in this institution. Their conduct and character are exemplary.`;
-        }
+        if (type === 'tc') byId('certBodyText').value = `This is to certify that the student named above was a bonafide student of Class ${cls} in this institution. Upon application of their guardian, this Transfer Certificate is issued today.`;
+        else if (type === 'class_pass') byId('certBodyText').value = `This is to certify that the student named above has successfully passed the Annual Examination of Class ${cls} from this institution with commendable performance.`;
+        else byId('certBodyText').value = `This is to certify that the student named above is a regular and diligent student of Class ${cls} in this institution. Their conduct and character are exemplary.`;
       } else {
-        if (type === 'tc') {
-          certBodyText.value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه كان طالباً منتظماً في صف (${cls})، وبناءً على طلب ولي أمره مُنح هذه الشهادة للانتقال، وقد اتصف بحسن الخلق والسلوك طوال فترة دراسته.`;
-        } else if (type === 'class_pass') {
-          certBodyText.value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه قد اجتاز الامتحان السنوي لصف (${cls}) بنجاح وتفوق. نسأل الله له دوام التوفيق والسداد.`;
-        } else {
-          certBodyText.value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه طالب منتظم في صف (${cls})، ويتصف بالأخلاق الحميدة والاجتهاد في طلب العلم.`;
-        }
+        if (type === 'tc') byId('certBodyText').value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه كان طالباً منتظماً في صف (${cls})، وبناءً على طلب ولي أمره مُنح هذه الشهادة للانتقال.`;
+        else if (type === 'class_pass') byId('certBodyText').value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه قد اجتاز الامتحان السنوي لصف (${cls}) بنجاح وتفوق.`;
+        else byId('certBodyText').value = `تشهد إدارة المؤسسة بأن الطالب المذكور أعلاه طالب منتظم في صف (${cls})، ويتصف بالأخلاق الحميدة والاجتهاد.`;
       }
     }
 
     function applyCertStudent() {
-      const s = membersCache[certStudentSelect.value];
-      if (!s) return;
-      certStuBn.value = s.name || '';
-      certFatherBn.value = s.guardian_name || '';
-      certRollOrId.value = s.member_code || '';
+      const s = membersCache[byId('certStudentSelect').value]; if (!s) return;
+      byId('certStuBn').value = s.name || ''; byId('certFatherBn').value = s.guardian_name || ''; byId('certRollOrId').value = s.member_code || '';
       const clsStr = `${s.department || ''} — ${s.class_or_designation || ''}`;
-      if ([...certClassSelect.options].some(o => o.value === clsStr)) certClassSelect.value = clsStr;
+      if ([...byId('certClassSelect').options].some(o => o.value === clsStr)) byId('certClassSelect').value = clsStr;
       fillCertificateTemplate();
     }
 
     function openCertificatePrint() {
-      const l = certLang.value, type = certType.value, dir = l === 'ar' ? 'rtl' : 'ltr';
-      const instName = getInstNameByLang(l);
-      const instAddr = getInstAddressByLang(l);
-
+      const l = byId('certLang').value, type = byId('certType').value, dir = l === 'ar' ? 'rtl' : 'ltr';
+      const instName = getInstNameByLang(l), instAddr = getInstAddressByLang(l);
       const typeTitles = {
         testimonial: { bn: 'প্রত্যয়ন পত্র', en: 'TESTIMONIAL', ar: 'شهادة إثبات قيد وتزكية' },
         tc: { bn: 'ছাড়পত্র (Transfer Certificate)', en: 'TRANSFER CERTIFICATE', ar: 'شهادة انتقال (نقل طالب)' },
-        class_pass: { bn: `${certClassSelect.value || ''} — উত্তীর্ণ সনদপত্র`, en: `CERTIFICATE OF PASSING (${certClassSelect.value || ''})`, ar: `شهادة اجتياز الصف (${certClassSelect.value || ''})` },
+        class_pass: { bn: `${byId('certClassSelect').value || ''} — উত্তীর্ণ সনদপত্র`, en: `CERTIFICATE OF PASSING (${byId('certClassSelect').value || ''})`, ar: `شهادة اجتياز الصف (${byId('certClassSelect').value || ''})` },
         merit: { bn: 'প্রশংসাপত্র / চারিত্রিক সনদ', en: 'CERTIFICATE OF MERIT & CHARACTER', ar: 'شهادة تقدير وحسن سلوك' }
       };
       const badgeTitle = typeTitles[type]?.[l] || typeTitles.testimonial.bn;
-
-      const stuName = l === 'ar' ? (certStuAr.value || certStuBn.value) : l === 'en' ? (certStuEn.value || certStuBn.value) : certStuBn.value;
-      const fatherName = l === 'ar' ? (certFatherAr.value || certFatherBn.value) : l === 'en' ? (certFatherEn.value || certFatherBn.value) : certFatherBn.value;
-
+      const stuName = l === 'ar' ? (byId('certStuAr').value || byId('certStuBn').value) : l === 'en' ? (byId('certStuEn').value || byId('certStuBn').value) : byId('certStuBn').value;
+      const fatherName = l === 'ar' ? (byId('certFatherAr').value || byId('certFatherBn').value) : l === 'en' ? (byId('certFatherEn').value || byId('certFatherBn').value) : byId('certFatherBn').value;
       const metaHtml = l === 'ar'
-        ? `اسم الطالب: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; اسم الأب: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; الرقم التعريفي: <strong>${certRollOrId.value || '-'}</strong> &nbsp;|&nbsp; العام الدراسي: <strong>${certSession.value || '2026'}</strong>`
+        ? `اسم الطالب: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; اسم الأب: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; الرقم التعريفي: <strong>${byId('certRollOrId').value || '-'}</strong> &nbsp;|&nbsp; العام الدراسي: <strong>${byId('certSession').value || '2026'}</strong>`
         : l === 'en'
-          ? `Student Name: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; Father's Name: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; ID/Roll: <strong>${certRollOrId.value || '-'}</strong> &nbsp;|&nbsp; Session: <strong>${certSession.value || '2026'}</strong>`
-          : `শিক্ষার্থীর নাম: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; পিতার নাম: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; আইডি/রোল: <strong>${certRollOrId.value || '-'}</strong> &nbsp;|&nbsp; সন: <strong>${certSession.value || '২০২৬'}</strong>`;
-
+          ? `Student Name: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; Father's Name: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; ID/Roll: <strong>${byId('certRollOrId').value || '-'}</strong> &nbsp;|&nbsp; Session: <strong>${byId('certSession').value || '2026'}</strong>`
+          : `শিক্ষার্থীর নাম: <strong>${stuName || '................'}</strong> &nbsp;|&nbsp; পিতার নাম: <strong>${fatherName || '................'}</strong> &nbsp;|&nbsp; আইডি/রোল: <strong>${byId('certRollOrId').value || '-'}</strong> &nbsp;|&nbsp; সন: <strong>${byId('certSession').value || '২০২৬'}</strong>`;
       const watermarks = Array.from({ length: 21 }, () => `<span>${instName}</span>`).join('');
       const logoHtml = currentInst.logo_url ? `<img src="${currentInst.logo_url}" class="cert-logo-png" alt="PNG Logo" />` : '';
 
-      printBody.innerHTML = `
+      byId('printBody').innerHTML = `
         <div class="cert-sheet" dir="${dir}">
           <div class="cert-watermark">${watermarks}</div>
           <div class="cert-content" style="text-align:center;">
@@ -1816,7 +1844,7 @@
             <div class="cert-badge-ribbon">${badgeTitle}</div>
             <div style="margin:14px 0 18px;font-size:14.5px;line-height:1.8;">${metaHtml}</div>
             <div contenteditable="true" style="font-size:16px;line-height:2;max-width:690px;margin:0 auto;text-align:${dir === 'rtl' ? 'right' : 'justify'};outline:none;">
-              ${(certBodyText.value || '').replace(/\n/g, '<br/>')}
+              ${(byId('certBodyText').value || '').replace(/\n/g, '<br/>')}
             </div>
             <div style="margin-top:24px;text-align:${dir === 'rtl' ? 'right' : 'left'};font-size:13px;color:#334155;">
               ${l === 'ar' ? 'تاريخ الإصدار' : l === 'en' ? 'Date of Issue' : 'প্রদানের তারিখ'}: ${new Date().toLocaleDateString()}
@@ -1825,7 +1853,7 @@
           </div>
         </div>
       `;
-      printModal.classList.remove('hidden');
+      setHidden(byId('printModal'), false);
     }
 
     function docHeaderHtml(title) { return `<div class="doc-hdr">${currentInst.logo_url ? `<img src="${currentInst.logo_url}" />` : ''}<strong>${currentInst.name}</strong><div style="font-size:12px;">${currentInst.address || ''}</div><div style="margin-top:6px;font-weight:700;">${title}</div></div>`; }
@@ -1834,11 +1862,10 @@
       return `<div class="sig-footer-wrap"><div class="sig-box">${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" class="sig-img" />` : '<div style="height:40px;"></div>'}<div class="sig-line">${label}</div></div></div>`;
     }
 
-    function openVoucherPrint(id) { const v = vouchersCache[id]; printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml(v.voucher_no)}<p>ফান্ড: ${v.fund_name} • টাকা: ${v.amount} ৳</p>${v.include_signature ? sigHtml() : ''}</div>`; printModal.classList.remove('hidden'); }
-    function openAdmissionForm(id) { const s = membersCache[id]; printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml('ভর্তি ফরম')}<p>নাম: ${s.name} (${s.member_code}) • অভিভাবক: ${s.guardian_name}</p>${sigHtml()}</div>`; printModal.classList.remove('hidden'); }
-    function openAttendancePrint() { const d = attDate.value, rec = attendanceMap[d] || {}; printBody.innerHTML = `<div class="doc-sheet">${docHeaderHtml('হাজিরা — ' + d)}<table>${studentsArr.map((s, i) => `<tr><td>${i + 1}</td><td>${s.name}</td><td>${rec[s.id] || 'present'}</td></tr>`).join('')}</table>${sigHtml()}</div>`; printModal.classList.remove('hidden'); }
+    function openVoucherPrint(id) { const v = vouchersCache[id]; byId('printBody').innerHTML = `<div class="doc-sheet">${docHeaderHtml(v.voucher_no)}<p>ফান্ড: ${v.fund_name} • টাকা: ${v.amount} ৳</p>${v.include_signature ? sigHtml() : ''}</div>`; setHidden(byId('printModal'), false); }
+    function openAdmissionForm(id) { const s = membersCache[id]; byId('printBody').innerHTML = `<div class="doc-sheet">${docHeaderHtml('ভর্তি ফরম')}<p>নাম: ${s.name} (${s.member_code}) • অভিভাবক: ${s.guardian_name}</p>${sigHtml()}</div>`; setHidden(byId('printModal'), false); }
+    function openAttendancePrint() { const d = byId('attDate').value, rec = attendanceMap[d] || {}; byId('printBody').innerHTML = `<div class="doc-sheet">${docHeaderHtml('হাজিরা — ' + d)}<table>${studentsArr.map((s, i) => `<tr><td>${i + 1}</td><td>${s.name}</td><td>${rec[s.id] || 'present'}</td></tr>`).join('')}</table>${sigHtml()}</div>`; setHidden(byId('printModal'), false); }
 
-    /* Portrait Student ID Card with Logo Watermark & Natural Back-Side Notice (No "হারিয়ে যাওয়ার ডিক্লেয়ারেশন" heading) */
     function openIdCard(id) {
       const m = membersCache[id], isStu = m.role === 'শিক্ষার্থী';
       const logoImg = currentInst.logo_url ? `<img src="${currentInst.logo_url}" alt="Logo" />` : '';
@@ -1861,21 +1888,15 @@
           <div style="background:var(--soft);text-align:center;font-size:8.5px;font-weight:700;padding:3px;color:#0f172a;">IDENTITY CARD</div>
         </div>
       `;
-
       const backCard = `
         <div class="id-card-portrait">
-          <div class="id-p-hdr">
-            <div style="font-size:10px;font-weight:700;">${currentInst.name}</div>
-          </div>
+          <div class="id-p-hdr"><div style="font-size:10px;font-weight:700;">${currentInst.name}</div></div>
           <div class="id-p-back-body">
             ${currentInst.logo_url ? `<div class="id-back-watermark"><img src="${currentInst.logo_url}" alt="" /></div>` : ''}
             <div class="id-back-inner">
-              <div style="margin-top:6px;">
-                এই পরিচয়পত্রটি প্রতিষ্ঠানের নিজস্ব সম্পত্তি। কার্ডটি কোথাও পাওয়া গেলে অনুগ্রহ করে নিচের ঠিকানায় অথবা মোবাইল নম্বরে যোগাযোগ করে পৌঁছে দেওয়ার জন্য বিশেষভাবে অনুরোধ করা হলো।
-              </div>
+              <div style="margin-top:6px;">এই পরিচয়পত্রটি প্রতিষ্ঠানের নিজস্ব সম্পত্তি। কার্ডটি কোথাও পাওয়া গেলে অনুগ্রহ করে নিচের ঠিকানায় অথবা মোবাইল নম্বরে যোগাযোগ করে পৌঁছে দেওয়ার জন্য বিশেষভাবে অনুরোধ করা হলো।</div>
               <div style="background:rgba(248,250,252,.88);border:1px solid var(--border);border-radius:8px;padding:6px;font-size:9px;">
-                <strong>ঠিকানা:</strong> ${currentInst.address || '-'}<br/>
-                <strong>মোবাইল:</strong> ${currentInst.phone || '-'}
+                <strong>ঠিকানা:</strong> ${currentInst.address || '-'}<br/><strong>মোবাইল:</strong> ${currentInst.phone || '-'}
               </div>
               <div style="text-align:center;">
                 ${currentInst.principal_signature_url ? `<img src="${currentInst.principal_signature_url}" style="max-height:24px;object-fit:contain;display:block;margin:0 auto 2px;" />` : '<div style="height:20px;"></div>'}
@@ -1885,43 +1906,32 @@
           </div>
         </div>
       `;
-
-      printBody.innerHTML = `<div class="id-pair">${frontCard}${backCard}</div>`;
-      printModal.classList.remove('hidden');
+      byId('printBody').innerHTML = `<div class="id-pair">${frontCard}${backCard}</div>`;
+      setHidden(byId('printModal'), false);
     }
 
-    function closeModal() { printModal.classList.add('hidden'); }
-    function closeInfoModal() { infoModal.classList.add('hidden'); }
-
-    function openTermsModal() { infoModalBody.innerHTML = `<h3>Terms & Conditions</h3><p>শিক্ষা প্রতিষ্ঠান ও মাদ্রাসার প্রশাসনিক ও একাডেমিক কাজে ব্যবহারের জন্য এই ERP উন্মুক্ত।</p>`; infoModal.classList.remove('hidden'); }
-    function openContactModal() { infoModalBody.innerHTML = `<h3>যোগাযোগ</h3><p>মোবাইল: <strong>01728072671</strong><br/>ইমেইল: mdomarhasan09@gmail.com</p>`; infoModal.classList.remove('hidden'); }
-
-    /* Direct bKash Online Gateway Button (No Copy Option) */
+    function closeModal() { setHidden(byId('printModal'), true); }
+    function closeInfoModal() { setHidden(byId('infoModal'), true); }
+    function openTermsModal() { byId('infoModalBody').innerHTML = `<h3>Terms & Conditions</h3><p>শিক্ষা প্রতিষ্ঠান ও মাদ্রাসার প্রশাসনিক ও একাডেমিক কাজে ব্যবহারের জন্য এই ERP উন্মুক্ত।</p>`; setHidden(byId('infoModal'), false); }
+    function openContactModal() { byId('infoModalBody').innerHTML = `<h3>যোগাযোগ</h3><p>মোবাইল: <strong>01728072671</strong><br/>ইমেইল: mdomarhasan09@gmail.com</p>`; setHidden(byId('infoModal'), false); }
     function openHadiyaModal() {
-      infoModalBody.innerHTML = `
+      byId('infoModalBody').innerHTML = `
         <h3 style="color:#b45309;margin-top:0;">🤲 ডেভেলপারকে হাদিয়া দিন</h3>
-        <p style="line-height:1.85;background:var(--section-bg);padding:14px;border-radius:12px;">
-          “আল্লাহর সন্তুষ্টির জন্য এত বড় প্রজেক্টটিকে সম্পূর্ণ ফ্রি-তে আপনাদের ব্যবহারের সুযোগ করে দিয়েছি। আপনি চাইলে ডেভেলপারের এই কাজকে মূল্যায়ন করে সরাসরি বিকাশের মাধ্যমে হাদিয়া পাঠাতে পারেন।”
-        </p>
+        <p style="line-height:1.85;background:var(--section-bg);padding:14px;border-radius:12px;">“আল্লাহর সন্তুষ্টির জন্য এত বড় প্রজেক্টটিকে সম্পূর্ণ ফ্রি-তে আপনাদের ব্যবহারের সুযোগ করে দিয়েছি। আপনি চাইলে ডেভেলপারের এই কাজকে মূল্যায়ন করে সরাসরি বিকাশের মাধ্যমে হাদিয়া পাঠাতে পারেন।”</p>
         <div class="section-box" style="text-align:center;">
           <div style="margin-bottom:10px;font-size:13.5px;">প্রাপক বিকাশ নম্বর: <strong>01728072671</strong></div>
-          <a href="https://shop.bkash.com/" target="_blank" rel="noopener noreferrer" class="bkash-pay-btn">
-            💳 বিকাশে সরাসরি পেমেন্ট করুন (OTP ও PIN দিয়ে)
-          </a>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">
-            বাটনে ক্লিক করলে বিকাশের অফিশিয়াল ওয়েবসাইট খুলবে, যেখানে আপনার বিকাশ নম্বর, OTP ও PIN দিয়ে সরাসরি সেন্ড মানি / পেমেন্ট করতে পারবেন।
-          </div>
+          <a href="https://shop.bkash.com/" target="_blank" rel="noopener noreferrer" class="bkash-pay-btn">💳 বিকাশে সরাসরি পেমেন্ট করুন (OTP ও PIN দিয়ে)</a>
         </div>
       `;
-      infoModal.classList.remove('hidden');
+      setHidden(byId('infoModal'), false);
     }
 
     async function saveProfile() {
       const { data, error } = await db.from('institutions').update({
-        name: setName.value.trim(), name_en: setNameEn.value.trim() || null, name_ar: setNameAr.value.trim() || null,
-        inst_type: setType.value, phone: setPhone.value.trim() || null, eiin_or_code: setEiin.value.trim() || null,
-        student_id_prefix: setPrefix.value.trim() || 'STD',
-        address: setAddress.value.trim() || null, address_en: setAddressEn.value.trim() || null, address_ar: setAddressAr.value.trim() || null
+        name: byId('setName').value.trim(), name_en: byId('setNameEn').value.trim() || null, name_ar: byId('setNameAr').value.trim() || null,
+        inst_type: byId('setType').value, phone: byId('setPhone').value.trim() || null, eiin_or_code: byId('setEiin').value.trim() || null,
+        student_id_prefix: byId('setPrefix').value.trim() || 'STD',
+        address: byId('setAddress').value.trim() || null, address_en: byId('setAddressEn').value.trim() || null, address_ar: byId('setAddressAr').value.trim() || null
       }).eq('id', currentInst.id).select().single();
       if (error) return alert(error.message);
       currentInst = data; renderInstitution(); alert('সংরক্ষিত হয়েছে');
@@ -1933,17 +1943,17 @@
       currentInst = data; renderInstitution();
     }
     async function changeAccountPassword() {
-      if (newPwdInput.value !== confirmNewPwdInput.value) return alert('পাসওয়ার্ড মেলেনি');
-      const { error: rErr } = await db.auth.signInWithPassword({ email: currentUser.email, password: curPwdInput.value });
+      if (byId('newPwdInput').value !== byId('confirmNewPwdInput').value) return alert('পাসওয়ার্ড মেলেনি');
+      const { error: rErr } = await db.auth.signInWithPassword({ email: currentUser.email, password: byId('curPwdInput').value });
       if (rErr) return alert('বর্তমান পাসওয়ার্ড ভুল');
-      const { error } = await db.auth.updateUser({ password: newPwdInput.value });
+      const { error } = await db.auth.updateUser({ password: byId('newPwdInput').value });
       if (error) return alert(error.message);
       alert('পাসওয়ার্ড পরিবর্তিত হয়েছে');
     }
 
     async function loadJoinRequestsForPrincipal() {
       const { data } = await db.from('institution_join_requests').select('*').eq('institution_id', currentInst.id).eq('status', 'pending');
-      joinRequestsList.innerHTML = (data || []).map(r => `<div class="list-row"><div><strong>${r.applicant_name}</strong> (${r.requested_role})</div><div class="row"><button class="sm" onclick="approveJoinRequest('${r.id}','${r.user_id}','${r.requested_role}')">কনফার্ম</button><button class="danger sm" onclick="rejectJoinRequest('${r.id}')">বাতিল</button></div></div>`).join('') || '<p style="color:var(--muted);">নতুন আবেদন নেই</p>';
+      byId('joinRequestsList').innerHTML = (data || []).map(r => `<div class="list-row"><div><strong>${r.applicant_name}</strong> (${r.requested_role})</div><div class="row"><button class="sm" onclick="approveJoinRequest('${r.id}','${r.user_id}','${r.requested_role}')">কনফার্ম</button><button class="danger sm" onclick="rejectJoinRequest('${r.id}')">বাতিল</button></div></div>`).join('') || '<p style="color:var(--muted);">নতুন আবেদন নেই</p>';
     }
     async function approveJoinRequest(reqId, userId, roleName) {
       await db.from('institution_staff_roles').upsert([{ institution_id: currentInst.id, user_id: userId, role_name: roleName }], { onConflict: 'institution_id,user_id' });
@@ -1953,40 +1963,51 @@
     async function rejectJoinRequest(reqId) { await db.from('institution_join_requests').update({ status: 'rejected' }).eq('id', reqId); await loadJoinRequestsForPrincipal(); }
 
     async function assignRole() {
-      const email = accPermEmail.value.trim().toLowerCase(); if (!email) return alert('জিমেইল দিন');
-      await db.from('institution_invites').upsert([{ institution_id: currentInst.id, email, role_name: roleName.value, accepted: false }], { onConflict: 'institution_id,email' });
-      accPermEmail.value = ''; await loadRoles(); alert('অনুমতি যুক্ত হয়েছে');
+      const email = byId('accPermEmail').value.trim().toLowerCase(); if (!email) return alert('জিমেইল দিন');
+      await db.from('institution_invites').upsert([{ institution_id: currentInst.id, email, role_name: byId('roleName').value, accepted: false }], { onConflict: 'institution_id,email' });
+      byId('accPermEmail').value = ''; await loadRoles(); alert('অনুমতি যুক্ত হয়েছে');
     }
     async function loadRoles() {
       const { data } = await db.from('institution_invites').select('*').eq('institution_id', currentInst.id);
-      roleList.innerHTML = (data || []).map(r => `<div class="list-row"><strong>${r.role_name}</strong><span>${r.email}</span></div>`).join('') || '<p style="color:var(--muted);">কোনো আমন্ত্রণ নেই</p>';
+      byId('roleList').innerHTML = (data || []).map(r => `<div class="list-row"><strong>${r.role_name}</strong><span>${r.email}</span></div>`).join('') || '<p style="color:var(--muted);">কোনো আমন্ত্রণ নেই</p>';
     }
 
     function exportStudentsCsv() { downloadCsv('students.csv', [['ID', 'Name', 'Phone'], ...studentsArr.map(s => [s.member_code, s.name, s.guardian_phone])]); }
     function exportMembersCsv(role) { const arr = role === 'শিক্ষক' ? teachersArr : staffArr; downloadCsv(`${role}.csv`, [['ID', 'Name', 'Phone'], ...arr.map(m => [m.member_code, m.name, m.guardian_phone])]); }
     function exportVouchersCsv() { downloadCsv('vouchers.csv', [['No', 'Type', 'Fund', 'Amount'], ...vouchersList.map(v => [v.voucher_no, v.voucher_type, v.fund_name, v.amount])]); }
     function exportExamsCsv() { downloadCsv('exams.csv', [['Exam', 'Subject', 'Marks'], ...examRows.map(r => [r.exam_type, r.subject, r.marks])]); }
-    function exportAttendanceCsv() { const d = attDate.value, rec = attendanceMap[d] || {}; downloadCsv(`att_${d}.csv`, [['Name', 'Status'], ...studentsArr.map(s => [s.name, rec[s.id] || 'present'])]); }
+    function exportAttendanceCsv() { const d = byId('attDate').value, rec = attendanceMap[d] || {}; downloadCsv(`att_${d}.csv`, [['Name', 'Status'], ...studentsArr.map(s => [s.name, rec[s.id] || 'present'])]); }
     function downloadCsv(filename, rows) {
       const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' })); a.download = filename; a.click();
     }
-    async function triggerSms() { smsLog.innerText = `SMS কিউ প্রস্তুত (${studentsArr.length} জন)।`; }
+    async function triggerSms() { byId('smsLog').innerText = `SMS কিউ প্রস্তুত (${studentsArr.length} জন)।`; }
 
     function switchTab(name) {
-      document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + name));
+      document.querySelectorAll('[id^="panel-"]').forEach(p => setHidden(p, p.id !== 'panel-' + name));
       document.querySelectorAll('aside.sidebar .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       toggleSidebar(false);
     }
-    async function logout() { await db.auth.signOut(); location.reload(); }
+    async function logout() { if (db) await db.auth.signOut(); location.reload(); }
 
-    const savedTheme = localStorage.getItem('amar_bidyalay_theme') || 'green';
-    const savedMode = localStorage.getItem('amar_bidyalay_mode') || 'light';
-    themeSelect.value = savedTheme; changeTheme(savedTheme); document.body.dataset.mode = savedMode;
-    modeToggleBtn.innerText = savedMode === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
-    applyTexts(); updateLiveCalendarsAndPrayer(); renderFinanceChart([]);
-    setInterval(updateLiveCalendarsAndPrayer, 1000);
-    (async () => { const { data } = await db.auth.getSession(); if (data?.session?.user) await initSession(data.session.user); })();
+    document.addEventListener('DOMContentLoaded', async () => {
+      const savedTheme = localStorage.getItem('amar_bidyalay_theme') || 'green';
+      const savedMode = localStorage.getItem('amar_bidyalay_mode') || 'light';
+      byId('themeSelect').value = savedTheme; changeTheme(savedTheme); document.body.dataset.mode = savedMode;
+      byId('modeToggleBtn').innerText = savedMode === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
+      setAuthMode('login');
+      updateLiveCalendarsAndPrayer();
+      renderFinanceChart([]);
+      setInterval(updateLiveCalendarsAndPrayer, 1000);
+
+      if (!db) return;
+      try {
+        const { data } = await db.auth.getSession();
+        if (data?.session?.user) await initSession(data.session.user);
+      } catch (e) {
+        console.error('Session check failed:', e);
+      }
+    });
   </script>
 </body>
 </html>
